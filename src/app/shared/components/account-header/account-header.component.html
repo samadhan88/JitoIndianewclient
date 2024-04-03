@@ -1,0 +1,98 @@
+<div class="top">
+    <div class="header full-wrap">
+        <h1><a [routerLink]="['/']"
+                style="width: 157px; margin-top: 8px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain" [style.backgroundImage]="'url(' + logoUrl + ')'">The
+                Betbuzz365</a></h1>
+        <ul class="account-wrap">
+            <li class="main-wallet" style="background-color: rgb(30, 30, 30);"><a id="multiWallet" class="a-wallet">
+                    <ul id="accountCredit" style="display: flex;">
+                        <li ><span>Main Balance</span> <span id="betCredit">PBU
+                            {{userBal}}</span></li>
+                    <li ><span>Exposure</span> <span id="totalExposure"
+                            class="red">({{userExp}})</span></li>
+                    </ul>
+                    <div class="wallet-detail" id="multiBalancePop">
+                        <div class="wallet-detail-group">
+                            <dl class="wallet-detail-content">
+                                <dt>Main Balance</dt>
+                                <dd class="wallet-balance-num"> <span class="badge-currency"
+                                        id="currency">PBU</span><span id="mainBalance">0.00</span></dd>
+                                <dd class="wallet-exposure">Exposure <span id="mainExposure">0.00</span></dd>
+                            </dl>
+                        </div>
+                        <div id="walletContent" class="wallet-detail-group">
+                            <dl id="tempDl" class="wallet-detail-content">
+                                <dt id="vendorTitle_3">BPoker Balance</dt>
+                                <dd class="wallet-balance-num"> <span class="badge-currency"
+                                        id="vendorCurrency_3">PBU</span><span id="vendorBalance_3">0</span></dd>
+                                <dd class="wallet-recall"><button class="btn-recall" id="recall_3">Recall</button></dd>
+                            </dl>
+                            <dl id="recallAllDl" class="wallet-detail-content">
+                                <dd class="align-R"><button class="btn-recall" id="recallAll">Recall All</button></dd>
+                            </dl>
+                        </div>
+                        <div class="wallet-detail-group" style="display: none;">
+                            <dl id="tempDl" class="wallet-detail-content">
+                                <dt id="vendorTitle">Housie Balance</dt>
+                                <dd class="wallet-balance-num"> <span class="badge-currency"
+                                        id="vendorCurrency">USD</span><span id="vendorBalance">$ 0.00</span></dd>
+                                <dd class="wallet-recall"><button class="btn-recall" id="recall">Recall</button></dd>
+                            </dl>
+                            <dl id="recallAllDl" class="wallet-detail-content">
+                                <dd class="align-R"><button class="btn-recall" id="recallAll">Recall All</button></dd>
+                            </dl>
+                        </div>
+                        <div class="btn-box"><button class="btn">Close</button></div>
+                    </div>
+                </a><a id="menuRefresh" class="a-refresh" title="Refresh Main Wallet"><img
+                        src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="></a>
+            </li>
+            <li class="account" style="padding-right: 5px;"><a id="accountPopup" style="cursor: pointer;">My Account</a>
+                <ul class="asdf inactive" id="account_pop">
+                    <li>
+                        <h4>client1<span class="gmt" title="Time Zone">GMT+5:30</span></h4>
+                    </li>
+                    <li><a target="_blank" href="/myprofile"><i aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;My
+                            Profile</a></li>
+                    <li><a target="_blank" href="/balance"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Balance Overview</a></li>
+                    <li><a target="_blank" href="/AccountStatement"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Account Statement</a></li>
+                    <li><a target="_blank" href="/mybets"><i aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;My
+                            Bets</a></li>
+                    <li><a target="_blank" href="/bethistory"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Bets History</a></li>
+                    <li><a target="_blank" href="/ProfitLoss"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Profit &amp; Loss</a></li>
+                    <li><a target="_blank" href="/activitylog"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Activity Log</a></li>
+                    <li class="logout"><a href="" id="logout">LOGOUT<img
+                                src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                                alt="logout"></a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <div class="menu-wrap">
+        <div class="full-wrap">
+            <ul id="tabMenu" class="menu">
+                <li><a class="null" [routerLink]="['/']">Home</a></li>
+                <li><a class="null" [routerLink]="['/inplay']">In-Play</a></li>
+                <li><a class="null">Multi Market</a></li>
+                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
+                            class="tag-live"><strong></strong><span>2</span></span>Cricket</a></li>
+                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
+                            class="tag-live"><strong></strong><span>0</span></span>Soccer</a></li>
+                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
+                            class="tag-live"><strong></strong><span>6</span></span>Tennis</a></li>
+                <li class="dark_menu-li"><a id="casinoLoginBtn" class="casino tag-new" [routerLink]="['/']"
+                        style="color: rgb(255, 255, 255);">Casino</a></li>
+            </ul>
+            <!-- <ul class="setting-wrap" style="background-image: linear-gradient(180deg, var(--theme-color1) 8%, var(--theme-color) 100%);">
+                <li><a id="login-trigger" class="setting" style="cursor: pointer;">Setting <img
+                            src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                            alt="login-trigger"></a></li>
+            </ul> -->
+        </div>
+    </div>
+</div>

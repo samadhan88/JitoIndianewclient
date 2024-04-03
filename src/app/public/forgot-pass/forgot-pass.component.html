@@ -1,0 +1,131 @@
+<div class="logg">
+    <header class="login-head" [style.backgroundImage]="'url(' + bglogin + ')'"><a class="close ui-link" routerLink="/"
+            style="padding: 0px;"></a>
+        <h1 [style.backgroundImage]="'url(' + logoUrl + ')'">
+
+            magic365</h1>
+    </header>
+    <div class="login-area">
+        <dl class="form-login" [formGroup]="form">
+            <!--<form [formGroup]="form">-->
+            <dd id="loginNameErrorClass" style="display:flex;align-items:center;">
+                <input type="email" formControlName="username" id="loginName" data-role="none" placeholder="Username"
+                    value="">
+                <i style="position:absolute;color: rgb(156 177 189/1);left:3vw;font-size:6.4vw;top: 3vw;"
+                    class="fa fa-user" aria-hidden="true"></i>
+            </dd>
+            <div *ngIf="fval['username']?.invalid && (fval['username']?.dirty || fval['username']?.touched)">
+                <div *ngIf="fval['username']?.errors?.['required'] && !fval['username']?.errors?.['whitespace']"
+                    class="state">Enter User Name
+                </div>
+                <div *ngIf="fval['username']?.errors?.['whitespace']" class="state">Username can not contain space.
+                </div>
+                <div class="state"
+                    *ngIf="fval['username']?.errors?.['minlength'] && !fval['username']?.errors?.['whitespace']">
+                    Please, Enter minimum 3 character</div>
+            </div>
+            <dd id="loginNameErrorClass" style="display:flex;align-items:center;">
+                <input type="email" formControlName="phonenumber" id="loginName" data-role="none"
+                    placeholder="Phone Number" value="">
+                <i style="position:absolute;color: rgb(156 177 189/1);left:3vw;font-size:6.4vw;top: 3vw;"
+                    class="fa fa-phone" aria-hidden="true"></i>
+            </dd>
+            <div *ngIf="fval['phonenumber']?.invalid && (fval['phonenumber']?.dirty || fval['phonenumber']?.touched)">
+                <div *ngIf="fval['phonenumber']?.errors && fval['phonenumber']?.errors?.['required']" class="state">
+                    Enter Phone Number
+                </div>
+                <div *ngIf="fval['phonenumber']?.errors &&  fval['phonenumber']?.errors?.['pattern']" class="state">
+                    Please, Enter digit`s Mobile Number
+                </div>
+
+                <div *ngIf="fval['phonenumber']?.errors?.['minlength'] && !fval['phonenumber']?.errors?.['passwordInvalid'] && !fval['phonenumber']?.errors?.['required'] && !fval['phonenumber']?.errors?.['pattern']"
+                    class="state">Minimum Phone Number length is 10 digit.
+                </div>
+                <div *ngIf="fval['phonenumber']?.errors?.['maxlength'] && !fval['phonenumber']?.errors?.['passwordInvalid'] && !fval['phonenumber']?.errors?.['required'] && !fval['phonenumber']?.errors?.['pattern']"
+                    class="state">Minimum Phone Number length is 13 digit.
+                </div>
+            </div>
+            <dd id="passwordErrorClass" style="display:flex;align-items:center;">
+                <input type="{{passType}}" formControlName="password" id="password" data-role="none"
+                    placeholder="New Password" value="">
+                <i style="position:absolute;color:rgb(156 177 189/1);left:3vw;font-size:6.4vw;top: 3vw;"
+                    class="fa fa-lock" aria-hidden="true"></i>
+                <i *ngIf="passType != 'password'" (click)="passType = 'password'"
+                    style="position:absolute;color:#000;right:4vw;font-size: 6vw;" class="fa fa-eye"
+                    aria-hidden="true"></i>
+                <i *ngIf="passType == 'password'" (click)="passType = 'text'"
+                    style="position:absolute;color:#000;right:4vw;font-size: 6vw;" class="fa fa-eye-slash"
+                    aria-hidden="true"></i>
+            </dd>
+            <div *ngIf="fval['password']?.invalid && (fval['password']?.dirty || fval['password']?.touched)">
+                <div *ngIf="fval['password']?.errors && fval['password']?.errors?.['required']" class="state">Enter
+                    Password
+                </div>
+                <div *ngIf="fval['password']?.errors && fval['password']?.errors?.['passwordInvalid']" class="state">
+                    Password minimum 6 characters,1 letter, 1 digits
+                </div>
+                <div *ngIf="fval['password']?.errors?.['minlength'] && !fval['password']?.errors?.['passwordInvalid'] && !fval['password']?.errors?.['required']"
+                    class="state">Minimum Password length is 6 Char.
+                </div>
+                <div *ngIf="fval['password']?.errors?.['maxlength'] && !fval['password']?.errors?.['passwordInvalid'] && !fval['password']?.errors?.['required']"
+                    class="state">Maximum Password length is 20 Char.
+                </div>
+            </div>
+            <dd id="passwordErrorClass" style="display:flex;align-items:center;">
+                <input type="{{passType1}}" formControlName="cpassword" id="password" data-role="none"
+                    placeholder="Confirm Password" value="">
+                <i style="position:absolute;color:rgb(156 177 189/1);left:3vw;font-size:6.4vw;top: 3vw;"
+                    class="fa fa-lock" aria-hidden="true"></i>
+                <i *ngIf="passType1 != 'password'" (click)="passType1 = 'password'"
+                    style="position:absolute;color:#000;right:4vw;font-size: 6vw;" class="fa fa-eye"
+                    aria-hidden="true"></i>
+                <i *ngIf="passType1 == 'password'" (click)="passType1 = 'text'"
+                    style="position:absolute;color:#000;right:4vw;font-size: 6vw;" class="fa fa-eye-slash"
+                    aria-hidden="true"></i>
+            </dd>
+            <div *ngIf="fval['cpassword']?.invalid && (fval['cpassword']?.dirty || fval['cpassword']?.touched)">
+                <div *ngIf="fval['cpassword']?.errors && fval['cpassword']?.errors?.['required']" class="state">Enter
+                    Password
+                </div>
+                <div *ngIf="fval['cpassword']?.errors && fval['cpassword']?.errors?.['passwordInvalid']" class="state">
+                    Password minimum 6 characters,1 letter, 1 digits
+                </div>
+                <div *ngIf="fval['cpassword']?.errors?.['minlength'] && !fval['cpassword']?.errors?.['passwordInvalid'] && !fval['cpassword']?.errors?.['required']"
+                    class="state">Minimum Password length is 6 Char.
+                </div>
+                <div *ngIf="fval['cpassword']?.errors?.['maxlength'] && !fval['cpassword']?.errors?.['passwordInvalid'] && !fval['cpassword']?.errors?.['required']"
+                    class="state">Maximum Password length is 20 Char.
+                </div>
+            </div>
+
+            <div id="recaptcha-container" class="form-group"></div>
+            <dd><a class="btn-send ui-link" id="loginBtn" type="submit" (click)="signIn()">Verification Code</a></dd>
+            <dd id="errorMsg" class="state">{{errorMsg}}</dd>
+
+            <!-- <dd class="register-text">Already member?<a style="display:flex;align-items:center;">
+                    Login</a></dd> -->
+
+            <!--</form>-->
+
+        </dl>
+
+
+    </div>
+</div>
+<div class="veripopup" [ngStyle]="{ 'display': openbetsmodel }">
+    <div id="changePasswordModal" class="pop_bg">
+        <form [formGroup]="frm" (ngSubmit)="verifyLoginCode()">
+            <div class="pop_box"><a class="close_pop" (click)="openModel()">close_pop</a>
+                <h3>Change Password</h3>
+                <dl class="form_list">
+                    <dt>verifaction code</dt>
+                    <dd><input id="newPassword" formControlName="code" type="text" placeholder="Enter" value=""><span
+                            class="must">＊</span><span id="newPasswordErrorText" class="error-text"></span>
+                    </dd>
+                    <dd><a id="changePasswordBtn" class="btn-send" (click)="verifyLoginCode()">submit</a></dd>
+                    <dd *ngIf="firebaserrorMsg" id="errorMsg" class="state">{{firebaserrorMsg}}</dd>
+                </dl>
+            </div>
+        </form>
+    </div>
+</div>

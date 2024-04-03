@@ -1,0 +1,114 @@
+<div class="cashin-page">
+    <form action="" [formGroup]="form" (ngSubmit)="withdrawAmount()">
+        <div class="cash-option-section">
+            <div class="cash-options">
+                <a *ngFor="let item of cList" (click)="getDataList(item.slug )">
+                    <img src="{{item.image}}" alt="">
+                </a>
+            </div>
+
+        </div>
+
+        <div class="cash-data-section">
+            <div class="cash-data">
+
+                <div class="data-input-nobutton" *ngIf="isActivefield">
+                    <label for=""> Account Number</label>
+                    <input type="text" name="accNo" formControlName="accNo" placeholder="Enter Account NO">
+                </div>
+                <div class="data-input-nobutton" *ngIf="isActivefield">
+                    <label for=""> IFSC Code</label>
+                    <input type="text" name="ifsccode" formControlName="ifsccode" placeholder="IFSC Code">
+                </div>
+
+                <div class="data-input-nobutton" *ngIf="isUni_Pay == false">
+                    <label for=""> Account name</label>
+                    <input type="text" name="accName" formControlName="accName" placeholder="Account Name">
+
+                </div>
+                <div *ngIf="fval['accName']?.invalid && (fval['accName']?.dirty || fval['accName']?.touched)">
+                    <div *ngIf="fval['accName']?.errors && fval['accName']?.errors?.['required']" class="state">Enter
+                        Full name</div>
+                    <div class="state"
+                        *ngIf="fval['accName']?.errors?.['minlength'] && !fval['accName']?.errors?.['required']">
+                        Please, Enter minimum 3 character</div>
+                    <div class="state"
+                        *ngIf="!fval['accName']?.errors?.['required'] && !fval['accName']?.errors?.['minlength'] && fval['accName']?.errors?.['pattern']">
+                        Please, Enter only characters
+                    </div>
+                </div>
+                <div class="data-input-nobutton" *ngIf="isActivemob">
+                    <label for=""> Phone no/ UPI ID</label>
+                    <input type="text" name="mobNo" formControlName="mobNo" placeholder="Phone no UPI/ID">
+                </div>
+                <div class="data-input-nobutton" *ngIf="isActivepaytm">
+                    <label for="">Paytm (Wallet Only)</label>
+                    <input type="text" class="form-control" name="payTm" formControlName="payTm"
+                        id="formGroupExampleInput" placeholder="Paytm Wallet">
+                </div>
+                <div class="data-input-nobutton" *ngIf="isActiveform">
+                    <label for="">bank name</label>
+                    <input type="text" name="bankName" formControlName="bankName" placeholder="Bank Name">
+                </div>
+                <div *ngIf="fval['bankName']?.invalid && (fval['bankName']?.dirty || fval['bankName']?.touched)">
+                    <div *ngIf="fval['bankName']?.errors && fval['bankName']?.errors?.['required']" class="state">Enter
+                        Bank name</div>
+                </div>
+                <div class="data-input-nobutton" *ngIf="isActiveform">
+                    <label for="formGroupExampleInput">branch name</label>
+                    <input type="text" name="brnName" formControlName="brnName" placeholder="Branch Name">
+                </div>
+                <div *ngIf="fval['brnName']?.invalid && (fval['brnName']?.dirty || fval['brnName']?.touched)">
+                    <div *ngIf="fval['brnName']?.errors && fval['brnName']?.errors?.['required']" class="state">Enter
+                        Branch name</div>
+                    <!--<div class="state" *ngIf="fval['brnName']?.errors?.['minlength'] && !fval['brnName']?.errors?.['required']"> Please, Enter minimum 3 character</div>
+                    <div class="state" *ngIf="!fval['brnName']?.errors?.['required'] && !fval['brnName']?.errors?.['minlength'] && fval['brnName']?.errors?.['pattern']"> Please, Enter only characters
+                    </div>-->
+                </div>
+
+                <!-- <p class="utr-section-p" *ngIf="isUni_Pay == false">Request Method</p>
+                <div class="utr-section">
+
+
+                    <label class="utr" *ngIf="isUni_Pay == false">Normal
+                        <input type="radio" checked="checked" name="radio">
+                        <span class="checkmark"></span>
+                    </label>
+
+
+                    <label class="utr" *ngIf="isUni_Pay == false">Fast
+                        <input type="radio" checked="checked" name="radio">
+                        <span class="checkmark"></span>
+                    </label>
+                </div> -->
+
+
+                <div class="data-input-nobutton">
+                    <label for=""> amount</label>
+                    <input type="number" name="amount" formControlName="amount" placeholder="amount">
+                </div>
+
+                <div class="submit-div">
+                    <button>
+                        proceed payment <i class="fa fa-soccer-ball-o"></i>
+                    </button>
+
+                    <span *ngIf="errorMsg">
+                        {{errorMsg}}
+                    </span>
+                </div>
+                <div class="info-text">
+                    <p class="min-max-text">
+                        min: <b> {{minAm}} </b> max: <b> {{maxAm}} </b>
+                    </p>
+                    <p class="status-link-text">
+                        After 20 min check your request status. <a routerLink="/account/request"> click</a>
+                    </p>
+                </div>
+
+
+
+            </div>
+        </div>
+    </form>
+</div>

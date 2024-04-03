@@ -1,0 +1,73 @@
+.inputodds {
+    width: 20vw;
+    margin-bottom: 0px;
+    text-align: center;
+}
+
+.overcount {
+    background: var(--theme-color);
+    color: #000;
+    padding: 8px 6px;
+    border-radius: 50%;
+}
+
+
+.booktd td {
+    padding: 5px 0;
+}
+
+.checkdata {
+    text-align: center;
+    padding: 10px;
+    background: #fff;
+    font-weight: 700;
+
+}
+
+
+.market-tabbing {
+    background-image: linear-gradient(-180deg, #0a92a5 0%, #087989 82%);
+}
+
+.marketing-list {
+    display: flex;
+    justify-content: flex-start;
+    list-style: none;
+    padding: 5px;
+    overflow-x: scroll;
+    width: -webkit-fill-available;
+}
+
+.marketing-list li {
+    color: #3b5160;
+    padding: 5px 20px;
+    background: hsla(0, 0%, 100%, .5);
+    border-radius: 9px;
+    font-weight: 700;
+    text-transform: capitalize;
+
+    width: -webkit-fill-available;
+    white-space: nowrap;
+    margin: 0px 5px;
+    font-size: 3.4vw;
+}
+
+.marketing-list li.active {
+
+    background: #fff;
+
+}
+
+.whichmarket {
+    padding: 1px 5px;
+    border-radius: 50%;
+    margin-left: 3px;
+}
+
+.dream {
+    background: #d0021b !important;
+}
+
+.shadow {
+    background: #508d0e !important;
+}

@@ -1,0 +1,252 @@
+<!-- magic365 login -->
+
+<div class="logg">
+    <header class="login-head" [style.backgroundImage]="'url(' + bglogin + ')'"><a class="close ui-link" routerLink="/"
+            style="padding: 0px;"></a>
+        <h1 [style.backgroundImage]="'url(' + logoUrl + ')'">
+
+            magic365</h1>
+    </header>
+    <div class="login-area">
+
+        <dl class="form-login" [formGroup]="login_form">
+            <div class="login-deskhead"> <a class="close ui-link" routerLink="/" style="padding: 0px;"></a>
+
+            </div>
+
+            <h3 class="login-header">
+                Login
+            </h3>
+            <dd id="loginNameErrorClass" style="display:flex;align-items:center;">
+                <input type="email" formControlName="username" id="loginName" data-role="none" placeholder="Username"
+                    value="">
+                <i class="fa fa-user lefticon" aria-hidden="true"></i>
+            </dd>
+            <dd id="passwordErrorClass" style="display:flex;align-items:center;">
+                <input type="{{passType}}" formControlName="password" id="password" data-role="none"
+                    placeholder="Password" value="">
+                <i class="fa fa-lock lefticon" aria-hidden="true"></i>
+                <i *ngIf="passType != 'password'" (click)="passType = 'password'" class="fa fa-eye righticon"
+                    aria-hidden="true"></i>
+                <i *ngIf="passType == 'password'" (click)="passType = 'text'" class="fa fa-eye-slash righticon"
+                    aria-hidden="true"></i>
+            </dd>
+            <dd id="validCodeErrorClass" style="display:flex;align-items:center;"><input type="text"
+                    formControlName="code" id="validCode" inputmode="numeric" maxlength="4" placeholder="Validation">
+                <i class="fa fa-shield lefticon" aria-hidden="true"></i>
+                <div id="popupcaptcha" class="CaptchaPopup">
+                    <div id="recaptcha-container" class="form-group"></div>
+
+                    <span class="validation">
+                        {{validCode}}
+                    </span>
+                </div>
+            </dd>
+            <dd class="forgot-text"><a style="display:flex;align-items:center;" [routerLink]="['/forgotPass']"> Forgot
+                    Password?</a></dd>
+            <dd><a class="btn-send ui-link" id="loginBtn" type="submit" (click)="submitLoginMob()">Login</a></dd>
+            <dd id="errorMsg" class="state">{{errorMsg}}</dd>
+
+            <dd class="register-text">new member?<a [routerLink]="['/signin']" style="display:flex;align-items:center;">
+                    Signup</a></dd>
+
+        </dl>
+
+        <div id="supportWrap" class="support-wrap">
+            <div class="support-service">
+                <a id="support_email" class="support-fb ui-link" href="{{FbUrl}}"><img
+                        src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                        title="Email"></a>
+                <a id="support_whatsapp" class="support-whatsapp ui-link null" href="{{whUrl}}"><img
+                        src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                        title="WhatsApp"></a>
+                <a id="support_telegram" class="support-telegram ui-link null"><img
+                        src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                        title="Telegram"></a>
+                <a id="support_skype" class="support-skype ui-link null"><img
+                        src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                        title="Skype"></a>
+            </div>
+            <div class="support-info">
+                <div id="supportDetail_email" class="support-detail open"><a
+                        class="ui-link"><span>{{infoEmail}}</span></a></div>
+                <!-- <div id="supportDetail_whatsapp" class="support-detail null"></div>
+                <div id="supportDetail_telegram" class="support-detail null"></div>
+                <div id="supportDetail_skype" class="support-detail null"></div>
+                <div id="supportDetail_instagram" class="support-detail null"></div> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- magic365 login -->
+
+<!--<div class="modal-body">
+            <div class="text-center mb-3">
+
+            </div>
+            <form [formGroup]="form2" (ngSubmit)="signIn('Register')">
+                <div class="input-group mb-3">
+                    <input class="form-control" type="text" name="username" formControlName="username" placeholder="Username" required/>
+        
+                </div>
+                <div *ngIf="fval.username?.invalid && (fval.username?.dirty || fval.username?.touched)">
+                    <div *ngIf="fval.username?.errors?.required && !fval.username.errors.whitespace" class="error mt-0">Enter User Name
+                    </div>
+                    <div *ngIf="fval.username.errors.whitespace" class="error mt-0">Username can not contain space.
+                    </div>
+                    <div class="error" *ngIf="fval.username.errors.minlength && !fval.username.errors.whitespace"> Please, Enter minimum 3 character</div>
+                </div>
+        
+                <div class="input-group mb-3">
+                    <input class="form-control" type="text" name="fullname" formControlName="fullname" placeholder="Full name" required/>
+        
+                </div>
+                <div *ngIf="fval.fullname?.invalid && (fval.fullname?.dirty || fval.fullname?.touched)">
+                    <div *ngIf="fval.fullname?.errors && fval.fullname?.errors?.required" class="error mt-0">Enter Full name</div>
+                    <div class="error" *ngIf="fval.fullname.errors.minlength && !fval.fullname?.errors?.required"> Please, Enter minimum 3 character</div>
+                    <div class="error" *ngIf="!fval.fullname?.errors?.required && !fval.fullname.errors.minlength && fval.fullname.errors.pattern"> Please, Enter only characters
+                    </div>
+                </div>
+        
+                <div class="input-group mb-3">
+        
+                    <div class="input-group-prepend">
+                        <div class="dropdown">
+                            <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <img [src]="countryFlag" style="max-width: 15px;">
+        </button>
+                            <div class="dropdown-menu dropdown-menu-country" aria-labelledby="dropdownMenuButton" style="max-height: 195px; background: #fff; overflow: auto;">
+                                <input type="text" placeholder="Search.." (input)="filterCountry($event.target.value)" [(ngModel)]="term" [ngModelOptions]="{standalone: true}" class="form-control p-0">
+                                <a class="dropdown-item" *ngFor="let cItem of countryCodeList" (click)="setCountryCode(cItem)"><img [src]="cItem?.flag" style="max-width: 15px;"> {{cItem?.name}} ({{cItem?.dial_code}})
+                                </a>
+                            </div>
+                        </div>
+        
+                    </div>
+                    <input class="form-control" type="text" name="phonenumber" formControlName="phonenumber" placeholder="Phone Number" required/>
+                </div>
+                <div *ngIf="fval.phonenumber?.invalid && (fval.phonenumber?.dirty || fval.phonenumber?.touched)">
+                    <div *ngIf="fval.phonenumber?.errors && fval.phonenumber?.errors?.required" class="error mt-0">Enter Phone Number
+                    </div>
+                    <div *ngIf="fval.phonenumber?.errors && !fval.phonenumber?.errors?.required && fval.phonenumber?.errors?.pattern" class="error mt-0">Please, Enter digit`s Mobile Number
+                    </div>
+        
+                    <div *ngIf="fval.phonenumber?.errors?.minlength && !fval.phonenumber?.errors?.passwordInvalid && !fval.phonenumber?.errors?.required && !fval.phonenumber?.errors?.pattern" class="error mt-0">Minimum Phone Number length is 10 digit.
+                    </div>
+                    <div *ngIf="fval.phonenumber?.errors?.maxlength && !fval.phonenumber?.errors?.passwordInvalid && !fval.phonenumber?.errors?.required && !fval.phonenumber?.errors?.pattern" class="error mt-0">Minimum Password length is 13 digit.
+                    </div>
+                </div>
+                <div class="input-group mb-3">
+                    <input class="form-control" [type]="RpasswordType" formControlName="password" name="password" required placeholder="Enter Password" />
+                    <a class="login-eye" (click)="RpasswordType = (RpasswordType === 'password' ? 'text' : 'password')">
+                        <i class="mdi" [ngClass]="{'mdi-eye-off': RpasswordType === 'password', 'mdi-eye': RpasswordType === 'text' }"></i>
+                    </a>
+        
+                </div>
+                <div *ngIf="fval.password?.invalid && (fval.password?.dirty || fval.password?.touched)">
+                    <div *ngIf="fval.password?.errors && fval.password?.errors?.required" class="error mt-0">Enter Password
+                    </div>
+                    <div *ngIf="fval.password?.errors && fval.password?.errors?.passwordInvalid" class="error mt-0">
+                        Password minimum 6 characters,1 letter, 1 digits
+                    </div>
+                    <div *ngIf="fval.password?.errors?.minlength && !fval.password?.errors?.passwordInvalid && !fval.password?.errors?.required" class="error mt-0">Minimum Password length is 6 Char.
+                    </div>
+                    <div *ngIf="fval.password?.errors?.maxlength && !fval.password?.errors?.passwordInvalid && !fval.password?.errors?.required" class="error mt-0">Maximum Password length is 20 Char.
+                    </div>
+                </div>
+        
+                <div id="recaptcha-container" class="form-group"></div>
+                <div class="input-group justify-content-end" >
+                    <p class="text-dark forgot" type="submit"> Already a member? <a (click)="gotoLogin()" class="link" data-dismiss="modal"> login</a></p>
+                </div>
+        
+                <div class="modal-footer justify-content-center">
+        
+                    <button class="login-btn btn submit-button" type="submit"> 
+        <i class="mdi mdi-soccer text-light spin-loader" *ngIf="isRSubmit"></i>
+        Register</button>
+        
+                    <div class="error" *ngIf="RegiserrorMsg">
+                        {{RegiserrorMsg}}
+                    </div>
+                </div>
+            </form>
+            
+
+        </div>-->
+
+
+
+<!--<div class="modal fade modal-s1 modal-one clear-settlement" tabindex="-1" role="dialog" aria-labelledby="myCenterModalLabel" aria-hidden="true" data-backdrop="static" >
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header m-auto">
+                        <img class="img-fluid logo-size" [src]="logoUrl">
+                       
+                        <button type="button" class="close text-light" data-dismiss="modal" aria-hidden="true">×</button>
+                    </div>
+                    <div class="modal-body">
+                        <form [formGroup]="frm" (ngSubmit)="verifyLoginCode()">
+                            <h4 class="modal-title text-dark" id="myCenterModalLabel"><b>Enter Verification code</b></h4>
+                            <div class="form-group mb-3">
+                        
+                                <div class="form-group">
+                                 
+                                    <input class="form-control text-center" type="text" name="code" formControlName="code" placeholder="Enter The Verification code" required>
+                                 
+                                </div>
+                         
+                            </div>
+        
+                            <div class="form-group text-center">
+                                <div class="button-list">
+                                    <button type="submit" class="btn submit-button btn-md">Submit</button>
+                                    <button class="btn btn-danger btn-md" data-dismiss="modal" aria-hidden="true" id="close-settlement">Close</button>
+                                </div>
+                            </div>
+                            <div class="error" *ngIf="firebaserrorMsg">
+                                {{firebaserrorMsg}}
+                            </div>
+                        </form>
+                    </div>
+                </div>
+             
+            </div>
+        
+        </div>-->
+
+
+<!--<div id="changePasswordModal" class="pop_bg"  >
+            <form [formGroup]="frm" (ngSubmit)="verifyLoginCode()">
+            <div class="pop_box"><a class="close_pop" (click)="openModel()">close_pop</a>
+                <h3>Change Password</h3>
+                <dl class="form_list">
+                    <dt>New Password</dt>
+                    <dd><input class="form-control text-center" type="text" name="code" formControlName="code" placeholder="Enter The Verification code" required><span class="must">＊</span><span
+                            id="newPasswordErrorText" class="error-text"></span></dd>
+    
+                    <dd ><a id="changePasswordBtn" class="btn-send" (click)="verifyLoginCode()">Change</a></dd>
+                    <dd *ngIf="firebaserrorMsg" id="errorMsg" class="state">{{firebaserrorMsg}}</dd>
+                </dl>
+            </div>
+        </form>
+        </div>-->
+
+
+
+<div id="changePasswordModal" class="pop_bg" [ngStyle]="{ 'display': openbetsmodel }">
+    <form [formGroup]="frm" (ngSubmit)="verifyLoginCode()">
+        <div class="pop_box"><a class="close_pop" (click)="openModel()">close_pop</a>
+            <h3>Change Password</h3>
+            <dl class="form_list">
+                <dt>verifaction code</dt>
+                <dd><input id="newPassword" formControlName="code" type="text" placeholder="Enter" value=""><span
+                        class="must">＊</span><span id="newPasswordErrorText" class="error-text"></span>
+                </dd>
+                <dd><a id="changePasswordBtn" class="btn-send" (click)="verifyLoginCode()">Submit</a></dd>
+                <dd *ngIf="firebaserrorMsg" id="errorMsg" class="state">{{firebaserrorMsg}}</dd>
+            </dl>
+        </div>
+    </form>
+</div>

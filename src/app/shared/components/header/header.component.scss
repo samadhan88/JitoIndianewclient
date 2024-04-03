@@ -1,0 +1,46 @@
+.header-loader {
+    width: 30vw;
+    height: 8vw;
+}
+
+.betdata {
+    white-space: nowrap;
+    display: inline !important;
+}
+
+.betname {
+    font-size: 3.46667vw;
+}
+
+.inplay-off img {
+    margin-right: 6px;
+    top: 1.86667vw;
+    right: 2.66667vw;
+    content: '';
+    width: 6.4vw;
+    height: 6.4vw;
+
+    background-size: contain;
+    border: 1px solid #E0E6E6;
+    border-radius: 1.06667vw;
+}
+
+.bets-back dd,
+.bets-lay dd {
+    white-space: normal !important;
+}
+
+.bets-lay .col-odds,
+.bets-back .col-odds {
+    display: block !important;
+    line-height: 1;
+}
+
+.bets-lay .col-odds span,
+.bets-back .col-odds span {
+    margin-bottom: 5px;
+}
+
+.signupbtn {
+    background: #ffe9c9 !important;
+}

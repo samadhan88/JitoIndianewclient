@@ -1,0 +1,165 @@
+.logg {
+    color: rgb(34, 34, 34);
+    background: #d27815db;
+    // background-color: var(--theme-color);
+    // background-image: linear-gradient(56deg, rgb(255, 204, 46) 4%, var(--theme-color) 42%);
+    // background-image: url('/assets/image/logo/baaji365-bg-login.jpg');
+    min-height: 100vh;
+    background-attachment: fixed;
+    position: absolute;
+    width: 100%;
+    // top: 14.66667vw;
+}
+
+.login-area {
+    margin: 5% 0%;
+}
+
+.veripopup {
+    display: block;
+    position: absolute;
+    width: -webkit-fill-available;
+    height: -webkit-fill-available;
+    background: #000000b3;
+    z-index: 9;
+}
+
+.login-head,
+.pass-head {
+    z-index: 2;
+}
+
+.validation {
+    color: #000;
+    font-weight: 700;
+    font-size: 5.4vw;
+}
+
+input {
+    position: relative;
+    background: #fff;
+    border-radius: 1.6vw;
+    color: #1e1e1e;
+    font-size: 4vw;
+    font-family: Helvetica, Tahoma, sans-serif;
+    padding: 2.66667vw 8.86667vw;
+    margin-bottom: 1.86667vw;
+    -webkit-appearance: none;
+    border-width: 0;
+    width: 100%;
+    margin-bottom: 0;
+    height: 12vw;
+    border: 1px solid rgb(111, 136, 152);
+    margin: 0 5px 5px 0;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.btn-send {
+    width: 70%;
+    margin: auto;
+    background-image: linear-gradient(-180deg, var(--theme-color) 15%, #ffa00c);
+    border-color: #bf7809;
+    color: #fff;
+}
+
+
+
+.betbuzzlogin {
+    color: rgb(34, 34, 34);
+    background-color: var(--theme-color);
+    background-image: linear-gradient(56deg, rgb(255, 204, 46) 4%, var(--theme-color) 42%);
+    min-height: 100vh;
+    background-attachment: fixed;
+}
+
+.betbuzzlogin .btn-send {
+    background-image: linear-gradient(-180deg, #464646 15%, #121212 100%);
+    border-color: #000;
+    color: var(--theme-color);
+    width: 100%;
+}
+
+.betbuzzlogin .support-wrap {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+
+.betbuzzlogin input {
+    position: relative;
+    background: #fff;
+    border-radius: 1.6vw;
+    color: #1e1e1e;
+    font-size: 4vw;
+    font-family: Helvetica, Tahoma, sans-serif;
+    padding: 2.66667vw 1.86667vw;
+    margin-bottom: 1.86667vw;
+    -webkit-appearance: none;
+    border-width: 0;
+    width: 100%;
+    margin-bottom: 0;
+    height: 11vw;
+    border: 1px solid rgb(111, 136, 152);
+    box-shadow: inset 0 0.53333vw 0 0 rgba(0, 0, 0, 0.1);
+    margin: 0 5px 5px 0;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.betbuzzlogin .form-login dd {
+    margin-bottom: 2.2vw;
+}
+
+.close_pop {
+    position: absolute;
+    right: 15px;
+    background-position: -41px -632px;
+    height: 16px;
+    width: 17px;
+    background-image: url('/assets/image/img/agent-sf42eb279ae.png');
+    background-repeat: no-repeat;
+    display: block;
+    font-size: 0;
+    text-indent: -99999px
+}
+
+.pop_bg {
+    position: absolute;
+    z-index: 20;
+    width: -webkit-fill-available;
+    background: aliceblue;
+    top: 25%;
+    padding: 5% 5%;
+    margin: 0px 5px;
+    border-radius: 10px;
+
+}
+
+.register-text {
+    display: flex;
+    justify-content: center;
+    font-size: 15px;
+    text-transform: capitalize;
+    margin-bottom: 10px !important;
+
+}
+
+.register-text a {
+    margin-left: 8px;
+    color: #1c14ff;
+    cursor: pointer;
+}
+
+.forgot-text {
+    display: flex;
+    justify-content: end;
+    font-size: 15px;
+    text-transform: capitalize;
+    margin-bottom: 10px !important;
+}
+
+.forgot-text a {
+    margin-left: 8px;
+    color: #1c14ff;
+    cursor: pointer;
+}

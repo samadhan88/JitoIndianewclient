@@ -1,0 +1,204 @@
+<!-- before login -->
+<header *ngIf="!getTokenId()">
+
+    <h1 class="top-logo" [style.backgroundImage]="'url(' + logoUrl + ')'" routerLink="/">
+
+    </h1>
+
+    <a class="login-index ui-link signupbtn" [routerLink]="['/signin']">Signup</a>
+
+    <a class="login-index ui-link" [routerLink]="['/login']">Login</a>
+
+
+
+
+</header>
+
+
+
+
+<!-- after login -->
+
+<div id="openBetsLeftSide" class="overlay left-side" style="display: none;" [ngStyle]="{ 'display': openbetsmodel }">
+    <div id="openBetSlide" class="side-wrap">
+        <div id="sideHead" class="side-head">
+            <h3 class="a-open_bets">
+                <img src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="a-open_bets">
+                Open Bets
+            </h3><a (click)="openbets()" class="close">.</a>
+        </div>
+        <div class="side-content">
+            <div class="openbetdata" [ngStyle]="{ 'display': openbetsdetailmodel }">
+
+
+                <div id="pathWrap" class="path-wrap"><a id="goBack" (click)="openDetail(null)" class="go_back"></a>
+                    <ul>
+                        <li id="eventName">{{eventData}}</li>
+                    </ul>
+                </div>
+                <h3 id="txnHeader">Matched</h3>
+                <div id="txnList" class="slip-list" *ngFor="let bitem of betData; let i = index;">
+                    <dl id="header_back" class="bets-head" style="display: flex;">
+                        <dt>
+                            <h4>{{bitem?.bType}}</h4>
+                        </dt>
+                        <dd class="col-odds"><span>Runs/Odds</span></dd>
+                        <dd class="col-stake"><span>Stake</span></dd>
+                        <dd class="col-profit"><span>Profit</span></dd>
+                    </dl>
+                    <dl id="txn_21164432" *ngIf="bitem?.bType=='back' || bitem?.bType=='yes' " class="bets-back"
+                        style="display: flex;">
+                        <dt><span id="sideType" class="back">{{bitem?.bType}}</span>
+                            <h4 id="selectionName">{{bitem?.runner}}</h4>
+                        </dt>
+                        <dd id="odds" class="col-odds" *ngIf="bitem?.mType=='fancy2'">
+                            <span>{{bitem?.price}}</span>
+
+                            <span>{{bitem?.rate}}</span>
+                        </dd>
+                        <dd id="odds" class="col-stake" *ngIf="bitem?.mType!='fancy2'">
+                            <span>{{bitem?.rate}}</span>
+                        </dd>
+                        <dd id="stake" class="col-stake" title=" 10"><span>{{bitem?.size}}</span></dd>
+                        <dd id="pl" class="col-profit"><span>{{bitem?.win}}</span></dd>
+                        <dd id="betInfo" class="col-ref" style="display: none;">
+                            <ul>
+                                <li id="betId"></li>
+                                <li id="placeDate"></li>
+                            </ul>
+                        </dd>
+                    </dl>
+                    <dl id="txn_21164432" *ngIf="bitem?.bType=='lay' || bitem?.bType=='no'" class="bets-lay"
+                        style="display: flex;">
+                        <dt><span id="sideType" class="lay">{{bitem?.bType}}</span>
+                            <h4 id="selectionName">{{bitem?.runner}}</h4>
+                        </dt>
+                        <!-- <dd id="odds" class="col-odds"><span>{{bitem?.price}}{{bitem?.rate}}</span></dd> -->
+                        <dd id="odds" class="col-odds">
+                            <span>{{bitem?.price}}</span>
+
+                            <span>{{bitem?.rate}}</span>
+                        </dd>
+                        <dd id="stake" class="col-stake" title=" 10"><span>{{bitem?.size}}</span></dd>
+                        <dd id="pl" class="col-profit"><span>{{bitem?.win}}</span></dd>
+                        <dd id="betInfo" class="col-ref" style="display: none;">
+                            <ul>
+                                <li id="betId"></li>
+                                <li id="placeDate"></li>
+                            </ul>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+            <div *ngIf="openbetsdetailmodel!='block'">
+                <ul id="eventMenuList" class="menu-list" *ngFor="let bitem of liveBetList; let i = index;">
+                    <li id="eventMenuTemplate" class="inplay-off" (click)="openDetail(bitem)">
+                        <a class="betdata">{{bitem?.eventname}} -> {{bitem?.market}} </a>
+                        <img src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="rgb(30,30,30)" fill-rule=" evenodd" d=" M9.718 5L17 12l-7.282 7L8 17.348 13.592 12 8 6.652"/></svg>'
+                            alt="">
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- <div id="sideHead" class="side-head" [routerLink]="['/deposit']">
+    <h3 class="a-open_bets">
+        Deposit
+    </h3><a  class="close">.</a>
+</div>
+<div id="sideHead" class="side-head" [routerLink]="['/withdraw']">
+    <h3 class="a-open_bets">
+        withdraw
+    </h3><a  class="close">.</a>
+</div> -->
+
+<div class="overlay right-side" id="settingDiv" style="display: none;" [ngStyle]="{ 'display': opensettingmodel }">
+    <div class="side-wrap setting-wrap" id="settingSlide">
+        <div class="side-head">
+            <h3 class="a-setting"><img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="gif">Setting</h3><a (click)="opensetting()" class="close ui-link" id="settingClose">test</a>
+        </div>
+        <div id="coinList" class="side-content">
+            <h3>Stake</h3>
+            <dl class="setting-block" (click)="getIdStack(null)">
+                <dt>Default stake<input type="text" id="userCoin" pattern="[0-9]*" data-role="none"
+                        value="{{defaultStake}}"></dt>
+            </dl>
+            <dl id="stakeSet" *ngIf="editStake" class="setting-block stake-setting">
+                <dt>Quick Stakes</dt>
+                <ng-container *ngFor="let item of stackPriceArr; let ind= index;">
+                    <dd *ngIf="item!='' && item?.default_stake!= 1 ">
+                        <a id="coin_1" class="btn ui-link select">{{item?.bet_option}}</a>
+                    </dd>
+                </ng-container>
+                <dd class="col-stake_edit"><a id="edit" class="btn-edit ui-link" (click)="editStakeHide()">Edit
+                        Stakes</a></dd>
+            </dl>
+            <dl id="editCustomizeStakeList" *ngIf="!editStake" class="setting-block stake-setting">
+                <dt>Quick Stakes</dt>
+                <ng-container *ngFor="let item of stackPriceArr; let ind= index;">
+                    <dd *ngIf="item!='' && item?.default_stake!= 1 ">
+                        <div class="ui-input-text ui-body-inherit ui-corner-all ui-shadow-inset"
+                            (click)="getIdStack(item)"><input id="stakeEdit_{{item?.id}}" type="text" pattern="[0-9]*"
+                                [(ngModel)]="item.bet_option" value="{{item?.bet_option}}"></div>
+                    </dd>
+                </ng-container>
+                <dd class="col-stake_edit"><a id="ok" class="btn-send ui-link" (click)="editStakeHide()">OK</a></dd>
+            </dl>
+            <h3>Odds</h3>
+            <dl class="setting-block">
+                <dt>Highlight when odds change</dt>
+                <dd><a class="switch_on" id="enableSparkCheck"><input type="hidden" id="sparkValue"
+                            value="1"><span></span></a></dd>
+            </dl>
+            <h3>FancyBet</h3>
+            <dl class="setting-block">
+                <dt>Accept Any Odds</dt>
+                <dd><a id="fancyBetAcceptAnyOddsCheckBox" class="switch_on"><span></span></a></dd>
+            </dl>
+            <ul class="btn-list">
+                <li><a id="settingCancel" class="btn ui-link" (click)="opensetting()">Cancel</a></li>
+                <li><a id="settingSave" class="btn-send ui-link" (click)="saveStack()">Save</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<header *ngIf="getTokenId()">
+    <ul>
+        <li class="li-tv_bet">
+            <a id="openTV" *ngIf="checkDetailPage()" class="a-open_tv ui-link"
+                (click)="commonService.showTv = !commonService.showTv"> <span></span>
+                <!-- <img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="> -->
+            </a>
+            <a (click)="openbets()" id="openBetsBtn" class="a-open_bets ui-link betname"><img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">Bets</a>
+        </li>
+        <li class="main-wallet">
+            <a id="multiWallet" class="a-wallet ui-link">
+                <ul *ngIf="balshow && (userBal || userBal == 0)" id="accountCredit">
+                    <li><span>Main </span> <span id="betCredit">PBU
+                            {{userBal}}</span></li>
+                    <li><span>Exposure </span> <span id="totalExposure" class="red">{{userExp}}</span></li>
+                    <li class="nums">+<span id="vendorQuantity">1</span> </li>
+                </ul>
+                <img *ngIf="imageshow" class="header-loader" src="/assets/image/img/header-loader.gif" alt="">
+            </a>
+            <a (click)="Rfresh()" class="a-refresh ui-link" id="menuRefresh" title="Refresh Main Wallet"><img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="></a>
+        </li>
+        <li><a (click)="opensetting()" class="a-setting ui-link" title="Setting"><img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="></a></li>
+    </ul>
+</header>
+<div class="marquee-box" *ngIf="getTokenId()">
+    <h4>News</h4>
+    <marquee class="d-inline" data-toggle="modal" data-target=".bd-example-modal-lg" scrolldelay="300"
+        onmouseover="this.stop();" onmouseout="this.start();">
+        {{CommentData}}</marquee>
+</div>

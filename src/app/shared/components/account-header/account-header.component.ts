@@ -1,0 +1,59 @@
+import { Component, ChangeDetectorRef, OnInit, Injector, ViewChild, ElementRef } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
+import { SharedataService } from '../../services/sharedata.service';
+import { AccountService } from 'src/app/shared/services/account.service';
+import { EnvService } from 'src/app/shared/services/env.service';
+
+@Component({
+  selector: 'app-account-header',
+  templateUrl: './account-header.component.html',
+  styleUrls: ['./account-header.component.scss']
+})
+export class AccountHeaderComponent {
+  public userData: any;
+  public userBal: any;
+  public userExp: any;
+  public CommentData: any;
+  public logoUrl: string;
+  public interval300: any;
+  constructor(private auth: AuthService,
+    public commonService: SharedataService,
+    private env: EnvService,
+    private service: AccountService,
+    private cdr: ChangeDetectorRef,
+  ) {
+    this.logoUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).logo;
+    if (this.getTokenId()) {
+      this.getUserData();
+      this.interval300 = setInterval(() => {
+        this.getUserData();
+      }, 5000)
+    }
+  }
+  ngOnInit() {
+
+  }
+  getTokenId() {
+    let ROYALTOKEN_KEY: any = localStorage.getItem('ROYALTOKEN_KEY');
+    return JSON.parse(ROYALTOKEN_KEY)?.token;
+  }
+  getUserData() {
+    this.auth.headerCall().subscribe((res) => {
+      if (res.status === 1) {
+        const data = this.auth.stringDecryption(res.data);
+        this.userData = data?.balance;
+        this.userBal=(+data?.balance?.balance).toFixed(2);
+        this.userExp=(+data?.balance?.expose).toFixed(2);
+        console.log('Inside getUserData data:' + JSON.stringify(data));
+        this.CommentData = data.globalCommentary;
+        if (this.interval300) {
+        // window.localStorage.setItem('lastActiveDate', new Date().toISOString());
+        }
+      }
+    });
+
+  }
+  ngOnDestroy(){
+    clearInterval(this.interval300);
+  }
+}

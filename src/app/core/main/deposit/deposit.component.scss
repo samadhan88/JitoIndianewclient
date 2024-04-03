@@ -1,0 +1,228 @@
+.cash-option-section {
+    margin: 5% 1%;
+    background: #fff;
+    // border: 1px solid #000;
+    padding: 15px 5px 5px;
+    border-radius: 15px;
+}
+
+.cash-data-section {
+    margin: 5% 1% 20%;
+    background: #fff;
+    border: 1px solid #000;
+    padding: 15px 5px;
+    border-radius: 15px;
+}
+
+.cash-options {
+    display: flex;
+    overflow-x: scroll;
+    padding-bottom: 10px;
+}
+
+.cash-options a {
+    // margin: 0px 5px;
+    line-height: 1;
+    padding: 5px;
+}
+
+.cash-options a.active {
+    background: var(--head-background);
+    border-radius: 10px;
+}
+
+.cash-options a img {
+    width: 100px;
+}
+
+.data-input-nobutton,
+.data-input {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.data-input-nobutton label,
+.data-input label {
+    display: block;
+    font-size: 12px;
+    text-transform: capitalize;
+    color: #000;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.data-input button {
+    width: 15%;
+    height: 40px;
+    border: none;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background: #bdb9b1;
+
+}
+
+.data-input button i {
+    font-size: 16px;
+}
+
+.data-input input {
+    width: 75%;
+    height: 40px;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    background: #ebe09a;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    box-shadow: none;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 0px;
+    padding-block: 0px;
+    padding-inline: 0px;
+    text-transform: capitalize;
+}
+
+.data-input-nobutton input {
+    width: 90%;
+    height: 40px;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    background: #bdb9b1;
+    border-radius: 10px;
+    box-shadow: none;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 0px;
+    padding-block: 0px;
+    padding-inline: 0px;
+    text-transform: capitalize;
+
+}
+
+
+.utr {
+    display: block;
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Hide the browser's default radio button */
+.utr input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* Create a custom radio button */
+.checkmark {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 25px;
+    width: 25px;
+    background-color: #eee;
+    border-radius: 50%;
+}
+
+/* On mouse-over, add a grey background color */
+.utr:hover input~.checkmark {
+    background-color: #ccc;
+}
+
+/* When the radio button is checked, add a blue background */
+.utr input:checked~.checkmark {
+    background-color: #2196F3;
+}
+
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+/* Show the indicator (dot/circle) when checked */
+.utr input:checked~.checkmark:after {
+    display: block;
+}
+
+/* Style the indicator (dot/circle) */
+.utr .checkmark:after {
+    top: 9px;
+    left: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+}
+
+.utr-section {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.upload-file-section {
+    text-align: center;
+}
+
+.upload-file-section p {
+    font-size: 12px;
+}
+
+.upload-file-section input {
+    border: none;
+    text-align: center;
+    box-shadow: none;
+}
+
+.submit-div {
+    text-align: center;
+}
+
+.submit-div span {
+    display: block;
+    color: red;
+    font-size: 12px;
+    margin: 15px 0px;
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+.submit-div button {
+    width: 90%;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background: var(--head-background);
+    text-transform: capitalize;
+    font-size: 16px;
+    color: var(--theme-color);
+    font-weight: 700;
+}
+
+.info-text {
+    text-align: center;
+    margin: 3% 0;
+    font-size: 13px;
+
+}
+
+.min-max-text {
+    text-transform: capitalize;
+    font-weight: 500;
+}
+
+.status-link-text {
+    font-weight: 700;
+}

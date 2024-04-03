@@ -1,0 +1,143 @@
+<div class="cashin-page">
+    <form action="/action_page.php" [formGroup]="frm">
+        <div class="cash-option-section">
+            <div class="cash-options">
+                <a *ngFor="let item of cList" (click)="getDataList(item.slug )">
+                    <img src="{{item.image}}" alt="">
+                </a>
+            </div>
+        </div>
+
+        <div class="cash-data-section">
+            <div class="cash-data">
+
+                <div class="data-input" *ngIf="isActiveAcc">
+                    <label for=""> account name</label>
+                    <input type="text" name="accName" formControlName="accName" readonly #inputTarget>
+                    <button type="button" [ngxClipboard]="inputTarget"><i class="fa fa-copy"></i></button>
+
+                </div>
+                <div class="data-input" *ngIf="isActivemob">
+                    <label for=""> Mobile Number/ UPI ID</label>
+                    <input type="text" name="UPIID" formControlName="UPIID" readonly #inputTarget1>
+                    <button type="button" [ngxClipboard]="inputTarget1"><i class="fa fa-copy"></i></button>
+
+                </div>
+                <div class="data-input" *ngIf="isActivefield">
+                    <label for=""> Account Number</label>
+                    <input type="text" name="accNo" formControlName="accNo" readonly #inputTarget2>
+                    <button type="button" [ngxClipboard]="inputTarget2"><i class="fa fa-copy"></i></button>
+
+                </div>
+                <div class="data-input" *ngIf="isActivefield">
+                    <label for=""> IFSC Code</label>
+                    <input type="text" name="ifsccode" formControlName="ifsccode" readonly #inputTarget2>
+                    <button type="button" [ngxClipboard]="inputTarget2"><i class="fa fa-copy"></i></button>
+                </div>
+
+                <!--<div class="data-input-nobutton" *ngIf="isActiveform">
+                    <label for=""> Bank name</label>
+                    <input type="text" name="bname" formControlName="bname" readonly>
+                </div>
+
+                <div class="data-input-nobutton" *ngIf="isActiveform">
+                    <label for=""> Branch Name</label>
+                    <input type="text" name="brName" formControlName="brName" readonly>
+                </div>-->
+
+                <form action="/action_page.php" [formGroup]="form" (ngSubmit)="storeAccountDetail()">
+
+                    <div class="utr-section">
+
+                        <div *ngIf=" isUni_Pay == false">
+                            <label class="utr">Utr
+                                <input type="radio" checked="checked" name="radio" (click)="toggle1()">
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+
+
+                        <div *ngIf="isUni_Pay == false">
+                            <label class="utr">Screenshot
+                                <input type="radio" checked="checked" name="radio" (click)="toggle()">
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+
+                    </div>
+
+
+
+
+
+
+
+
+
+
+                    <div class="upload-file-section" *ngIf="isUni_Pay == false ">
+                        <p *ngIf="isUni_Pay == false">Click on the "Choose File" button to upload a screenshot:</p>
+
+
+                        <input type='file' id="imageUpload" accept=".png, .jpg, .jpeg" name="file"
+                            formControlName="file" (change)="uploadFile($event)">
+
+
+                    </div>
+
+                    <div *ngIf="isUni_Pay == false" class="data-input-nobutton">
+                        <label for="formGroupExampleInput">Utr No</label>
+                        <input type="text" name="utrNo" formControlName="utrNo" id="formGroupExampleInput"
+                            placeholder="Utr No">
+                    </div>
+                    <div *ngIf="fval['utrNo']?.invalid && (fval['utrNo']?.dirty || fval['utrNo']?.touched)">
+                        <div *ngIf="fval['utrNo']?.errors && fval['utrNo']?.errors?.['required']" class="state">
+                            Enter UTR Number
+                        </div>
+                        <div *ngIf="fval['utrNo']?.errors &&  fval['utrNo']?.errors?.['pattern']" class="state">
+                            Please, Enter digit`s UTR Number
+                        </div>
+        
+                        <div *ngIf="fval['utrNo']?.errors?.['minlength'] && !fval['utrNo']?.errors?.['passwordInvalid'] && !fval['utrNo']?.errors?.['required'] && !fval['utrNo']?.errors?.['pattern']"
+                            class="state">Minimum UTR Number length is 12 digit.
+                        </div>
+                        <div *ngIf="fval['utrNo']?.errors?.['maxlength'] && !fval['utrNo']?.errors?.['passwordInvalid'] && !fval['utrNo']?.errors?.['required'] && !fval['utrNo']?.errors?.['pattern']"
+                            class="state">Maximum UTR Number length is 12 digit.
+                        </div>
+                    </div>
+
+
+                    <div class="data-input-nobutton">
+                        <label for="formGroupExampleInput2">Amount</label>
+                        <input type="number" name="Amount" formControlName="Amount" id="formGroupExampleInput2"
+                            placeholder="Amount">
+                    </div>
+
+                    <div class="submit-div">
+                        <button>
+                            proceed payment <i class="fa fa-soccer-ball-o" *ngIf="isSubmit"></i>
+                        </button>
+
+                        <span *ngIf="errorMsg">
+                            {{errorMsg}}
+                        </span>
+                    </div>
+                    <div class="info-text">
+                        <p class="min-max-text">
+                            min: <b> {{minAm}} </b> max: <b> {{maxAm}} </b>
+                        </p>
+                        <p class="status-link-text">
+                            After 20 min check your request status. <a routerLink="/account/request"> click</a>
+                        </p>
+                    </div>
+
+
+                </form>
+
+
+
+            </div>
+        </div>
+    </form>
+
+</div>

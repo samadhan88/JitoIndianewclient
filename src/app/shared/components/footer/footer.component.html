@@ -1,0 +1,27 @@
+<nav>
+    <ul>
+        <li id="sports" routerLinkActive="select"><a class="ui-link null" [routerLink]="['/sports']"><img
+                    class="icon-sports"
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="gif">Sports</a></li>
+        <li id="inPlay" routerLinkActive="select"><a class="ui-link null" [routerLink]="['/inplay']"><img
+                    class="icon-inplay"
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="gif">In-Play</a></li>
+        <li id="home" class="main-nav" [ngClass]="{'select': router.url === '/'}"><a class="ui-link"
+                [routerLink]="['/']"><img class="icon-home"
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="gif">Home</a></li>
+        <li id="multiMarket"><a class="ui-link null"><img class="icon-pin"
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="gif">Multi Markets</a></li>
+        <li id="account" *ngIf="!getToken()" routerLinkActive="select"><a class="ui-link" [routerLink]="['/login']"><img
+                    class="icon-account"
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="gif">Account</a></li>
+        <li id="account" *ngIf="getToken()" routerLinkActive="select" [routerLink]="['/account']"><a
+                class="ui-link"><img class="icon-account"
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    alt="gif">Account</a></li>
+    </ul>
+</nav>

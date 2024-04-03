@@ -1,0 +1,38 @@
+.menu-list li img {
+    margin-right: 6px;
+    top: 1.86667vw;
+    right: 2.66667vw;
+    content: '';
+    width: 6.4vw;
+    height: 6.4vw;
+
+    background-size: contain;
+    border: 1px solid #E0E6E6;
+    border-radius: 1.06667vw;
+}
+
+.cash-button {
+    display: flex;
+    justify-content: space-evenly;
+    padding: 10px 0px;
+    background: #fff;
+}
+
+.cash-button button {
+    padding: 3px 20px;
+    text-transform: uppercase;
+    line-height: 35px;
+    border: none;
+}
+
+.cash-button .deposit-button {
+    background: var(--head-background);
+    color: var(--theme-color);
+
+}
+
+.cash-button .withdraw-button {
+    background: var(--theme-color);
+
+    color: var(--head-background);
+}
