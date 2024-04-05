@@ -143,7 +143,14 @@ header a {
     padding: 1.6vw 1.86667vw;
 }
 
+
+
 @media screen and (min-aspect-ratio: 1.3 / 1) {
+    .mobile-header {
+        display: block;
+    }
+
+
 
     html,
     body {
@@ -5992,8 +5999,9 @@ h4.game-info .game-E i:after {
     background-image: linear-gradient(-180deg, #2e4b5e 0%, #243a48 82%);
     color: #7e97a7;
     line-height: 2.1;
-    padding: 0 1.86667vw;
+    padding: 0;
     justify-content: space-between;
+    width: 100%;
 }
 
 @media screen and (min-aspect-ratio: 1.3 / 1) {

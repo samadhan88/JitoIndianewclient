@@ -2,6 +2,42 @@
 
 @media screen and (min-aspect-ratio: 4/3) {
 
+
+    // for loader
+    .loading-overlay {
+        height: 100%;
+    }
+
+    .loading-wrap {
+        width: 200px;
+        height: 100px;
+        font-size: 12px;
+        box-shadow: 0 0.44978vmax 1.49925vmax 0 rgba(0, 0, 0, 0.5);
+        border-radius: 0.74963vmax;
+        padding: 10px 0;
+    }
+
+    .loadingr {
+        position: relative;
+        width: 150px;
+        height: 80px;
+    }
+
+    .loadingr {
+        position: relative;
+        width: 120px;
+        height: 60px;
+    }
+
+    .loadingr>div {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+    }
+
+    // for loader
+
     header {
         position: fixed;
         top: 0;
@@ -34,7 +70,7 @@
     .wrap-highlight a,
     .support-wrap,
     .policy-link {
-        font-size: 1.16667vw;
+        font-size: 16px;
     }
 
     header .login-index,
@@ -63,7 +99,13 @@
         max-width: 1300px;
         margin: auto;
         position: relative;
-        margin-top: 5.24588vmax;
+        // margin-top: 5.24588vmax;
+    }
+
+    .detail-wrap {
+        max-width: 1300px;
+        margin: auto;
+        position: relative;
     }
 
     .slick-slide img {
@@ -105,7 +147,7 @@
     }
 
     .entrance-title dt {
-        font-size: 16px;
+        font-size: 12px;
         text-indent: 10px;
     }
 
@@ -123,7 +165,7 @@
     }
 
     .on_live dd {
-        font-size: 16px;
+        font-size: 12px;
         line-height: 24px;
         margin-bottom: 5px;
     }
@@ -182,7 +224,7 @@
     }
 
     .policy-link {
-        font-size: 16px;
+        font-size: 12px;
     }
 
     .policy-link {
@@ -255,26 +297,27 @@
 
     .tab-wrap,
     .tab-wrap li a {
-        font-size: 16px;
+        font-size: 12px;
     }
 
     .tab-wrap li {
         flex: 1;
         border-right: 1px solid #fff;
-        height: 45px;
-        line-height: 45px;
+        height: 38px;
+        line-height: 38px;
     }
 
 
     .highlight-list .time,
     .inplay-list .time,
     .upcoming-list .time {
-        font-size: 16px;
+        font-size: 12px;
+        line-height: 20px;
     }
 
     .game-live {
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
     }
 
     .game-fancy:after,
@@ -287,7 +330,7 @@
 
     .tab-wrap ul {
         border-radius: 0.89955vmax;
-        width: 50%;
+        width: 40%;
     }
 
     .highlight-list a,
@@ -299,8 +342,11 @@
     .inplay-list .inplay-on a:before,
     .highlight-list .inplay-off a:before,
     .inplay-list .inplay-off a:before {
-        top: 30%;
+        top: 20%;
         margin-top: 0;
+        width: 20px;
+        height: 20px;
+        margin-right: 20px;
     }
 
     .highlight-list .inplay-on .pin-on,
@@ -319,8 +365,331 @@
     .inplay-list a,
     .upcoming-list a,
     .menu-list a {
-        font-size: 16px;
+        font-size: 12px;
     }
+
+    .in-play.game-fancy,
+    .in-play.game-sportsbook,
+    .in-play.game-bookmaker,
+    .in-play.game-live {
+        width: 40px;
+        overflow: hidden;
+    }
+
+    .game-fancy,
+    .game-sportsbook,
+    .game-bookmaker,
+    .game-live {
+        height: 20px;
+    }
+
+
+    .in-play.game-fancy pre,
+    .in-play.game-sportsbook pre,
+    .in-play.game-bookmaker pre,
+    .in-play.game-live pre {
+        width: 20px;
+        height: 20px;
+    }
+
+    .in-play.game-fancy:after,
+    .in-play.game-sportsbook:after,
+    .in-play.game-bookmaker:after,
+    .in-play.game-live:after {
+        margin-left: 20px;
+    }
+
+    .game-fancy:after,
+    .game-sportsbook:after,
+    .game-bookmaker:after,
+    .game-live:after {
+        width: 12px;
+        height: 12px;
+    }
+
+    .in-play.game-fancy pre:before,
+    .in-play.game-sportsbook pre:before,
+    .in-play.game-bookmaker pre:before,
+    .in-play.game-live pre:before {
+        width: 12px;
+        height: 12px;
+    }
+
+
+    .highlight-list a,
+    .inplay-list a,
+    .upcoming-list a,
+    .menu-list a {
+        flex: 1;
+        position: relative;
+        font-size: 12px;
+        font-weight: bold;
+        line-height: 19px;
+        padding: 0.5% 0.5% 0.5% 4%;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+
+    .highlight-list li a dl {
+        display: flex;
+        align-items: center;
+    }
+
+    .wrap-highlight {
+        height: 45px;
+        border-bottom-width: 0.4vmax;
+    }
+
+    .wrap-highlight li {
+        padding-top: 20px;
+        margin-left: 1.04948vmax;
+    }
+
+    .wrap-highlight img {
+        width: 14px;
+        height: 14px;
+        margin: 0 10px 0 0;
+    }
+
+    .wrap-highlight a {
+        line-height: 25px;
+        padding: 0 10px;
+        border-radius: 0.89955vmax 0.89955vmax 0 0;
+        align-items: center;
+        text-transform: capitalize;
+        border: 1px solid #222;
+    }
+
+    .tag-new {
+        width: 40px;
+        height: 25px;
+        line-height: 20px;
+        font-size: 12px;
+    }
+
+    .tag-live {
+        top: 6px;
+        right: 0px;
+        min-width: 45px;
+        height: 17px;
+        border-radius: 0.44978vmax;
+        padding-right: 5px;
+        font-size: 12px;
+        line-height: 20px;
+        box-shadow: 0 0.14993vmax 0.44978vmax 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .tag-live strong {
+        margin-right: 5px;
+        padding: 0 3px;
+        width: 20px;
+        border-radius: 0.44978vmax 0vmax 0vmax 0.44978vmax;
+    }
+
+    .tag-live strong:before {
+        width: 15px;
+        height: 10px;
+    }
+
+    .marquee-box {
+        margin-top: 5.24588vmax;
+    }
+
+
+    .game-info {
+        padding: 0;
+
+    }
+
+
+    .info-icon img {
+        width: 20px;
+        height: 20px;
+        margin-right: 0.44978vmax;
+    }
+
+    .scoretvdiv {
+        display: flex;
+    }
+
+    .scoreframe,
+    .tvframe {
+        height: 150px;
+        width: 50%;
+    }
+
+    .tv-wrap {
+        background-color: #000;
+        height: 100%;
+    }
+
+    .tv-box {
+        height: 100%;
+        background-size: auto;
+    }
+
+    .detail-sport-header {
+        padding: 0 2%;
+        background-color: #243a48;
+        background-image: linear-gradient(-180deg, #2e4b5e 0%, #243a48 82%);
+
+    }
+
+    .tv {
+        width: 100%;
+        height: 150px;
+    }
+
+    .tv-control {
+        border-radius: 5px;
+        margin: 10px;
+    }
+
+    .tv-control a {
+        width: 25px;
+        height: 25px;
+    }
+
+    .tv-control .close:before {
+        width: 15px;
+        height: 15px;
+    }
+
+    .match-btn a {
+        width: 110px;
+        height: 30px;
+        font-size: 13px;
+    }
+
+    .match-btn .btn-refresh,
+    .match-btn .btn-pin {
+        background-size: cover;
+    }
+
+    .match-btn li:after {
+        height: 30px;
+    }
+
+    .match-btn .btn-pin,
+    .match-btn .btn-refresh {
+        padding-right: 10px;
+    }
+
+    .match-btn a:before {
+        width: 20px;
+        height: 20px;
+        margin-right: 5px;
+    }
+
+    .market-type a {
+        line-height: 35px;
+        border-radius: 17px;
+        padding: 0 20px;
+    }
+
+    .market-type {
+        height: 55px;
+        padding: 15px;
+        width: 100%;
+        display: block;
+    }
+
+    .bets-selections dt,
+    .bets-selections-head dt,
+    .trade dt,
+    .trade-2 dt {
+        font-size: 13px;
+    }
+
+    .bet-limit:after {
+        left: 45px;
+        top: 0px;
+        border-bottom: 45px solid transparent;
+        border-left: 15px solid #e0e6e6;
+    }
+
+    .bet-limit:before {
+        width: 25px;
+        height: 25px;
+        margin: 10px;
+    }
+
+    .bet-limit {
+        width: 45px;
+        height: 45px;
+    }
+
+    .bet-limit+.bets-selections-head {
+        padding-left: 55px;
+    }
+
+
+    .bets-selections-head dt {
+        font-size: 1.64918vmax;
+        padding: 5px;
+        display: flex;
+        align-items: center;
+    }
+
+    .bets-selections-head .a-depth {
+        width: 25px;
+        height: 25px;
+        margin-right: 1.04948vmax;
+    }
+
+    .bets-selections span,
+    .bets-selections-head span,
+    .trade span,
+    .trade-2 span {
+        font-size: 14px;
+    }
+
+    .bets-selections-head dt {
+        font-size: 13px;
+    }
+
+
+    .bets-selections>dd {
+        width: 70px;
+        height: 50px;
+    }
+
+
+
+    .bets-selections a {
+        padding: 5px;
+    }
+
+    .bets-selections,
+    .bets-selections-head,
+    .trade,
+    .trade-2 {
+        min-height: 50px;
+    }
+
+    .bets-selections-head {
+        min-height: 45px;
+    }
+
+
+    .bets-selections-head dd {
+        width: 70px;
+        padding: 5px;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 }
