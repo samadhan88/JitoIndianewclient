@@ -19,7 +19,7 @@
                 style="width: 157px; margin-top: 8px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain"
                 [style.backgroundImage]="'url(' + logoUrl + ')'">The
                 Betbuzz365</a></h1>
-        <ul class="account-wrap">
+        <ul class="account-wrap" *ngIf="getTokenId()">
             <li class="main-wallet" style="background-color: rgb(30, 30, 30);"><a id="multiWallet" class="a-wallet">
                     <ul id="accountCredit" style="display: flex;">
                         <li><span>Main Balance</span> <span id="betCredit">PBU
