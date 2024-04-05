@@ -12,13 +12,14 @@ import { IdleService } from './shared/services/idle.service';
 export class AppComponent {
   title = 'Jaduwin';
   public logoUrl: string;
-
+  isMobile = false;
   constructor(private env: EnvService, private idleService: IdleService, public router: Router, public authService: AuthService) {
     this.logoUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).logo;
     this.setupSYS();
 
   }
   ngOnInit() {
+    this.checkWidth(window.innerWidth);
     if (window.localStorage.getItem('lastActiveDate')) {
       const lastActiveDate = moment(window.localStorage.getItem('lastActiveDate'));
       const minutesDiff = moment().diff(lastActiveDate, 'seconds');
@@ -34,7 +35,7 @@ export class AppComponent {
         window.sessionStorage.clear();
         this.router.navigate(['/'])
       }
-      if(!window.localStorage.getItem('ROYALTOKEN_KEY') && !this.router.url.includes('casinodetail')){
+      if (!window.localStorage.getItem('ROYALTOKEN_KEY') && !this.router.url.includes('casinodetail')) {
         this.router.navigate(['/'])
       }
     });
@@ -86,5 +87,13 @@ export class AppComponent {
       window.localStorage.setItem('lastActiveDate', new Date().toISOString());
     }
     this.idleService.userDidActivity();
+  }
+
+  checkWidth(width: number) {
+    this.isMobile = width <= 600;
+  }
+  @HostListener('window:resize', ['$event'])
+  onResize(event:any) {
+    this.checkWidth(event.target.innerWidth);
   }
 }
