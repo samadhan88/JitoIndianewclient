@@ -590,9 +590,10 @@
 
     .market-type {
         height: 55px;
-        padding: 15px;
+        padding: 0px;
         width: 100%;
         display: block;
+        overflow: auto;
     }
 
     .bets-selections dt,
@@ -658,7 +659,7 @@
 
 
     .bets-selections a {
-        padding: 5px;
+        padding: 3px;
     }
 
     .bets-selections,
@@ -678,10 +679,306 @@
         padding: 5px;
     }
 
+    .bets-bookmaker .backlay_box {
+        width: 140px;
+        margin-right: 140px;
+    }
+
+    .back-gradient,
+    .lay-gradient {
+        width: 70px;
+    }
+
+    .back-gradient dd,
+    .lay-gradient dd {
+        width: 70px;
+        padding: 2px;
+    }
+
+    .back-gradient dd a,
+    .lay-gradient dd a {
+        border-radius: 3px;
+        border: 1px solid #fff;
+    }
+
+    .fancy-bet>h5,
+    .fancy-bet>h4,
+    .sports-book>h4,
+    .bets-bookmaker>h4 {
+        height: 40px;
+        font-size: 14px;
+        line-height: 14px;
+        padding: 0 0 0 1.04948vmax;
+    }
+
+    .fancy-bet>h5,
+    .fancy-bet>h4,
+    .sports-book>h4,
+    .bets-bookmaker>h4 {
+        height: 40px;
+        font-size: 14px;
+        line-height: 14px;
+        padding: 0 0 0 15px;
+    }
+
+    .fancy-bet .btn-fancy_info,
+    .sports-book .btn-fancy_info,
+    .bets-wrap .btn-fancy_info {
+        flex-basis: 50px;
+    }
+
+    .mode-land .btn-fancy_info:before,
+    .fancy-bet .btn-fancy_info:before,
+    .sports-book .btn-fancy_info:before,
+    .bets-wrap .btn-fancy_info:before {
+        width: 25px;
+        height: 25px;
+
+        background-size: contain;
+        float: none;
+        margin: 0;
+    }
+
+    .fancy_bet-head,
+    .sportsbook_bet-head {
+        line-height: 35px;
+        border-bottom-width: 3px;
+        margin-top: 15px;
+    }
+
+    .fancy_bet-head h4,
+    .sportsbook_bet-head h4 {
+        height: 35px;
+        font-size: 16px;
+        margin-right: 1.49925vmax;
+        margin-right: 15px;
+    }
+
+    .fancy_bet-head .pin-on,
+    .fancy_bet-head .pin-off {
+        width: 51px;
+        height: 35px;
+    }
+
+    .fancy_bet-head .pin-on:before,
+    .fancy_bet-head .pin-off:before {
+        left: 8px;
+        top: 4px;
+        width: 25px;
+        height: 25px;
+    }
+
+    .fancy_bet-head h4 span {
+        padding-right: 10px;
+        width: 110px;
+
+    }
+
+    .fancy_bet-head h4 span,
+    .sportsbook_bet-head h4 span {
+        padding-left: 10px;
+    }
+
+    .fancy_bet-head .in-play pre {
+        width: 25px;
+        height: 25px;
+        border-radius: 5px;
+        margin-right: 10px;
+    }
+
+    .fancy_bet-head .in-play pre:before {
+        width: 25px;
+        height: 25px;
+    }
+
+    .btn-head_rules {
+        width: 50px;
+    }
+
+    .btn-head_rules:before {
+        width: 25px;
+        height: 25px;
+    }
+
+    .pin-on,
+    .pin-off {
+        width: 25px;
+        height: 25px;
+        margin-right: 10px;
+    }
+
+    .bets-selections .suspend-fancy {
+        width: 140px;
+    }
+
+    .suspend-fancy {
+        right: 140px;
+
+    }
+
+    .bets-selections dt {
+        padding: 5px;
+    }
+
+    .bets-bookmaker .bets-selections-head ul,
+    .bets-selections dt ul,
+    .fancy-bet .bets-selections-head ul {
+        font-size: 15px;
+    }
+
+    .bets-bookmaker .bets-selections-head ul li,
+    .bets-selections dt ul li,
+    .fancy-bet .bets-selections-head ul li {
+        margin-right: 10px;
+    }
+
+    .bet_slip-wrap {
+        padding-top: 5px;
+    }
+
+    .btn-list {
+        padding: 0 10px 10px;
+        width: 75%;
+        margin-left: auto;
+    }
+
+    p.dynamic-min-bet {
+        font-size: 13px;
+        text-align: center;
+        padding: 0;
+        margin-bottom: 0;
+    }
+
+    .btn-list li {
+        flex: 1 1 50%;
+        margin-right: 15px;
+    }
+
+    .input-num {
+        font-size: 13px;
+        width: 200px;
+        line-height: 35px;
+        box-shadow: inset 0 0.29985vmax 0 0 rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+    }
+
+    .input-num a {
+        width: 35px;
+        height: 35px;
+    }
 
 
+    .icon-minus:before {
+        width: 21px;
+        height: 5px;
+    }
+
+    .icon-plus:before {
+        width: 21px;
+        height: 21px;
+    }
+
+    .icon-minus {
+        border-radius: 5px 0 0 5px;
+    }
+
+    .icon-plus {
+        border-radius: 0 5px 5px 0;
+    }
+
+    .coin-list {
+        margin-bottom: 10px;
+        display: flex;
+        width: 100%;
+        margin-left: auto;
+    }
+
+    .coin-list a {
+        line-height: 35px;
+    }
+
+    .keyboard-wrap {
+        margin-bottom: 10px;
+        width: 100%;
+        margin-left: auto;
+    }
+
+    .keyboard-wrap a {
+        font-size: 15px;
+        line-height: 45px;
+    }
+
+    .keyboard-wrap .btn-delete {
+        flex: 0 1 50px;
+    }
+
+    .keyboard-wrap .btn-delete:before {
+        width: 25px;
+        height: 20px;
+    }
+
+    .bet_slip-wrap {
+        border-left: 1px solid #7e97a7;
+
+        padding: 10px;
+        width: 50%;
+        border-bottom: 1px solid #7e97a7;
+        margin-left: auto;
+    }
+
+    .fancy_info-popup,
+    .limit_info-popup {
+        right: 15px;
+        border-radius: 6px;
+    }
+
+    .fancy_info-popup dl,
+    .limit_info-popup dl {
+        padding: 0 5px 5px;
+    }
+
+    .close:before {
+        width: 15px;
+        height: 15px;
+    }
+
+    .fancy_info-popup .close,
+    .limit_info-popup .close {
+        width: 35px;
+        height: 50px;
+    }
+
+    .fancy_info-popup dd,
+    .limit_info-popup dd {
+        line-height: 15px;
 
 
+    }
+
+    .whichmarket {
+        padding: 1px 8px;
+        border-radius: 50%;
+        margin-left: 3px;
+    }
+
+    .fancy_info-popup dt,
+    .limit_info-popup dt {
+        height: 20px;
+        font-size: 15px;
+        line-height: 20px;
+        padding: 5px 0;
+    }
+
+    .fancy_info-popup dl,
+    .limit_info-popup dl {
+        padding: 0 5px 5px;
+    }
+
+    .fancy_info-popup,
+    .limit_info-popup {
+        right: 15px;
+        border-radius: 6px;
+    }
 
 
 
