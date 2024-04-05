@@ -24,11 +24,13 @@
         <div ngxSlickItem class="slide">
             <img src="/assets/image/media/casino3.beee50bc.jpg" alt="" width="100%">
         </div>
+        <div ngxSlickItem class="slide">
+            <img src="/assets/image/media/3.jpg" alt="" width="100%">
+        </div>
     </ngx-slick-carousel>
 
     <div class="gamehall">
-        <a *ngIf="operatorId!=10001" [routerLink]="['/inplay']"
-            style="grid-column: 1 / span 2;  aspect-ratio: 1 / 0.5;">
+        <a *ngIf="operatorId!=10001" [routerLink]="['/inplay']" style="" class="sports-title">
             <dl class="entrance-title">
                 <dt>Sports</dt>
                 <dd style="background-image: var(--theme-edge-casino);"><span>Play Now</span></dd>
@@ -47,8 +49,7 @@
             </dl><img src="/assets/image/media/Banner-1.jpg" alt="" draggable="false" loading="lazy">
         </a>
 
-        <a *ngIf="operatorId==10001" [routerLink]="['/inplay']"
-            style="grid-column: span 2 / auto;  aspect-ratio: 1 / 0.5;">
+        <a *ngIf="operatorId==10001" [routerLink]="['/inplay']" class="sports-title">
             <dl class="entrance-title">
                 <dt>Sports</dt>
                 <dd style="background-image: var(--theme-edge-casino);"><span>Play Now</span></dd>

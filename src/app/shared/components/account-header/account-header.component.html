@@ -1,15 +1,30 @@
+<header *ngIf="!getTokenId()">
+
+    <h1 class="top-logo" [style.backgroundImage]="'url(' + logoUrl + ')'" routerLink="/">
+
+    </h1>
+
+    <a class="login-index ui-link signupbtn" [routerLink]="['/signin']">Signup</a>
+
+    <a class="login-index ui-link" [routerLink]="['/login']">Login</a>
+
+
+
+
+</header>
+
 <div class="top">
     <div class="header full-wrap">
         <h1><a [routerLink]="['/']"
-                style="width: 157px; margin-top: 8px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain" [style.backgroundImage]="'url(' + logoUrl + ')'">The
+                style="width: 157px; margin-top: 8px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain"
+                [style.backgroundImage]="'url(' + logoUrl + ')'">The
                 Betbuzz365</a></h1>
         <ul class="account-wrap">
             <li class="main-wallet" style="background-color: rgb(30, 30, 30);"><a id="multiWallet" class="a-wallet">
                     <ul id="accountCredit" style="display: flex;">
-                        <li ><span>Main Balance</span> <span id="betCredit">PBU
-                            {{userBal}}</span></li>
-                    <li ><span>Exposure</span> <span id="totalExposure"
-                            class="red">({{userExp}})</span></li>
+                        <li><span>Main Balance</span> <span id="betCredit">PBU
+                                {{userBal}}</span></li>
+                        <li><span>Exposure</span> <span id="totalExposure" class="red">({{userExp}})</span></li>
                     </ul>
                     <div class="wallet-detail" id="multiBalancePop">
                         <div class="wallet-detail-group">
