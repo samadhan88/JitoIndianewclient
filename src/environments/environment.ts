@@ -9,9 +9,9 @@ export const environment = {
     //API_GAME_URL: 'https://stagingapi.7wickets.io/api/',
 
     // For development
-    //API_URL: ' https://stagingapi.711bat.com/api/',
-    //API_ODDS_URL: ' https://odds8443.jeetoindia.games/app/',
-    //API_GAME_URL: 'https://stagingapi.711bat.com/api/',
+    API_URL: ' https://stagingapi.711bat.com/api/',
+    API_ODDS_URL: ' https://odds8443.jeetoindia.games/app/',
+    API_GAME_URL: 'https://stagingapi.711bat.com/api/',
 
     firebase:{apiKey: "AIzaSyDa1WTn4bgzm3pmdwvUAIiSruwjChaPH7o",
     authDomain: "jeetoindia-f0778.firebaseapp.com",
@@ -21,8 +21,8 @@ export const environment = {
     appId: "1:96591011:web:4242f268cf49e4e017f316",
     measurementId: "G-4TE3WGJ6B8"},
 
- API_URL:'https://api.jeetoindia.games/api/',
-     API_ODDS_URL:'https://odds8443.jeetoindia.games/app/',
-     API_GAME_URL:'https://api.jeetoindia.games/api/',
+ //API_URL:'https://api.jeetoindia.games/api/',
+   //  API_ODDS_URL:'https://odds8443.jeetoindia.games/app/',
+     //API_GAME_URL:'https://api.jeetoindia.games/api/',
 
 };
