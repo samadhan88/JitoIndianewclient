@@ -226,9 +226,9 @@ export class DetailComponent extends BaseComponent {
     }
     this.service.geteventDetail(this.eventId).subscribe((res) => {
       if (this.router.url.includes('detail')) {
-        this.interval1000 = setTimeout(() => {
+        /*this.interval1000 = setTimeout(() => {
           this.getEventDetail();
-        }, +this.eventDetailTiming || 5000);
+        }, +this.eventDetailTiming || 5000);*/
       }
       const data = this.auth.stringDecryption(res.data);
       console.log('data:' + JSON.stringify(data));
@@ -402,16 +402,16 @@ export class DetailComponent extends BaseComponent {
         this.marketArr = [];
       }
       if (!this.interval1000) {
-        this.interval1000 = setTimeout(() => {
+        /*this.interval1000 = setTimeout(() => {
           this.getEventDetail();
-        }, +this.eventDetailTiming || 7000);
+        }, +this.eventDetailTiming || 7000);*/
       }
     }, (error) => {
       this.clearSesssionBind();
       if (!this.interval1000) { // API CALL TO GET ERROR OR FAIL API CALL
-        this.interval1000 = setTimeout(() => {
+        /*this.interval1000 = setTimeout(() => {
           this.getEventDetail();
-        }, +this.eventDetailTiming || 7000);
+        }, +this.eventDetailTiming || 7000);*/
       }
       if (!this.loaderShow) {
         this.loaderShow = true;
@@ -513,7 +513,7 @@ export class DetailComponent extends BaseComponent {
                   obj.oddsDataOld = this.oddsData.oddeven.filter((odds: any) => odds.market_id === obj.marketId)[0]
                 })
               }
-              this.getOdds();
+              //this.getOdds();
             } else {
               this.isFirstLoad = false;
             }
@@ -552,7 +552,7 @@ export class DetailComponent extends BaseComponent {
                   obj.oddsDataOld = this.oddsData.ballbyball.filter((odds: any) => odds.market_id === obj.marketId)[0]
                 })
               }
-              this.getOdds();
+              //this.getOdds();
             } else {
               this.isFirstLoad = false;
             }
