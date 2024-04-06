@@ -70,7 +70,7 @@
     .wrap-highlight a,
     .support-wrap,
     .policy-link {
-        font-size: 16px;
+        font-size: 13px;
     }
 
     header .login-index,
@@ -96,10 +96,11 @@
     }
 
     .mian-wrap {
-        max-width: 1300px;
+        // max-width: 1300px;
         margin: auto;
         position: relative;
         // margin-top: 5.24588vmax;
+        width: 76.38889%;
     }
 
     .detail-wrap {
@@ -108,9 +109,10 @@
         position: relative;
     }
 
-    // .slick-slide img {
-    //     height: 250px;
-    // }
+    .slick-slide img {
+        height: 250px;
+    }
+
     .sports-title {
         grid-column: 1 / span 2;
         aspect-ratio: 1 / 0.5;
@@ -142,7 +144,7 @@
     }
 
     .mian-wrap .gamehall {
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 
     .entrance-title {
@@ -159,7 +161,7 @@
         line-height: 35px;
         height: 35px;
         text-indent: 20px;
-        font-size: 15px;
+        font-size: 13px;
         width: 100px;
     }
 
@@ -647,7 +649,7 @@
     .bets-selections-head span,
     .trade span,
     .trade-2 span {
-        font-size: 14px;
+        font-size: 10px;
     }
 
     .bets-selections-head dt {
@@ -656,7 +658,7 @@
 
 
     .bets-selections>dd {
-        width: 70px;
+        width: 10%;
         height: 50px;
     }
 
@@ -679,13 +681,13 @@
 
 
     .bets-selections-head dd {
-        width: 70px;
+        width: 10%;
         padding: 5px;
     }
 
     .bets-bookmaker .backlay_box {
-        width: 140px;
-        margin-right: 140px;
+        width: 20%;
+        margin-right: 20%;
     }
 
     .back-gradient,
@@ -812,11 +814,11 @@
     }
 
     .bets-selections .suspend-fancy {
-        width: 140px;
+        width: 20%;
     }
 
     .suspend-fancy {
-        right: 140px;
+        right: 20%;
 
     }
 

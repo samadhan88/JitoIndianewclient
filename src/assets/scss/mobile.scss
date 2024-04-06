@@ -5980,6 +5980,11 @@ h4.game-info .game-E i:after {
     .login-deskhead {
         display: none;
     }
+
+    .backdesk,
+    .laydesk {
+        display: none !important;
+    }
 }
 
 
