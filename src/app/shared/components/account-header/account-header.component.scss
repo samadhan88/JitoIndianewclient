@@ -5236,7 +5236,7 @@
 
  .header {
      height: 54px;
-     padding-top: 20px
+     padding-top: 10px
  }
 
  .header.full-wrap {
@@ -5430,7 +5430,7 @@
 
  .menu-wrap {
      min-width: 100%;
-     display: none;
+     //  display: none;
      background-image: linear-gradient(180deg, var(--theme-color1) 8%, var(--theme-color) 100%);
      line-height: 30px
  }

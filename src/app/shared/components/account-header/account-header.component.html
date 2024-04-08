@@ -1,20 +1,20 @@
-<header *ngIf="!getTokenId()">
-
-    <h1 class="top-logo" [style.backgroundImage]="'url(' + logoUrl + ')'" routerLink="/">
-
-    </h1>
-
-    <a class="login-index ui-link signupbtn" [routerLink]="['/signin']">Signup</a>
-
-    <a class="login-index ui-link" [routerLink]="['/login']">Login</a>
-
-
-
-
-</header>
-
 <div class="top">
-    <div class="header full-wrap">
+    <header *ngIf="!getTokenId()">
+
+        <h1 class="top-logo" [style.backgroundImage]="'url(' + logoUrl + ')'" routerLink="/">
+
+        </h1>
+
+        <a class="login-index ui-link signupbtn" [routerLink]="['/signin']">Signup</a>
+
+        <a class="login-index ui-link" [routerLink]="['/login']">Login</a>
+
+
+
+
+    </header>
+
+    <div *ngIf="getTokenId()" class="header full-wrap">
         <h1><a [routerLink]="['/']"
                 style="width: 157px; margin-top: 8px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain"
                 [style.backgroundImage]="'url(' + logoUrl + ')'">The
