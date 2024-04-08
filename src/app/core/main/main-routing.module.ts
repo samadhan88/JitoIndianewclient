@@ -39,8 +39,9 @@ const routes: Routes = [
     component: SportsComponent
   },
   {
-    path: 'sportsdetail',
-    component: SportdetailComponent
+    path: 'sportsdetail/:slug',
+    component: SportdetailComponent,
+    pathMatch: 'full'
   },
   {
     path: 'casinodetail/:id/:code',
