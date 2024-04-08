@@ -100,7 +100,7 @@ export class LandingPageComponent {
 getCasinoGame(){
   if(this.operatorId==1){
   this.cList=[ 
-     {"id":'800001',"game_name":'In-Play',"gamed":'1',"game_code":'RG',"image":"/assets/image/media/Banner-2.jpg"},
+     //{"id":'800001',"game_name":'In-Play',"gamed":'1',"game_code":'RG',"image":"/assets/image/media/Banner-2.jpg"},
      {"id":'400086',"game_name":'Horse Book',"gamed":'1',"game_code":'AWC',"image":"/assets/image/media/horse.64c056fc.jpg"},
      {"id":'400331',"game_name":'Ludo Bet',"gamed":'1',"game_code":'AWC',"image":"/assets/image/media/400331.jpg"},
      {"id":'100001',"game_name":'blackjack',"gamed":'0',"game_code":'EZUGI',"image":"/assets/image/media/banner_blackjack-half.jpg"},
@@ -149,7 +149,7 @@ getCasinoGame(){
 }
 else if(this.operatorId==10001){
   this.cList=[ 
-    {"id":'800001',"game_name":'In-Play',"gamed":'1',"game_code":'RG',"image":"/assets/image/media/Banner-2.jpg"},
+    //{"id":'800001',"game_name":'In-Play',"gamed":'1',"game_code":'RG',"image":"/assets/image/media/Banner-2.jpg"},
     // {"id":'400086',"game_name":'Horse Book',"gamed":'1',"game_code":'AWC',"image":"/assets/image/media/horse.64c056fc.jpg"},
     // {"id":'400331',"game_name":'Ludo Bet',"gamed":'1',"game_code":'AWC',"image":"/assets/image/media/400331.jpg"},
     {"id":'100001',"game_name":'blackjack',"gamed":'0',"game_code":'EZUGI',"image":"/assets/image/media/banner_blackjack-half.jpg"},
