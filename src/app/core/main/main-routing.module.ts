@@ -10,6 +10,7 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { DepositComponent } from './deposit/deposit.component';
 import { WithdrawComponent } from './withdraw/withdraw.component';
 import { ClipboardModule } from 'ngx-clipboard';
+import { SportdetailComponent } from './sportdetail/sportdetail.component';
 
 
 const routes: Routes = [
@@ -36,6 +37,10 @@ const routes: Routes = [
   {
     path: 'sports/:slug',
     component: SportsComponent
+  },
+  {
+    path: 'sportsdetail',
+    component: SportdetailComponent
   },
   {
     path: 'casinodetail/:id/:code',

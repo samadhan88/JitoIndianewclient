@@ -49,7 +49,7 @@
             </dl><img src="/assets/image/media/Banner-1.jpg" alt="" draggable="false" loading="lazy">
         </a>
 
-        <a *ngIf="operatorId==10001" [routerLink]="['/inplay']" class="sports-title">
+        <a *ngIf="operatorId==10001" [routerLink]="['/sports']" class="sports-title">
             <dl class="entrance-title">
                 <dt>Sports</dt>
                 <dd style="background-image: var(--theme-edge-casino);"><span>Play Now</span></dd>
@@ -67,6 +67,12 @@
                 </dd>
             </dl><img src="/assets/image/media/betbuzz365/banner_sports.0da533cd.jpg" alt="" draggable="false"
                 loading="lazy">
+        </a>
+        <a class="entrance" [routerLink]="['/inplay']">
+            <dl class="entrance-title" >
+                <dt>In-Play</dt>
+                <dd style="background-image: var(--theme-edge-casino);"><span>Play Now</span></dd>
+            </dl><img src="/assets/image/media/Banner-2.jpg" alt="" draggable="false" loading="lazy">
         </a>
 
         <a [ngClass]="{'entrance-half': gitem.gamed == 0, 'entrance': gitem.gamed == 1}" *ngFor="let gitem of cList">

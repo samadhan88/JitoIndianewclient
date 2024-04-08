@@ -1,3 +1,23 @@
+<<<<<<< HEAD
+=======
+<header *ngIf="!getTokenId()">
+    <span style="font-size:30px;cursor:pointer" *ngIf="!toggleSidebar" (click)="openNav()">&#9776;</span>
+    <span style="font-size:30px;cursor:pointer" *ngIf="toggleSidebar" (click)="closeNav()">&times;</span>
+    <!-- <a href="javascript:void(0)" class="closebtn" *ngIf="toggleSidebar" (click)="closeNav()">&times;</a> -->
+    <h1 class="top-logo" [style.backgroundImage]="'url(' + logoUrl + ')'" routerLink="/">
+
+    </h1>
+
+    <a class="login-index ui-link signupbtn" [routerLink]="['/signin']">Signup</a>
+
+    <a class="login-index ui-link" [routerLink]="['/login']">Login</a>
+
+
+
+
+</header>
+
+>>>>>>> 334f0eec83ec6e312907b7741e9efc5a27680c6e
 <div class="top">
     <header *ngIf="!getTokenId()">
 
@@ -111,3 +131,12 @@
         </div>
     </div>
 </div>
+
+
+<div id="mySidenav" class="sidenav">
+    <a href="javascript:void(0)" class="closebtn" (click)="closeNav()">&times;</a>
+    <a href="#">About</a>
+    <a [routerLink]="['/sportsdetail']">Sports</a>
+    <a href="#">Clients</a>
+    <a href="#">Contact</a>
+  </div>

@@ -16,6 +16,7 @@ export class AccountHeaderComponent {
   public CommentData: any;
   public logoUrl: string;
   public interval300: any;
+  public toggleSidebar = false;
   constructor(private auth: AuthService,
     public commonService: SharedataService,
     private env: EnvService,
@@ -55,5 +56,15 @@ export class AccountHeaderComponent {
   }
   ngOnDestroy(){
     clearInterval(this.interval300);
+  }
+
+  openNav() {
+    this.toggleSidebar = true;
+    (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "250px";
+  }
+
+  closeNav() {
+    this.toggleSidebar = false;
+    (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "0";
   }
 }
