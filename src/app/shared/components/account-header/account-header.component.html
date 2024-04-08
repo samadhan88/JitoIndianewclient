@@ -17,10 +17,16 @@
     </header>
 
     <div *ngIf="getTokenId()" class="header full-wrap">
-        <h1><a [routerLink]="['/']"
-                style="width: 157px; margin-top: 8px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain"
-                [style.backgroundImage]="'url(' + logoUrl + ')'">The
-                Betbuzz365</a></h1>
+        <div style="display: flex; margin-left: 20px;">
+            <span style="font-size:30px;cursor:pointer" *ngIf="!toggleSidebar" (click)="openNav()">&#9776;</span>
+            <span style="font-size:30px;cursor:pointer" *ngIf="toggleSidebar" (click)="closeNav()">&times;</span>
+            <h1 style="position: absolute; margin-left: 50px;"><a [routerLink]="['/']"
+                    style="width: 157px; margin-top: 8px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain"
+                    [style.backgroundImage]="'url(' + logoUrl + ')'">The
+                    Betbuzz365</a></h1>
+
+        </div>
+
         <ul class="account-wrap" *ngIf="getTokenId()">
             <li class="main-wallet" style="background-color: rgb(30, 30, 30);"><a id="multiWallet" class="a-wallet">
                     <ul id="accountCredit" style="display: flex;">
@@ -64,12 +70,13 @@
                 </a><a id="menuRefresh" class="a-refresh" title="Refresh Main Wallet"><img
                         src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="></a>
             </li>
-            <li class="account" style="padding-right: 5px;"><a id="accountPopup" style="cursor: pointer;">My Account</a>
-                <ul class="asdf inactive" id="account_pop">
+            <li class="account" style="padding-right: 5px;"><a id="accountPopup" style="cursor: pointer;"
+                    (click)="showhideacc()">My Account</a>
+                <ul class="asdf" [ngClass]="{'inactive':hideacc,'active':showacc}" id="account_pop">
                     <li>
                         <h4>client1<span class="gmt" title="Time Zone">GMT+5:30</span></h4>
                     </li>
-                    <li><a target="_blank" href="/myprofile"><i aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;My
+                    <li><a routerLink="/account/ProfitLoss"><i aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;My
                             Profile</a></li>
                     <li><a target="_blank" href="/balance"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Balance Overview</a></li>
@@ -116,9 +123,11 @@
 
 
 <div id="mySidenav" class="sidenav">
-    <a href="javascript:void(0)" class="closebtn" (click)="closeNav()">&times;</a>
-    <a href="#">About</a>
-    <a [routerLink]="['/sportsdetail']">Sports</a>
-    <a href="#">Clients</a>
-    <a href="#">Contact</a>
+    <a class="closebtn" (click)="closeNav()">&times;</a>
+    <a href="#">Home</a>
+    <a href="#">In-Play</a>
+    <a [routerLink]="['/sportsdetail']">Cricket</a>
+    <a href="#">Tennis</a>
+    <a href="#">Football</a>
+    <a href="#">Casino</a>
 </div>

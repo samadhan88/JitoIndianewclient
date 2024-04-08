@@ -5242,7 +5242,10 @@
  .header.full-wrap {
      width: 100%;
      min-height: inherit;
-     height: 54px
+     height: 54px;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
  }
 
  .header h1 {
@@ -5387,16 +5390,17 @@
      color: #1e1e1e
  }
 
- .account-wrap ul .logout {
-     padding: 7px 10px 5px
- }
+ //  .account-wrap ul .logout {
+ //      padding: 7px 10px 5px
+ //  }
 
  .account-wrap ul .logout a {
      background-color: #3a4e5a;
      border-bottom-width: 0;
      color: #fff;
      font-weight: 700;
-     border-radius: 4px
+     border-radius: 0px;
+     text-align: justify;
  }
 
  .account-wrap ul .logout img {
@@ -7576,9 +7580,9 @@
      margin-bottom: 15px;
  }
 
- .asdf {
-     visibility: hidden;
- }
+ //  .asdf {
+ //      visibility: hidden;
+ //  }
 
  .slides .slick-prev,
  .slides .slick-next {

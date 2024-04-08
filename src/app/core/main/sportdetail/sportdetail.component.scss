@@ -1,0 +1,17 @@
+h3 {
+    background: var(--h3-bg);
+    color: #fff;
+    font-size: 3.73333vw;
+    line-height: 2.2;
+    text-align: center;
+}
+
+@media screen and (min-aspect-ratio: 4/3) {
+    h3 {
+
+        font-size: 14px;
+        text-align: left;
+        padding: 0 4%;
+
+    }
+}

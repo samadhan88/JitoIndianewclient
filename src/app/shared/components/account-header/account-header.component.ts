@@ -16,6 +16,8 @@ export class AccountHeaderComponent {
   public CommentData: any;
   public logoUrl: string;
   public interval300: any;
+  public hideacc =true;
+  public showacc =false;
   public toggleSidebar = false;
   constructor(private auth: AuthService,
     public commonService: SharedataService,
@@ -33,7 +35,9 @@ export class AccountHeaderComponent {
   }
   ngOnInit() {
 
+
   }
+ 
   getTokenId() {
     let ROYALTOKEN_KEY: any = localStorage.getItem('ROYALTOKEN_KEY');
     return JSON.parse(ROYALTOKEN_KEY)?.token;
@@ -57,7 +61,10 @@ export class AccountHeaderComponent {
   ngOnDestroy(){
     clearInterval(this.interval300);
   }
-
+  showhideacc(){
+    this.hideacc = !this.hideacc;
+this.showacc= !this.showacc;
+  }
   openNav() {
     this.toggleSidebar = true;
     (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "250px";
