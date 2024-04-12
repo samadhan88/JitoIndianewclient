@@ -125,6 +125,7 @@ export class SportdetailComponent extends BaseComponent{
         this.showLoader = false;
         this.cdRef.detectChanges();
       }
+      this.showLoader = false;
     });
   }
   landingEvent(slug:any) {

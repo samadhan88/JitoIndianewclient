@@ -103,7 +103,7 @@ export class SportsComponent extends BaseComponent {
   }
   getEventListLatest() {
     this.auth.getLandingEventDetail('1').subscribe((res) => {
-      if (res.status === 1) {
+      if (res.status === 1 && res.data != null && res.data1 != null) {
         const data1 = this.auth.stringDecryption(res.responseData_array);
         const data2 = this.auth.stringDecryption(res.data);
         this.sList = data2;
@@ -117,6 +117,7 @@ export class SportsComponent extends BaseComponent {
         this.showLoader = false;
         this.cdRef.detectChanges();
       }
+      this.showLoader = false;
     });
   }
   landingEvent(slug:any) {
