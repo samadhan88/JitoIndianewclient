@@ -107,11 +107,11 @@
                 <li><a class="null" [routerLink]="['/']">Home</a></li>
                 <li><a class="null" [routerLink]="['/inplay']">In-Play</a></li>
                 <li><a class="null">Multi Market</a></li>
-                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
+                <li><a class="null" routerLink="/sportsdetail/cricket"><span id="tagLive"
                             class="tag-live"><strong></strong><span>2</span></span>Cricket</a></li>
-                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
+                <li><a class="null" routerLink="/sportsdetail/football"><span id="tagLive"
                             class="tag-live"><strong></strong><span>0</span></span>Soccer</a></li>
-                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
+                <li><a class="null" routerLink="/sportsdetail/tennis"><span id="tagLive"
                             class="tag-live"><strong></strong><span>6</span></span>Tennis</a></li>
                 <li class="dark_menu-li"><a id="casinoLoginBtn" class="casino tag-new" [routerLink]="['/']"
                         style="color: rgb(255, 255, 255);">Casino</a></li>
@@ -130,8 +130,18 @@
     <a class="closebtn" (click)="closeNav()">&times;</a>
     <a href="#">Home</a>
     <a href="#">In-Play</a>
-    <a [routerLink]="['/sportsdetail']">Cricket</a>
+    <a href="#">Cricket</a>
     <a href="#">Tennis</a>
     <a href="#">Football</a>
     <a href="#">Casino</a>
 </div>
+
+<!--<div id="mySidenav" class="sidenav">
+    <a class="closebtn" (click)="closeNav()">&times;</a>
+    <a href="#">Home</a>
+    <a routerLink="/inplay">In-Play</a>
+    <a routerLink="/sportsdetail/cricket">Cricket</a>
+    <a routerLink="/sportsdetail/tennis">Tennis</a>
+    <a routerLink="/sportsdetail/football">Football</a>
+    <a href="#">Casino</a>
+</div>-->

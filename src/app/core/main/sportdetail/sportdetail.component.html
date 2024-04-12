@@ -27,141 +27,80 @@
     </div><button class="slick-next slick-arrow" aria-label="Next" type="button" style="">Next</button>
   </ngx-slick-carousel>
 
-  <div class="wrap-highlight_list">
-    <h3>Cricket</h3>
-    <ul id="highlightList" class="highlight-list">
-      <div>
-        <div>
-          <li id="highlightEvent_-10020846" ng-reflect-ng-class="[object Object]" class="inplay-on"><a id="eventName"
-              ng-reflect-router-link="/detail/33165102/4" href="/detail/33165102/4">
-              <dl>
-                <dt><span id="streamingIcon" class="game-live" style="display: flex;">game-live</span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
-                    Liquidity</span><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><span id="dateTimeInfo" class="time">In-Play</span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--></dt>
-                <dd>Middlesex v Glamorgan </dd>
-              </dl>
-            </a><a id="multiMarketPin" class="pin-off">.</a></li>
+    <div class="wrap-highlight_list">
+        <h3>Cricket</h3>
+        <ul id="highlightList" class="highlight-list">
+            <div *ngFor="let eitem of aList">
+                <div>
+                    <li id="highlightEvent_-10020846" [ngClass]="{'inplay-on':eitem?.type ==='IN_PLAY',  'inplay-off': eitem?.type !=='IN_PLAY'}">
+                      <a
+                            id="eventName" [routerLink]="['/detail/'+eitem?.eventId+'/'+eitem?.sportId]">
+                            <dl>
+                                <dt><span id="streamingIcon" class="game-live" *ngIf="eitem?.type ===
+                                  'IN_PLAY'" style="display: flex;">game-live</span>
+                                  <span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
+                                        Liquidity</span><span id="fancyBetIcon" *ngIf="eitem?.is_fancy === 1" class="game-fancy in-play"
+                                        style="display: flex;">
+                                        <pre>in-play</pre>Fancy
+                                    </span>
+                                    <span id="bookMakerIcon" *ngIf="eitem?.is_bm === 1" class="game-bookmaker in-play" style="display: flex;">
+                                        <pre>in-play</pre>BookMaker
+                                    </span>
+                                    <span id="dateTimeInfo" *ngIf="eitem?.type ===
+                                    'IN_PLAY'" class="time">In-Play</span>
+                                    <span class="time" *ngIf="(eitem?.type !==
+                                                'IN_PLAY') && ((eitem?.time |
+                                                date: 'yyyy-MM-dd')== evTime)">
+                                        Today</span>
+                                        <span class="time" *ngIf="(eitem?.type !==
+                                                'IN_PLAY') && ((eitem?.time |
+                                                date: 'yyyy-MM-dd')== tomConv)">
+                                        Tomorrow</span>
+                                        <span class="time" *ngIf="(eitem?.type !==
+                                                'IN_PLAY') && ((eitem?.time |
+                                                date: 'yyyy-MM-dd')!= tomConv)
+                                                && ((eitem?.time | date:
+                                                'yyyy-MM-dd')!= evTime)">
+                                        {{eitem?.time | date:
+                                        'yyyy-MM-dd h:mm:ss'}}</span>
+</dt>
+                                <dd>{{eitem?.title}} </dd>
+                            </dl>
+                        </a><a id="multiMarketPin" class="pin-off">.</a></li>
+                </div>
+            </div>
+        </ul>
+    </div>
+    <div id="supportWrap" class="support-wrap">
+        <div class="support-service"><a id="support_email" class="support-fb ui-link"
+                href="https://www.facebook.com/groups/546487835985260/?ref=share"><img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    title="Email"></a><a id="support_whatsapp" class="support-whatsapp ui-link null"
+                href="https://api.whatsapp.com/send?phone=9233775439"><img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    title="WhatsApp"></a><a id="support_telegram" class="support-telegram ui-link null"><img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    title="Telegram"></a><a id="support_skype" class="support-skype ui-link null"><img
+                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                    title="Skype"></a></div>
+        <div class="support-info">
+            <div id="supportDetail_email" class="support-detail open"><a
+                    class="ui-link"><span>info@711bat.com</span></a></div>
+            <div id="supportDetail_whatsapp" class="support-detail null"></div>
+            <div id="supportDetail_telegram" class="support-detail null"></div>
+            <div id="supportDetail_skype" class="support-detail null"></div>
+            <div id="supportDetail_instagram" class="support-detail null"></div>
         </div>
-        <div>
-          <li id="highlightEvent_-10020846" ng-reflect-ng-class="[object Object]" class="inplay-on"><a id="eventName"
-              ng-reflect-router-link="/detail/33137786/4" href="/detail/33137786/4">
-              <dl>
-                <dt><span id="streamingIcon" class="game-live" style="display: flex;">game-live</span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
-                    Liquidity</span><span id="fancyBetIcon" class="game-fancy in-play" style="display: flex;">
-                    <pre>in-play</pre>Fancy
-                  </span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><span id="bookMakerIcon" class="game-bookmaker in-play" style="display: flex;">
-                    <pre>in-play</pre>BookMaker
-                  </span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><span id="dateTimeInfo" class="time">In-Play</span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--></dt>
-                <dd>Warwickshire v Worcestershire </dd>
-              </dl>
-            </a><a id="multiMarketPin" class="pin-off">.</a></li>
-        </div>
-        <div>
-          <li id="highlightEvent_-10020846" ng-reflect-ng-class="[object Object]" class="inplay-off"><a id="eventName"
-              ng-reflect-router-link="/detail/33160612/4" href="/detail/33160612/4">
-              <dl>
-                <dt><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
-                    Liquidity</span><span id="fancyBetIcon" class="game-fancy in-play" style="display: flex;">
-                    <pre>in-play</pre>Fancy
-                  </span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><span class="time"> Today</span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--></dt>
-                <dd>Chennai Super Kings v Kolkata Knight Riders </dd>
-              </dl>
-            </a><a id="multiMarketPin" class="pin-off">.</a></li>
-        </div>
-        <div>
-          <li id="highlightEvent_-10020846" ng-reflect-ng-class="[object Object]" class="inplay-off"><a id="eventName"
-              ng-reflect-router-link="/detail/33160617/4" href="/detail/33160617/4">
-              <dl>
-                <dt><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
-                    Liquidity</span><span id="fancyBetIcon" class="game-fancy in-play" style="display: flex;">
-                    <pre>in-play</pre>Fancy
-                  </span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><span class="time"> Tomorrow</span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--></dt>
-                <dd>Punjab Kings v Sunrisers Hyderabad </dd>
-              </dl>
-            </a><a id="multiMarketPin" class="pin-off">.</a></li>
-        </div>
-        <div>
-          <li id="highlightEvent_-10020846" ng-reflect-ng-class="[object Object]" class="inplay-off"><a id="eventName"
-              ng-reflect-router-link="/detail/33168433/4" href="/detail/33168433/4">
-              <dl>
-                <dt><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
-                    Liquidity</span><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><!--bindings={
-  "ng-reflect-ng-if": "false"
-}--><span class="time"> 2024-04-10 7:30:00</span><!--bindings={
-  "ng-reflect-ng-if": "true"
-}--></dt>
-                <dd>Rajasthan Royals v Gujarat Titans </dd>
-              </dl>
-            </a><a id="multiMarketPin" class="pin-off">.</a></li>
-        </div><!--bindings={
-  "ng-reflect-ng-for-of": "[object Object],[object Object"
-}-->
-      </div>
+    </div>
+    <ul class="policy-link">
+        <li><a>Privacy Policy</a></li>
+        <li><a>Terms and Conditions</a></li>
+        <li><a>Rules and Regulations</a></li>
+        <li><a>KYC</a></li>
+        <li><a>Responsible Gaming</a></li>
+        <li><a>About Us</a></li>
+        <li><a>Self-Exclusion Policy</a></li>
+        <li><a>Underage Policy</a></li>
     </ul>
   </div>
   <div id="supportWrap" class="support-wrap">
@@ -204,4 +143,3 @@
       <p>v1.07 - 2020-11-11 - 8.2MB</p>
     </div>
   </div>
-</div>
