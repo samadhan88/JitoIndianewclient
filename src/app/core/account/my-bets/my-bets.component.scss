@@ -21892,7 +21892,8 @@ td .fancy-info dt {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, .7);
-    z-index: 80
+    z-index: 80;
+    top: 0px;
 }
 
 .pop_bg:not(:target) {
