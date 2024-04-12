@@ -3,6 +3,7 @@ import { AuthService } from '../../services/auth.service';
 import { SharedataService } from '../../services/sharedata.service';
 import { AccountService } from 'src/app/shared/services/account.service';
 import { EnvService } from 'src/app/shared/services/env.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-account-header',
@@ -24,6 +25,7 @@ export class AccountHeaderComponent {
     private env: EnvService,
     private service: AccountService,
     private cdr: ChangeDetectorRef,
+    private router:Router,
   ) {
     this.logoUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).logo;
     if (this.getTokenId()) {
@@ -60,6 +62,11 @@ export class AccountHeaderComponent {
   }
   ngOnDestroy(){
     clearInterval(this.interval300);
+  }
+  logout(){
+    this.auth.logout().subscribe((res) => {
+      this.router.navigate(['/']);
+    });
   }
   showhideacc(){
     this.hideacc = !this.hideacc;
