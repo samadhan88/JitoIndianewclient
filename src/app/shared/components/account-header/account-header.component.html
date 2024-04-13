@@ -30,16 +30,16 @@
         <ul class="account-wrap" *ngIf="getTokenId()">
             <li class="main-wallet" style="background-color: rgb(30, 30, 30);"><a id="multiWallet" class="a-wallet">
                     <ul id="accountCredit" style="display: flex;">
-                        <li><span>Main Balance</span> <span id="betCredit">PBU
+                        <li><span>Main Balance </span> <span id="betCredit">INR
                                 {{userBal}}</span></li>
                         <li><span>Exposure</span> <span id="totalExposure" class="red">({{userExp}})</span></li>
                     </ul>
                     <div class="wallet-detail" id="multiBalancePop">
                         <div class="wallet-detail-group">
                             <dl class="wallet-detail-content">
-                                <dt>Main Balance</dt>
+                                <dt>Main Balance </dt>
                                 <dd class="wallet-balance-num"> <span class="badge-currency"
-                                        id="currency">PBU</span><span id="mainBalance">0.00</span></dd>
+                                        id="currency">INR</span><span id="mainBalance">0.00</span></dd>
                                 <dd class="wallet-exposure">Exposure <span id="mainExposure">0.00</span></dd>
                             </dl>
                         </div>
@@ -47,7 +47,7 @@
                             <dl id="tempDl" class="wallet-detail-content">
                                 <dt id="vendorTitle_3">BPoker Balance</dt>
                                 <dd class="wallet-balance-num"> <span class="badge-currency"
-                                        id="vendorCurrency_3">PBU</span><span id="vendorBalance_3">0</span></dd>
+                                        id="vendorCurrency_3">INR</span><span id="vendorBalance_3">0</span></dd>
                                 <dd class="wallet-recall"><button class="btn-recall" id="recall_3">Recall</button></dd>
                             </dl>
                             <dl id="recallAllDl" class="wallet-detail-content">
@@ -81,19 +81,19 @@
                             Profile</a></li>
                     <li><a routerLink="/account/balance" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Balance Overview</a></li>
-                    <li><a routerLink="/account/AccountStatement" (click)="showhideacc()"><i
-                                aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;Account Statement</a></li>
+                    <li><a routerLink="/account/AccountStatement" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Account Statement</a></li>
                     <li><a routerLink="/account/mybets" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;My
                             Bets</a></li>
-                    <li><a routerLink="/account/bethistory" (click)="showhideacc()"><i
-                                aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;Bets History</a></li>
-                    <li><a routerLink="/account/ProfitLoss" (click)="showhideacc()"><i
-                                aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;Profit &amp; Loss</a></li>
+                    <li><a routerLink="/account/bethistory" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Bets History</a></li>
+                    <li><a routerLink="/account/ProfitLoss" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Profit &amp; Loss</a></li>
                     <li><a routerLink="/account/request" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Request Status</a></li>
-                    <li><a routerLink="/account/activitylog" (click)="showhideacc()"><i
-                                aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;Activity Log</a></li>
+                    <li><a routerLink="/account/activitylog" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Activity Log</a></li>
                     <li class="logout"><a href="" id="logout">LOGOUT<img
                                 src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
                                 alt="logout"></a></li>

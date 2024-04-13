@@ -95,7 +95,7 @@
                 <ul id="eventMenuList" class="menu-list" *ngFor="let bitem of liveBetList; let i = index;">
                     <li id="eventMenuTemplate" class="inplay-off" (click)="openDetail(bitem)">
                         <a class="betdata">{{bitem?.eventname}} -> {{bitem?.market}} </a>
-                        <img src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="rgb(30,30,30)" fill-rule=" evenodd" d=" M9.718 5L17 12l-7.282 7L8 17.348 13.592 12 8 6.652"/></svg>'
+                        <img src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="rgb(49,204,197)" fill-rule=" evenodd" d=" M9.718 5L17 12l-7.282 7L8 17.348 13.592 12 8 6.652"/></svg>'
                             alt="">
                     </li>
                 </ul>
@@ -182,7 +182,7 @@
         <li class="main-wallet">
             <a id="multiWallet" class="a-wallet ui-link">
                 <ul *ngIf="balshow && (userBal || userBal == 0)" id="accountCredit">
-                    <li><span>Main </span> <span id="betCredit">PBU
+                    <li><span>Main </span> <span id="betCredit">INR
                             {{userBal}}</span></li>
                     <li><span>Exposure </span> <span id="totalExposure" class="red">{{userExp}}</span></li>
                     <li class="nums">+<span id="vendorQuantity">1</span> </li>
