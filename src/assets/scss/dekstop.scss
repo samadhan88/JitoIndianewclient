@@ -10,11 +10,16 @@
 
     .loading-wrap {
         width: 200px;
-        height: 100px;
+        height: auto;
         font-size: 12px;
-        box-shadow: 0 0.44978vmax 1.49925vmax 0 rgba(0, 0, 0, 0.5);
+        box-shadow: none;
         border-radius: 0.74963vmax;
-        padding: 10px 0;
+        padding: 0;
+    }
+
+    .loading-wrap img {
+        width: 100%;
+        box-shadow: none;
     }
 
     .loadingr {
@@ -51,7 +56,7 @@
     }
 
     .betbuzz365 header .top-logo {
-        height: 38px;
+        height: 62px;
         margin-top: 0vmax;
     }
 

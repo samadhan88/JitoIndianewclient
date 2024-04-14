@@ -1,10 +1,6 @@
-<div class="loading-overlay loader" id="loading" *ngIf="showLoader">
+<div *ngIf="showLoader" class="loading-overlay loader" id="loading">
     <div class="loading-wrap" style="display: flex;">
-        <div class="loadingr">
-            <div></div>
-            <div></div>
-        </div>
-        <p>Loading...</p>
+        <img src="/assets/image/logo/Loader.gif" alt="">
     </div>
 </div>
 <div class="mian-wrap" style="min-height: 690px;">
@@ -26,7 +22,8 @@
 
                     <li id="inPlayEvent_30062394"
                         [ngClass]="{'inplay-on': sportName === 'inplay', 'inplay-off': sportName !== 'inplay'}"
-                        *ngFor="let eitem of sitem.list"><a id="info" routerLink="/detail/{{eitem?.eventId}}/{{eitem?.sportId}}">
+                        *ngFor="let eitem of sitem.list"><a id="info"
+                            routerLink="/detail/{{eitem?.eventId}}/{{eitem?.sportId}}">
                             <dl>
                                 <dt *ngIf="sportName === 'inplay'">
                                     <span id="streamingIcon" class="game-live" *ngIf="eitem?.is_tv === 1"
@@ -39,7 +36,8 @@
                                         style="display: flex;">
                                         <pre>in-play</pre>BookMaker
                                     </span>
-                                    <span id="sportsBookIcon_2" *ngIf="sitem?.slug === 'cricket'" class="game-sportsbook">Premium
+                                    <span id="sportsBookIcon_2" *ngIf="sitem?.slug === 'cricket'"
+                                        class="game-sportsbook">Premium
                                         Cricket</span>
                                     <span id="inPlayStatus_30062394" class="time">In-Play</span>
                                 </dt>
@@ -54,7 +52,7 @@
                                         style="display: flex;">
                                         <pre>in-play</pre>BookMaker
                                     </span>
-                                    <span id="inPlayStatus_30062394" class="time"> {{eitem?.time  | date:"shortTime"}}
+                                    <span id="inPlayStatus_30062394" class="time"> {{eitem?.time | date:"shortTime"}}
                                     </span>
                                 </dt>
                                 <dt *ngIf="sportName === 'tomorrow'">
@@ -68,7 +66,8 @@
                                         style="display: flex;">
                                         <pre>in-play</pre>BookMaker
                                     </span>
-                                    <span id="inPlayStatus_30062394" class="time"> Tomorrow {{eitem?.time  |  date:"shortTime"}}
+                                    <span id="inPlayStatus_30062394" class="time"> Tomorrow {{eitem?.time |
+                                        date:"shortTime"}}
                                     </span>
                                 </dt>
                                 <dd id="eventName">{{eitem.title}}</dd>

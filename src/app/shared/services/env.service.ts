@@ -78,12 +78,12 @@ export class EnvService {
           uploadsUrl: '',
           operatorId: '10001',
           system_key: '1B1CzpjhoxaH',
-          logo: '/assets/image/logo/Lucky-11-logo.png',
-          favIcon: '/assets/image/logo/Lucky 11.ico',
-          logo_small: '/assets/image/711fevicon.ico',
+          logo: '/assets/image/logo/Panelss-Logo.png',
+          favIcon: '/assets/image/logo/Panelss.ico',
+          logo_small: '/assets/image/Panelss.ico',
           loginbg: '/assets/image/logo/KV-pic-9wickets1.png',
           theme_id: '1',
-          systemname: 'Welcome in Lucky11exch',
+          systemname: 'Welcome in Panelss',
           isActiveSYS: -1,
           systemInActiveMsg: '',
           primaryColor: '#16ACAB',
@@ -91,10 +91,10 @@ export class EnvService {
           whLink: 'https://api.whatsapp.com/send?phone=9233775439',
           themeClass: 'operator-id-1',
           apkdownloadLink: '/download/Baji365.apk',
-          downloadTag: '711bat.com',
+          downloadTag: 'Panelss.com',
           loader: '/assets/image/lcxloader.gif',
           popupbgimage: '/assets/image/KV-pic-baji.png',
-          infoEmail: 'info@711bat.com'
+          infoEmail: 'info@panelss.com'
         };
         break;
         case 10019:
