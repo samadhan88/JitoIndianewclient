@@ -1,10 +1,6 @@
 <div *ngIf="showloader" class="loading-overlay loader" id="loading">
     <div class="loading-wrap" style="display: flex;">
-        <div class="loadingr">
-            <div></div>
-            <div></div>
-        </div>
-        <p>Loading...</p>
+        <img src="/assets/image/logo/Loader.gif" alt="">
     </div>
 </div>
 
@@ -18,15 +14,21 @@
             </div>
             <ul id="path-pop" class="path-pop"></ul>
             <ul class="menu-list">
-                <li><a id="sub_menu_detail" routerLinkActive="router-link-active" routerLink="/account/myprofile">My Profile</a></li>
-                <li><a id="sub_menu_summary" routerLinkActive="router-link-active" routerLink="/account/balance">Balance Overview</a></li>
-                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active" routerLink="/account/AccountStatement">Account
+                <li><a id="sub_menu_detail" routerLinkActive="router-link-active" routerLink="/account/myprofile">My
+                        Profile</a></li>
+                <li><a id="sub_menu_summary" routerLinkActive="router-link-active" routerLink="/account/balance">Balance
+                        Overview</a></li>
+                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
+                        routerLink="/account/AccountStatement">Account
                         Statement</a></li>
-                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active" routerLink="/account/transactionHis" class="select">Transaction His</a></li>
-                <li><a id="sub_menu_my_bets" routerLinkActive="router-link-active" routerLink="/account/mybets">My Bets</a></li>
+                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
+                        routerLink="/account/transactionHis" class="select">Transaction His</a></li>
+                <li><a id="sub_menu_my_bets" routerLinkActive="router-link-active" routerLink="/account/mybets">My
+                        Bets</a></li>
                 <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
-                    routerLink="/account/request">Request Status</a></li>
-                <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active" routerLink="/account/activitylog">Activity Log</a></li>
+                        routerLink="/account/request">Request Status</a></li>
+                <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
+                        routerLink="/account/activitylog">Activity Log</a></li>
                 <li><a id="sub_menu_activity_log" (click)="openModel()">Change password</a></li>
             </ul>
         </div>
@@ -130,22 +132,25 @@
     </div>
 </div>
 
-<div id="changePasswordModal" class="pop_bg"  [ngStyle]="{ 'display': openbetsmodel }">
+<div id="changePasswordModal" class="pop_bg" [ngStyle]="{ 'display': openbetsmodel }">
     <form [formGroup]="form" (ngSubmit)="change()">
-    <div class="pop_box"><a class="close_pop" (click)="openModel()">close_pop</a>
-        <h3>Change Password</h3>
-        <dl class="form_list">
-            <dt>New Password</dt>
-            <dd><input id="newPassword"  formControlName="newPassword" type="password"  placeholder="Enter" value=""><span class="must">＊</span><span
-                    id="newPasswordErrorText" class="error-text"></span></dd>
-            <dt>New Password Confirm</dt>
-            <dd><input id="newPasswordConfirm" formControlName="newPasswordConfirm"  type="password" placeholder="Enter" value=""><span
-                    class="must">＊</span><span id="newPasswordConfirmErrorText" class="error-text"></span></dd>
-            <dt>Your Password</dt>
-            <dd><input id="changePassword"  formControlName="changePassword" type="password" placeholder="Enter" value=""><span class="must">＊</span></dd>
-            <dd ><a id="changePasswordBtn" class="btn-send" (click)="change()">Change</a></dd>
-            <dd *ngIf="errorMsg" id="errorMsg" class="state">{{errorMsg}}</dd>
-        </dl>
-    </div>
-</form>
+        <div class="pop_box"><a class="close_pop" (click)="openModel()">close_pop</a>
+            <h3>Change Password</h3>
+            <dl class="form_list">
+                <dt>New Password</dt>
+                <dd><input id="newPassword" formControlName="newPassword" type="password" placeholder="Enter"
+                        value=""><span class="must">＊</span><span id="newPasswordErrorText" class="error-text"></span>
+                </dd>
+                <dt>New Password Confirm</dt>
+                <dd><input id="newPasswordConfirm" formControlName="newPasswordConfirm" type="password"
+                        placeholder="Enter" value=""><span class="must">＊</span><span id="newPasswordConfirmErrorText"
+                        class="error-text"></span></dd>
+                <dt>Your Password</dt>
+                <dd><input id="changePassword" formControlName="changePassword" type="password" placeholder="Enter"
+                        value=""><span class="must">＊</span></dd>
+                <dd><a id="changePasswordBtn" class="btn-send" (click)="change()">Change</a></dd>
+                <dd *ngIf="errorMsg" id="errorMsg" class="state">{{errorMsg}}</dd>
+            </dl>
+        </div>
+    </form>
 </div>

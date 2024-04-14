@@ -11495,16 +11495,20 @@ h3 .check-list a:before {
 
 .loading-wrap {
     width: 40vw;
-    height: 24vw;
-    background: #fff;
+    height: auto;
+    // background: #fff;
     font-size: 3.2vw;
     color: #243a48;
-    box-shadow: 0 0.8vw 2.66667vw 0 rgba(0, 0, 0, 0.5);
+    box-shadow: none;
     border-radius: 1.33333vw;
-    padding: 1.86667vw 0;
+    padding: 0;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
+}
+
+.loading-wrap img {
+    width: 100%;
 }
 
 .loading-wrap p {
@@ -15591,9 +15595,8 @@ header {
 }
 
 .betbuzz365 header .top-logo {
-    height: 10.2667vw;
-    // background-image: url('../image/logo/Maza247.png');
-    margin-top: 0;
+    height: 14.2667vw;
+    margin-top: -2.667vw;
 }
 
 .betbuzz365 header .login-index {
@@ -15666,7 +15669,7 @@ header {
 }
 
 .betbuzz365 .wrap-highlight {
-    background-image: linear-gradient(-180deg, #ffcc2e 0%, var(--theme-color) 71%);
+    background-image: linear-gradient(-180deg, #2effea 0%, var(--theme-color) 71%);
     border-bottom-color: #000;
 }
 

@@ -17,6 +17,28 @@
     }
 }
 
+
+
+@media screen and (min-aspect-ratio: 4/3) {
+
+    .main_wrap,
+    .header {
+        position: relative;
+        width: 1349px;
+        margin: 93px auto 0;
+    }
+}
+
+@media (max-aspect-ratio: 3/4) {
+
+    .main_wrap,
+    .header {
+        position: relative;
+        width: 1349px;
+        margin: 0 auto;
+    }
+}
+
 .tc-content,
 .tc-content_few,
 .announce-content {
@@ -2121,12 +2143,7 @@ h4 .delete-pin,
     display: flex
 }
 
-.main_wrap,
-.header {
-    position: relative;
-    width: 1349px;
-    margin: 93px auto 0;
-}
+
 
 .full-wrap {
     position: relative;
@@ -2412,10 +2429,10 @@ a {
     display: inherit;
     top: 20%;
     height: 90px;
-    background-color: #fff;
+
     border-radius: 8px;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, .5);
-    padding-top: 25px;
+
+    padding-top: 0px;
     z-index: 50;
     position: absolute;
     left: 50%;

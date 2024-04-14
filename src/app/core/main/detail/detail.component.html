@@ -63,7 +63,7 @@ warning- message-wrap -->
         <li><a class="btn-refresh" style="cursor: pointer;" (click)="Refersh()">Refresh</a></li>
     </ul>
 
-    <div class="loading-overlay loader" id="loading"
+    <!-- <div class="loading-overlay loader" id="loading"
         *ngIf="!isFirstLoad || showMatchOddLoader || showFancyLoader || showBookLoader || showOddEvenLoader || showFancy3Loader || showBallByBallLoader">
         <div class="loading-wrap" style="display: flex;">
             <div class="loadingr">
@@ -72,7 +72,16 @@ warning- message-wrap -->
             </div>
             <p>Loading...</p>
         </div>
+    </div> -->
+
+
+    <div *ngIf="!isFirstLoad || showMatchOddLoader || showFancyLoader || showBookLoader || showOddEvenLoader || showFancy3Loader || showBallByBallLoader"
+        class="loading-overlay loader" id="loading">
+        <div class="loading-wrap" style="display: flex;">
+            <img src="/assets/image/logo/Loader.gif" alt="">
+        </div>
     </div>
+
 
     <div id="mainWrap" class="mian-wrap" eventtype="4" eventid="30062362" marketid="1.174202586"
         style="min-height: 690px;">
