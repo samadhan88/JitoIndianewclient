@@ -136,7 +136,20 @@
     <a href="#">Casino</a>
 </div>-->
 
-<div id="mySidenav" class="sidenav" appOutside data-badge="" (clickOutside)="onClickedOutside($event)">
+<div  *ngIf="!getTokenId()" id="mySidenav" class="sidenav" appOutside data-badge="" (clickOutside)="onClickedOutside($event)">
+    <a class="closebtn" (click)="closeNav()">&times;</a>
+    <a (click)="closeNav()"> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
+    <a routerLink="/inplay" (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>
+    <a routerLink="/sportsdetail/cricket" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/cricket.png">Cricket</a>
+    <a routerLink="/sportsdetail/tennis" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/tennis.png">Tennis</a>
+    <a routerLink="/sportsdetail/football" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/football.png">Football</a>
+    <a routerLink="/login"><img class="sidebarimg" src="/assets/image/img/casino.png">Casino</a>
+</div>
+
+<div *ngIf="getTokenId()" id="mySidenav" class="sidenav" appOutside data-badge="" (clickOutside)="onClickedOutside($event)">
     <a class="closebtn" (click)="closeNav()">&times;</a>
     <a (click)="closeNav()"> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
     <a routerLink="/inplay" (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>

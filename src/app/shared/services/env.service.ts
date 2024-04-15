@@ -94,7 +94,7 @@ export class EnvService {
           downloadTag: 'Lucky11.com',
           loader: '/assets/image/lcxloader.gif',
           popupbgimage: '/assets/image/KV-pic-baji.png',
-          infoEmail: 'info@licky11exch.com'
+          infoEmail: 'info@lucky11exch.com'
         };
         break;
         case 10019:
