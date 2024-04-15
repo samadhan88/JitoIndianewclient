@@ -4,6 +4,8 @@ import { SharedataService } from '../../services/sharedata.service';
 import { AccountService } from 'src/app/shared/services/account.service';
 import { EnvService } from 'src/app/shared/services/env.service';
 import { Router } from '@angular/router';
+import {SportList, SportListObj} from 'src/app/shared//models/dashboard';
+
 
 @Component({
   selector: 'app-account-header',
@@ -14,8 +16,12 @@ export class AccountHeaderComponent {
   public userData: any;
   public userBal: any;
   public userExp: any;
+  public criCount: any;
+  public tenCount: any;
+  public fotCount: any;
   public CommentData: any;
   public logoUrl: string;
+  public sList: SportList[] = [];
   public interval300: any;
   public hideacc =true;
   public showacc =false;
@@ -36,7 +42,7 @@ export class AccountHeaderComponent {
     }
   }
   ngOnInit() {
-
+  this.getlandingEvent();
 
   }
  
@@ -80,5 +86,32 @@ this.showacc= !this.showacc;
   closeNav() {
     this.toggleSidebar = false;
     (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "0";
+  }
+  getlandingEvent(){
+    this.auth.getLandingEventDetail('').subscribe((res) => {
+      const data= this.auth.stringDecryption(res.responseData_array);
+      const data1=this.auth.stringDecryption(res.data);
+      //console.log('data1:' + JSON.stringify(data1));
+      for (const data of data1) {
+        const cData = new SportListObj(data);
+          if(data.sport_slug=='cricket'){
+           this.criCount= data?.in_play_count
+          }
+          else if(data.sport_slug=='tennis'){
+            this.tenCount= data?.in_play_count
+          }
+          else if(data.sport_slug=='football'){
+            this.fotCount= data?.in_play_count
+          }
+          else{
+
+          }
+        this.sList.push(cData);
+      }
+      
+      this.cdr.detectChanges();
+      //this.showloader=false;
+    });
+    
   }
 }
