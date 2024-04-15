@@ -164,6 +164,21 @@ input {
     cursor: pointer;
 }
 
+.lefticon {
+    position: absolute;
+    color: rgb(156 177 189/1);
+    left: 3vw;
+    font-size: 6.4vw;
+    top: 3vw;
+}
+
+.righticon {
+    position: absolute;
+    color: #000;
+    right: 4vw;
+    font-size: 6vw;
+}
+
 @media screen and (min-aspect-ratio: 4/3) {
 
     .logg {
