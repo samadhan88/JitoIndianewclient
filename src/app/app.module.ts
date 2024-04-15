@@ -18,6 +18,7 @@ import { SignupComponent } from './public/signup/signup.component';
 import { RouterModule } from '@angular/router';
 import { ForgotPassComponent } from './public/forgot-pass/forgot-pass.component';
 import { ClipboardModule } from 'ngx-clipboard';
+import { ClickOutsideModule } from 'ng-click-outside';
 
 @NgModule({
   declarations: [
@@ -31,6 +32,7 @@ import { ClipboardModule } from 'ngx-clipboard';
     AppRoutingModule,
     SharedModule,
     FormsModule,
+    ClickOutsideModule,
     ReactiveFormsModule,
     RouterModule,
     ClipboardModule,

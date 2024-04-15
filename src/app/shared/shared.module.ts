@@ -18,7 +18,7 @@ import { AccountHeaderComponent } from './components/account-header/account-head
 import { FormsModule } from '@angular/forms';
 import { ErrorInterceptor } from './interceptor/error.interceptor';
 import { BroadcastService } from './services/broadcast.service';
-
+import { ClickOutsideModule } from 'ng-click-outside';
 
 @NgModule({
   declarations: [
@@ -31,6 +31,7 @@ import { BroadcastService } from './services/broadcast.service';
     CommonModule,
     RouterModule,
     HttpClientModule,
+    ClickOutsideModule,
     FormsModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
