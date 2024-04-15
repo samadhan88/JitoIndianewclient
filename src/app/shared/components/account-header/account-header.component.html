@@ -1,6 +1,6 @@
 <div class="top">
     <header *ngIf="!getTokenId()">
-        <span style="font-size:30px;cursor:pointer" *ngIf="!toggleSidebar" (click)="openNav()">&#9776;</span>
+        <span style="font-size:30px;cursor:pointer" id="sidenav" *ngIf="!toggleSidebar" (click)="openNav()">&#9776;</span>
         <span style="font-size:30px;cursor:pointer" *ngIf="toggleSidebar" (click)="closeNav()">&times;</span>
 
         <h1 class="top-logo" [style.backgroundImage]="'url(' + logoUrl + ')'" routerLink="/">
@@ -18,7 +18,7 @@
 
     <div *ngIf="getTokenId()" class="header full-wrap">
         <div style="display: flex; margin-left: 20px;">
-            <span style="font-size:30px;cursor:pointer" *ngIf="!toggleSidebar" (click)="openNav()">&#9776;</span>
+            <span style="font-size:30px;cursor:pointer" id="sidenav" *ngIf="!toggleSidebar" (click)="openNav()">&#9776;</span>
             <span style="font-size:30px;cursor:pointer" *ngIf="toggleSidebar" (click)="closeNav()">&times;</span>
             <h1 style="position: absolute; margin-left: 50px;"><a [routerLink]="['/']"
                     style="width: 157px; margin-top: 0px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain"
@@ -136,7 +136,7 @@
     <a href="#">Casino</a>
 </div>-->
 
-<div id="mySidenav" class="sidenav">
+<div id="mySidenav" class="sidenav" appOutside data-badge="" (clickOutside)="onClickedOutside($event)">
     <a class="closebtn" (click)="closeNav()">&times;</a>
     <a> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
     <a routerLink="/inplay"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>

@@ -87,6 +87,13 @@ this.showacc= !this.showacc;
     this.toggleSidebar = false;
     (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "0";
   }
+  onClickedOutside(e:any) {
+    //console.log('Inside onClickedOutside');
+    if(e?.target?.id!== 'sidenav' ){
+    this.toggleSidebar = false;
+    (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "0";
+    }
+  }
   getlandingEvent(){
     this.auth.getLandingEventDetail('').subscribe((res) => {
       const data= this.auth.stringDecryption(res.responseData_array);
