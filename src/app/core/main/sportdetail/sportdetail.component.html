@@ -1,108 +1,57 @@
-<div class="mian-wrap" style="min-height: 690px;"><ngx-slick-carousel class="carousel slick-initialized slick-slider"
-    ng-reflect-config="[object Object]"><button class="slick-prev slick-arrow" aria-label="Previous" type="button"
-      style="">Previous</button>
-    <div class="slick-list draggable">
-      <div class="slick-track" style="opacity: 1; width: 6090px; transform: translate3d(-2610px, 0px, 0px);">
-        <div ngxslickitem="" class="slide slick-slide slick-cloned" data-slick-index="-1" id="" aria-hidden="true"
-          style="width: 870px;" tabindex="-1"><img src="/assets/image/media/casino3.beee50bc.jpg" alt="" width="100%">
-        </div>
-        <div ngxslickitem="" class="slide slick-slide" data-slick-index="0" aria-hidden="true" style="width: 870px;"
-          tabindex="-1"><img src="/assets/image/media/casino.72b4ab9a.jpg" alt="" width="100%"></div>
-        <div ngxslickitem="" class="slide slick-slide" data-slick-index="1" aria-hidden="true" style="width: 870px;"
-          tabindex="-1"><img src="/assets/image/media/casino2.3668407d.jpg" alt="" width="100%"></div>
-        <div ngxslickitem="" class="slide slick-slide slick-current slick-active" data-slick-index="2"
-          aria-hidden="false" style="width: 870px;" tabindex="0"><img src="/assets/image/media/casino3.beee50bc.jpg"
-            alt="" width="100%">
-        </div>
-        <div ngxslickitem="" class="slide slick-slide slick-cloned" data-slick-index="3" id="" aria-hidden="true"
-          style="width: 870px;" tabindex="-1"><img src="/assets/image/media/casino.72b4ab9a.jpg" alt="" width="100%">
-        </div>
-        <div ngxslickitem="" class="slide slick-slide slick-cloned" data-slick-index="4" id="" aria-hidden="true"
-          style="width: 870px;" tabindex="-1"><img src="/assets/image/media/casino2.3668407d.jpg" alt="" width="100%">
-        </div>
-        <div ngxslickitem="" class="slide slick-slide slick-cloned" data-slick-index="5" id="" aria-hidden="true"
-          style="width: 870px;" tabindex="-1"><img src="/assets/image/media/casino3.beee50bc.jpg" alt="" width="100%">
-        </div>
-      </div>
-    </div><button class="slick-next slick-arrow" aria-label="Next" type="button" style="">Next</button>
-  </ngx-slick-carousel>
+<div class="mian-wrap" style="min-height: 690px;">
+  <div class="sports-banner">
+    <img src='{{ "/assets/image/media/" + sportname + ".jpg" }}' alt="">
 
-    <div class="wrap-highlight_list">
-        <h3>{{sportname | titlecase}}</h3>
-        <ul id="highlightList" class="highlight-list">
-            <div *ngFor="let eitem of aList">
-                <div>
-                    <li id="highlightEvent_-10020846" [ngClass]="{'inplay-on':eitem?.type ==='IN_PLAY',  'inplay-off': eitem?.type !=='IN_PLAY'}">
-                      <a
-                            id="eventName" [routerLink]="['/detail/'+eitem?.eventId+'/'+eitem?.sportId]">
-                            <dl>
-                                <dt><span id="streamingIcon" class="game-live" *ngIf="eitem?.type ===
+  </div>
+
+  <div class="wrap-highlight_list">
+    <h3>{{sportname | titlecase}}</h3>
+    <ul id="highlightList" class="highlight-list">
+      <div *ngFor="let eitem of aList">
+        <div>
+          <li id="highlightEvent_-10020846"
+            [ngClass]="{'inplay-on':eitem?.type ==='IN_PLAY',  'inplay-off': eitem?.type !=='IN_PLAY'}">
+            <a id="eventName" [routerLink]="['/detail/'+eitem?.eventId+'/'+eitem?.sportId]">
+              <dl>
+                <dt><span id="streamingIcon" class="game-live" *ngIf="eitem?.type ===
                                   'IN_PLAY'" style="display: flex;">game-live</span>
-                                  <span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
-                                        Liquidity</span><span id="fancyBetIcon" *ngIf="eitem?.is_fancy === 1" class="game-fancy in-play"
-                                        style="display: flex;">
-                                        <pre>in-play</pre>Fancy
-                                    </span>
-                                    <span id="bookMakerIcon" *ngIf="eitem?.is_bm === 1" class="game-bookmaker in-play" style="display: flex;">
-                                        <pre>in-play</pre>BookMaker
-                                    </span>
-                                    <span id="dateTimeInfo" *ngIf="eitem?.type ===
+                  <span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
+                    Liquidity</span><span id="fancyBetIcon" *ngIf="eitem?.is_fancy === 1" class="game-fancy in-play"
+                    style="display: flex;">
+                    <pre>in-play</pre>Fancy
+                  </span>
+                  <span id="bookMakerIcon" *ngIf="eitem?.is_bm === 1" class="game-bookmaker in-play"
+                    style="display: flex;">
+                    <pre>in-play</pre>BookMaker
+                  </span>
+                  <span id="dateTimeInfo" *ngIf="eitem?.type ===
                                     'IN_PLAY'" class="time">In-Play</span>
-                                    <span class="time" *ngIf="(eitem?.type !==
+                  <span class="time" *ngIf="(eitem?.type !==
                                                 'IN_PLAY') && ((eitem?.time |
                                                 date: 'yyyy-MM-dd')== evTime)">
-                                        Today</span>
-                                        <span class="time" *ngIf="(eitem?.type !==
+                    Today</span>
+                  <span class="time" *ngIf="(eitem?.type !==
                                                 'IN_PLAY') && ((eitem?.time |
                                                 date: 'yyyy-MM-dd')== tomConv)">
-                                        Tomorrow</span>
-                                        <span class="time" *ngIf="(eitem?.type !==
+                    Tomorrow</span>
+                  <span class="time" *ngIf="(eitem?.type !==
                                                 'IN_PLAY') && ((eitem?.time |
                                                 date: 'yyyy-MM-dd')!= tomConv)
                                                 && ((eitem?.time | date:
                                                 'yyyy-MM-dd')!= evTime)">
-                                        {{eitem?.time | date:
-                                        'yyyy-MM-dd h:mm:ss'}}</span>
-</dt>
-                                <dd>{{eitem?.title}} </dd>
-                            </dl>
-                        </a><a id="multiMarketPin" class="pin-off">.</a></li>
-                </div>
-            </div>
-        </ul>
-    </div>
-    <div id="supportWrap" class="support-wrap">
-        <div class="support-service"><a id="support_email" class="support-fb ui-link"
-                href="https://www.facebook.com/groups/546487835985260/?ref=share"><img
-                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
-                    title="Email"></a><a id="support_whatsapp" class="support-whatsapp ui-link null"
-                href="https://api.whatsapp.com/send?phone=9233775439"><img
-                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
-                    title="WhatsApp"></a><a id="support_telegram" class="support-telegram ui-link null"><img
-                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
-                    title="Telegram"></a><a id="support_skype" class="support-skype ui-link null"><img
-                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
-                    title="Skype"></a></div>
-        <div class="support-info">
-            <div id="supportDetail_email" class="support-detail open"><a
-                    class="ui-link"><span>info@711bat.com</span></a></div>
-            <div id="supportDetail_whatsapp" class="support-detail null"></div>
-            <div id="supportDetail_telegram" class="support-detail null"></div>
-            <div id="supportDetail_skype" class="support-detail null"></div>
-            <div id="supportDetail_instagram" class="support-detail null"></div>
+                    {{eitem?.time | date:
+                    'yyyy-MM-dd h:mm:ss'}}</span>
+                </dt>
+                <dd>{{eitem?.title}} </dd>
+              </dl>
+            </a>
+            <!-- <a id="multiMarketPin" class="pin-off">.</a> -->
+          </li>
         </div>
-    </div>
-    <ul class="policy-link">
-        <li><a>Privacy Policy</a></li>
-        <li><a>Terms and Conditions</a></li>
-        <li><a>Rules and Regulations</a></li>
-        <li><a>KYC</a></li>
-        <li><a>Responsible Gaming</a></li>
-        <li><a>About Us</a></li>
-        <li><a>Self-Exclusion Policy</a></li>
-        <li><a>Underage Policy</a></li>
+      </div>
     </ul>
   </div>
+
   <div id="supportWrap" class="support-wrap">
     <div class="support-service"><a id="support_email" class="support-fb ui-link"
         href="https://www.facebook.com/groups/546487835985260/?ref=share"><img
@@ -116,7 +65,7 @@
           src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==" title="Skype"></a>
     </div>
     <div class="support-info">
-      <div id="supportDetail_email" class="support-detail open"><a class="ui-link"><span>info@711bat.com</span></a>
+      <div id="supportDetail_email" class="support-detail open"><a class="ui-link"><span>info@licky11exch.com</span></a>
       </div>
       <div id="supportDetail_whatsapp" class="support-detail null"></div>
       <div id="supportDetail_telegram" class="support-detail null"></div>

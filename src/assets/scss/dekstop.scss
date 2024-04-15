@@ -439,7 +439,7 @@
     .menu-list a {
         flex: 1;
         position: relative;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: bold;
         line-height: 19px;
         padding: 0.5% 0.5% 0.5% 5%;
@@ -448,10 +448,10 @@
     }
 
 
-    .highlight-list li a dl {
-        display: flex;
-        align-items: center;
-    }
+    // .highlight-list li a dl {
+    //     display: flex;
+    //     align-items: center;
+    // }
 
     .wrap-highlight {
         height: 45px;
@@ -1093,6 +1093,10 @@
         visibility: hidden;
     }
 
+    .sports-banner img {
+        height: 200px;
+        width: 100%;
+    }
 
 
 

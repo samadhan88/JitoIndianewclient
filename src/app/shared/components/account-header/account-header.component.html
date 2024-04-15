@@ -94,7 +94,7 @@
                                 style="margin-top: 2px;"></i>&nbsp;Request Status</a></li>
                     <li><a routerLink="/account/activitylog" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Activity Log</a></li>
-                    <li class="logout"><a  id="logout" (click)="logout()">LOGOUT<img
+                    <li class="logout"><a id="logout" (click)="logout()">LOGOUT<img
                                 src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
                                 alt="logout"></a></li>
                 </ul>
@@ -138,10 +138,13 @@
 
 <div id="mySidenav" class="sidenav" appOutside data-badge="" (clickOutside)="onClickedOutside($event)">
     <a class="closebtn" (click)="closeNav()">&times;</a>
-    <a> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
-    <a routerLink="/inplay"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>
-    <a routerLink="/sportsdetail/cricket"><img class="sidebarimg" src="/assets/image/img/cricket.png">Cricket</a>
-    <a routerLink="/sportsdetail/tennis"><img class="sidebarimg" src="/assets/image/img/tennis.png">Tennis</a>
-    <a routerLink="/sportsdetail/football"><img class="sidebarimg" src="/assets/image/img/football.png">Football</a>
-    <a href=""><img class="sidebarimg" src="/assets/image/img/casino.png">Casino</a>
+    <a (click)="closeNav()"> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
+    <a routerLink="/inplay" (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>
+    <a routerLink="/sportsdetail/cricket" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/cricket.png">Cricket</a>
+    <a routerLink="/sportsdetail/tennis" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/tennis.png">Tennis</a>
+    <a routerLink="/sportsdetail/football" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/football.png">Football</a>
+    <a (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/casino.png">Casino</a>
 </div>

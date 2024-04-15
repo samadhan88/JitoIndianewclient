@@ -111,7 +111,7 @@
 
     </div>
 </div>
-<div class="veripopup" [ngStyle]="{ 'display': openbetsmodel }">
+<!-- <div class="veripopup" [ngStyle]="{ 'display': openbetsmodel }">
     <div id="changePasswordModal" class="pop_bg">
         <form [formGroup]="frm" (ngSubmit)="verifyLoginCode()">
             <div class="pop_box"><a class="close_pop" (click)="openModel()">close_pop</a>
@@ -127,4 +127,19 @@
             </div>
         </form>
     </div>
+</div> -->
+
+<div class="pop_bg" [ngStyle]="{ 'display': openbetsmodel }">
+    <form [formGroup]="frm" (ngSubmit)="verifyLoginCode()">
+        <div class="pop_box"><a class="close_pop" (click)="openModel()">close_pop</a>
+            <h3>Change Password</h3>
+            <dl class="form_list">
+                <dt>verifaction code</dt>
+                <dd><input id="newPassword" formControlName="code" type="text" placeholder="Enter" value="">
+                </dd>
+                <dd><a id="changePasswordBtn" class="btn-send" (click)="verifyLoginCode()">submit</a></dd>
+                <dd *ngIf="firebaserrorMsg" id="errorMsg" class="state">{{firebaserrorMsg}}</dd>
+            </dl>
+        </div>
+    </form>
 </div>
