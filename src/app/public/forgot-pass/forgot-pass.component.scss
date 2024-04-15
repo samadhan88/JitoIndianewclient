@@ -132,7 +132,7 @@ input {
     padding: 5% 5%;
     margin: 0px 5px;
     border-radius: 10px;
-
+    text-align: center;
 }
 
 .register-text {
@@ -162,6 +162,25 @@ input {
     margin-left: 8px;
     color: #a5388d;
     cursor: pointer;
+}
+
+.lefticon {
+    position: absolute;
+    color: rgb(156 177 189/1);
+    left: 3vw;
+    font-size: 6.4vw;
+    top: 3vw;
+}
+
+.righticon {
+    position: absolute;
+    color: #000;
+    right: 4vw;
+    font-size: 6vw;
+}
+
+.form_list dt {
+    margin-bottom: 20px;
 }
 
 @media screen and (min-aspect-ratio: 4/3) {
