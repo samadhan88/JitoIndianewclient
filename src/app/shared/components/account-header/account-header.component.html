@@ -76,7 +76,7 @@
                     (click)="showhideacc()">My Account</a>
                 <ul class="asdf" [ngClass]="{'inactive':hideacc,'active':showacc}" id="account_pop">
                     <li>
-                        <h4>client1<span class="gmt" title="Time Zone">GMT+5:30</span></h4>
+                        <h4>{{userName}}<span class="gmt" title="Time Zone">GMT+5:30</span></h4>
                     </li>
                     <li><a routerLink="/account/myprofile" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;My

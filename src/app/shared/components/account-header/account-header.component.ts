@@ -14,6 +14,7 @@ import {SportList, SportListObj} from 'src/app/shared//models/dashboard';
 })
 export class AccountHeaderComponent {
   public userData: any;
+  public userName: string;
   public userBal: any;
   public userExp: any;
   public criCount: any;
@@ -55,6 +56,7 @@ export class AccountHeaderComponent {
       if (res.status === 1) {
         const data = this.auth.stringDecryption(res.data);
         this.userData = data?.balance;
+        this.userName = data?.userName;
         this.userBal=(+data?.balance?.balance).toFixed(2);
         this.userExp=(+data?.balance?.expose).toFixed(2);
         console.log('Inside getUserData data:' + JSON.stringify(data));
