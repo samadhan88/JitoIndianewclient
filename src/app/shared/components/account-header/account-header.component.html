@@ -125,6 +125,8 @@
                             class="tag-live"><strong></strong><span>{{tenCount}}</span></span>Tennis</a></li>
                 <li class="dark_menu-li"><a id="casinoLoginBtn" class="casino tag-new" [routerLink]="['/']"
                         style="color: rgb(255, 255, 255);">Casino</a></li>
+                <li *ngIf="getTokenId()"><a class="null" routerLink="/deposit">deposit</a></li>
+                <li *ngIf="getTokenId()"><a class="null" routerLink="/withdraw">Withdraw</a></li>
             </ul>
             <!-- <ul class="setting-wrap" style="background-image: linear-gradient(180deg, var(--theme-color1) 8%, var(--theme-color) 100%);">
                 <li><a id="login-trigger" class="setting" style="cursor: pointer;">Setting <img
@@ -146,7 +148,8 @@
     <a href="#">Casino</a>
 </div>-->
 
-<div  *ngIf="!getTokenId()" id="mySidenav" class="sidenav" appOutside data-badge="" (clickOutside)="onClickedOutside($event)">
+<div *ngIf="!getTokenId()" id="mySidenav" class="sidenav" appOutside data-badge=""
+    (clickOutside)="onClickedOutside($event)">
     <a class="closebtn" (click)="closeNav()">&times;</a>
     <a (click)="closeNav()"> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
     <a routerLink="/inplay" (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>
@@ -157,9 +160,11 @@
     <a routerLink="/sportsdetail/football" (click)="closeNav()"><img class="sidebarimg"
             src="/assets/image/img/football.png">Football</a>
     <a routerLink="/login"><img class="sidebarimg" src="/assets/image/img/casino.png">Casino</a>
+
 </div>
 
-<div *ngIf="getTokenId()" id="mySidenav" class="sidenav" appOutside data-badge="" (clickOutside)="onClickedOutside($event)">
+<div *ngIf="getTokenId()" id="mySidenav" class="sidenav" appOutside data-badge=""
+    (clickOutside)="onClickedOutside($event)">
     <a class="closebtn" (click)="closeNav()">&times;</a>
     <a (click)="closeNav()"> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
     <a routerLink="/inplay" (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>
@@ -170,4 +175,9 @@
     <a routerLink="/sportsdetail/football" (click)="closeNav()"><img class="sidebarimg"
             src="/assets/image/img/football.png">Football</a>
     <a (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/casino.png">Casino</a>
+    <a routerLink="/deposit" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/deposit.png">Deposit</a>
+    <a routerLink="/withdraw" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/withdraw.png">Withdraw</a>
+
 </div>
