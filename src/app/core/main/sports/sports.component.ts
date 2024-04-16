@@ -103,12 +103,13 @@ export class SportsComponent extends BaseComponent {
   }
   getEventListLatest() {
     this.auth.getLandingEventDetail('1').subscribe((res) => {
-      if (res.status === 1 && res.data != null && res.data1 != null) {
+      if (res.status === 1 && res.data != null && res.data_1 != null) {
         const data1 = this.auth.stringDecryption(res.responseData_array);
         const data2 = this.auth.stringDecryption(res.data);
         this.sList = data2;
-        //        console.log("Inside getEventListLatest value of data1:" + JSON.stringify(this.sList));
+               console.log("Inside getEventListLatest value of data1:" + JSON.stringify(this.sList));
         this.aListTMP = data1;
+        console.log("Inside this.aListTMP:" + JSON.stringify(this.aListTMP));
         if (this.sportname) {
           this.aList = this.aListTMP[this.sportname];
         }
