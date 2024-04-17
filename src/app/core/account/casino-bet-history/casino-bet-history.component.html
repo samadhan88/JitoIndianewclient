@@ -3,66 +3,69 @@
         <img src="/assets/image/logo/Loader.gif" alt="">
     </div>
 </div>
-<div class="main_wrap">
-    <div class="col-left">
-        <div class="sub_path">
-            <div class="path"><a href="#path-pop" class="path-back">...</a>
-                <ul>
-                    <li class="path-last"><a href="/#">My Account</a></li>
+<div class="main-container">
+    <div class="main_wrap">
+        <div class="col-left">
+            <div class="sub_path">
+                <div class="path"><a href="#path-pop" class="path-back">...</a>
+                    <ul>
+                        <li class="path-last"><a href="/#">My Account</a></li>
+                    </ul>
+                </div>
+                <ul id="path-pop" class="path-pop"></ul>
+                <ul class="menu-list">
+                    <li><a id="sub_menu_detail" routerLinkActive="router-link-active" routerLink="/account/myprofile">My
+                            Profile</a></li>
+                    <li><a id="sub_menu_summary" routerLinkActive="router-link-active"
+                            routerLink="/account/balance">Balance
+                            Overview</a></li>
+                    <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
+                            routerLink="/account/AccountStatement">Account Statement</a></li>
+                    <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
+                            routerLink="/account/transactionHis">Transaction His</a></li>
+                    <li><a id="sub_menu_my_bets" routerLinkActive="router-link-active" routerLink="/account/mybets"
+                            class="select">My Bets</a></li>
+                    <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
+                            routerLink="/account/request">Request Status</a></li>
+                    <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
+                            routerLink="/account/activitylog">Activity Log</a></li>
+                    <li><a id="sub_menu_activity_log" (click)="openModel()">Change password</a></li>
+                </ul>
+
+            </div>
+        </div>
+        <div class="col-center report">
+            <div id="loading" class="loading-wrap" style="display: none;">
+                <ul class="loading">
+                    <li><img src="data:image/gif;base64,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"
+                            alt="loading"></li>
+                    <li>Loading...</li>
                 </ul>
             </div>
-            <ul id="path-pop" class="path-pop"></ul>
-            <ul class="menu-list">
-                <li><a id="sub_menu_detail" routerLinkActive="router-link-active" routerLink="/account/myprofile">My
-                        Profile</a></li>
-                <li><a id="sub_menu_summary" routerLinkActive="router-link-active" routerLink="/account/balance">Balance
-                        Overview</a></li>
-                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
-                        routerLink="/account/AccountStatement">Account Statement</a></li>
-                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
-                        routerLink="/account/transactionHis">Transaction His</a></li>
-                <li><a id="sub_menu_my_bets" routerLinkActive="router-link-active" routerLink="/account/mybets"
-                        class="select">My Bets</a></li>
-                <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
-                        routerLink="/account/request">Request Status</a></li>
-                <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
-                        routerLink="/account/activitylog">Activity Log</a></li>
-                <li><a id="sub_menu_activity_log" (click)="openModel()">Change password</a></li>
+            <div id="message" class="message-wrap info" style="display: none;"><a href="/#" class="btn-close">Close</a>
+                <p></p>
+            </div>
+            <h2>My Bets</h2>
+            <ul class="tab col3" style="display: flex; width: 55%;">
+                <li><a routerLinkActive="router-link-active" routerLink="/account/mybets">Current Bets</a></li>
+                <li><a routerLinkActive="router-link-active" routerLink="/account/bethistory">Bets History</a></li>
+                <li><a routerLinkActive="router-link-active" routerLink="/account/ProfitLoss">Profit &amp; Loss</a></li>
+                <li><a class="select" routerLinkActive="router-link-active"
+                        routerLink="/account/casinobetHistory">Casino
+                        History</a></li>
             </ul>
-
-        </div>
-    </div>
-    <div class="col-center report">
-        <div id="loading" class="loading-wrap" style="display: none;">
-            <ul class="loading">
-                <li><img src="data:image/gif;base64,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"
-                        alt="loading"></li>
-                <li>Loading...</li>
+            <!--<h3>Profit &amp; Loss - Main wallet</h3>-->
+            <ul class="acc-info">
+                <li class="user">{{profileData?.name}}</li>
+                <li class="time">{{dateTime}}</li>
             </ul>
-        </div>
-        <div id="message" class="message-wrap info" style="display: none;"><a href="/#" class="btn-close">Close</a>
-            <p></p>
-        </div>
-        <h2>My Bets</h2>
-        <ul class="tab col3" style="display: flex; width: 55%;">
-            <li><a routerLinkActive="router-link-active" routerLink="/account/mybets">Current Bets</a></li>
-            <li><a routerLinkActive="router-link-active" routerLink="/account/bethistory">Bets History</a></li>
-            <li><a routerLinkActive="router-link-active" routerLink="/account/ProfitLoss">Profit &amp; Loss</a></li>
-            <li><a class="select" routerLinkActive="router-link-active" routerLink="/account/casinobetHistory">Casino
-                    History</a></li>
-        </ul>
-        <!--<h3>Profit &amp; Loss - Main wallet</h3>-->
-        <ul class="acc-info">
-            <li class="user">{{profileData?.name}}</li>
-            <li class="time">{{dateTime}}</li>
-        </ul>
-        <!--<ul class="report-tab-wrap">
+            <!--<ul class="report-tab-wrap">
             <li class="report-tab " [ngClass]="{'select':matchodd}" (click)="setNewBets('match_odd')" id="reportType_exchange" data-reporttabtype="0">Exchange</li>
             <li class="report-tab null" [ngClass]="{'select':fancy2}" (click)="setNewBets('fancy2')" id="reportType_sportsBook" data-reporttabtype="2">Fancybet</li>
             <li class="report-tab null" [ngClass]="{'select':bookmake}" (click)="setNewBets('bookmaker')" id="reportType_bookMaker" data-reporttabtype="3">BookMaker</li>
             <li class="report-tab null" [ngClass]="{'select':casino}" (click)="setNewBets('casino')" id="reportType_binary" data-reporttabtype="5">casino</li>
         </ul>-->
-        <!--<div class="function-wrap">
+            <!--<div class="function-wrap">
             <ul class="input-list">
                 <div id="statusCondition">
                     <li><label>Bet Status:</label></li>
@@ -97,224 +100,228 @@
                 <li><a id="getPL" (click)="dfilter()" class="btn-send">Get History</a></li>
             </ul>
         </div>-->
-        <div id="noReportMessage" style="display: none;">
-            <p>Betting History enables you to review the bets you have placed. <br>Specify the time period during which
-                your bets were placed, the type of markets on which the bets were placed, and the sport.</p>
-            <p>Betting History is available online for the past 30 days.</p>
-        </div>
-        <div id="report">
-            <table id="matchTableTemplate" class="table-s" style="display: none;">
-                <tbody>
-                    <tr>
-                        <th width="9%" class="align-L">Bet ID</th>
-                        <th width="9%" class="align-L">PL ID</th>
-                        <th width="" class="align-L">Market</th>
-                        <th width="12%">Selection</th>
-                        <th width="4%">Type</th>
-                        <th width="8%">Bet placed</th>
-                        <th width="8%">Stake</th>
-                        <th width="8%">Avg. odds matched</th>
-                        <th width="10%">Profit/Loss</th>
-                        <th width="10%" id="userCancelTitle" style="display: none;">User Cancel</th>
-                    </tr>
+            <div id="noReportMessage" style="display: none;">
+                <p>Betting History enables you to review the bets you have placed. <br>Specify the time period during
+                    which
+                    your bets were placed, the type of markets on which the bets were placed, and the sport.</p>
+                <p>Betting History is available online for the past 30 days.</p>
+            </div>
+            <div id="report">
+                <table id="matchTableTemplate" class="table-s" style="display: none;">
+                    <tbody>
+                        <tr>
+                            <th width="9%" class="align-L">Bet ID</th>
+                            <th width="9%" class="align-L">PL ID</th>
+                            <th width="" class="align-L">Market</th>
+                            <th width="12%">Selection</th>
+                            <th width="4%">Type</th>
+                            <th width="8%">Bet placed</th>
+                            <th width="8%">Stake</th>
+                            <th width="8%">Avg. odds matched</th>
+                            <th width="10%">Profit/Loss</th>
+                            <th width="10%" id="userCancelTitle" style="display: none;">User Cancel</th>
+                        </tr>
 
-                    <tr id="matchRowTemplate" style="display: none;">
-                        <td class="align-L"><a id="betID" href="javascript: void(0);"></a></td>
-                        <td class="align-L" id="playerID"></td>
-                        <td id="matchTitle" class="align-L"></td>
-                        <td id="matchSelection"></td>
-                        <td><span id="matchType"></span></td>
-                        <td><span id="betPlaced" class="small-date"></span></td>
-                        <td id="matchStake"></td>
-                        <td id="matchAvgOdds"></td>
-                        <td><span id="pol" class="small-date"></span></td>
-                        <td id="userCancel"></td>
-                    </tr>
-                    <tr id="expandReductionRowTemplate" class="expand" style="display: none;">
-                        <td colspan="10"><img class="expand-arrow"
-                                src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
-                            <table id="txTableTemplate">
-                                <tbody>
-                                    <tr>
-                                        <th>Bet taken</th>
-                                        <th width="14%">Stake</th>
-                                        <th width="14%">Liability</th>
-                                        <th width="14%">Odds matched</th>
-                                        <th width="14%">Reduction</th>
-                                        <th width="14%">Actual Odds.</th>
-                                    </tr>
-                                    <tr id="txRowTemplate" style="display: none;">
-                                        <td><span id="betTaken" class="small-date"></span></td>
-                                        <td id="txOddsReq"></td>
-                                        <td id="txStake"></td>
-                                        <td id="txLiability"></td>
-                                        <td id="txOddsMatched"></td>
-                                        <td id="reduction"></td>
-                                        <td id="actualOdds"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                    <tr id="expandRowTemplate" class="expand" style="display: none;">
-                        <td colspan="2"></td>
-                        <td colspan="8"><img class="expand-arrow"
-                                src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
-                            <table id="txTableTemplate">
-                                <tbody>
-                                    <tr>
-                                        <th>Bet taken</th>
-                                        <th width="17%">Stake</th>
-                                        <th width="24%">Liability</th>
-                                        <th width="24%">Odds matched</th>
-                                    </tr>
-                                    <tr id="txRowTemplate" style="display: none;">
-                                        <td><span id="betTaken" class="small-date"></span></td>
-                                        <td id="txOddsReq"></td>
-                                        <td id="txStake"></td>
-                                        <td id="txLiability"></td>
-                                        <td id="txOddsMatched"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            <table id="matchTable" class="table-s" style="display: table;">
-                <tbody>
-                    <tr>
-                        <th width="9%" class="align-L">ID</th>
-                        <th width="9%" class="align-L">platform</th>
-                        <th width="" class="align-L">Transaction Id</th>
-                        <th width="12%">round Id</th>
-                        <th width="10%">Bet Amount</th>
-                        <th width="10%">Win Amount</th>
-                        <th width="10%">Bet placed</th>
+                        <tr id="matchRowTemplate" style="display: none;">
+                            <td class="align-L"><a id="betID" href="javascript: void(0);"></a></td>
+                            <td class="align-L" id="playerID"></td>
+                            <td id="matchTitle" class="align-L"></td>
+                            <td id="matchSelection"></td>
+                            <td><span id="matchType"></span></td>
+                            <td><span id="betPlaced" class="small-date"></span></td>
+                            <td id="matchStake"></td>
+                            <td id="matchAvgOdds"></td>
+                            <td><span id="pol" class="small-date"></span></td>
+                            <td id="userCancel"></td>
+                        </tr>
+                        <tr id="expandReductionRowTemplate" class="expand" style="display: none;">
+                            <td colspan="10"><img class="expand-arrow"
+                                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
+                                <table id="txTableTemplate">
+                                    <tbody>
+                                        <tr>
+                                            <th>Bet taken</th>
+                                            <th width="14%">Stake</th>
+                                            <th width="14%">Liability</th>
+                                            <th width="14%">Odds matched</th>
+                                            <th width="14%">Reduction</th>
+                                            <th width="14%">Actual Odds.</th>
+                                        </tr>
+                                        <tr id="txRowTemplate" style="display: none;">
+                                            <td><span id="betTaken" class="small-date"></span></td>
+                                            <td id="txOddsReq"></td>
+                                            <td id="txStake"></td>
+                                            <td id="txLiability"></td>
+                                            <td id="txOddsMatched"></td>
+                                            <td id="reduction"></td>
+                                            <td id="actualOdds"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr id="expandRowTemplate" class="expand" style="display: none;">
+                            <td colspan="2"></td>
+                            <td colspan="8"><img class="expand-arrow"
+                                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
+                                <table id="txTableTemplate">
+                                    <tbody>
+                                        <tr>
+                                            <th>Bet taken</th>
+                                            <th width="17%">Stake</th>
+                                            <th width="24%">Liability</th>
+                                            <th width="24%">Odds matched</th>
+                                        </tr>
+                                        <tr id="txRowTemplate" style="display: none;">
+                                            <td><span id="betTaken" class="small-date"></span></td>
+                                            <td id="txOddsReq"></td>
+                                            <td id="txStake"></td>
+                                            <td id="txLiability"></td>
+                                            <td id="txOddsMatched"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table id="matchTable" class="table-s" style="display: table;">
+                    <tbody>
+                        <tr>
+                            <th width="9%" class="align-L">ID</th>
+                            <th width="9%" class="align-L">platform</th>
+                            <th width="" class="align-L">Transaction Id</th>
+                            <th width="12%">round Id</th>
+                            <th width="10%">Bet Amount</th>
+                            <th width="10%">Win Amount</th>
+                            <th width="10%">Bet placed</th>
 
-                        <!--<th width="8%">Avg. odds matched</th>-->
-                        <th width="10%">status</th>
-                        <th width="10%" id="userCancelTitle" style="display: none;">User Cancel</th>
-                    </tr>
-                    <tr id="matchRowTemplate" *ngFor="let bitem of bList; let i = index;">
-                        <td class="align-L"><a id="betID" href="javascript: void(0);"
-                                class="expand-close">{{bitem?._id}}</a></td>
-                        <td class="align-L" id="playerID">{{bitem?.game_code}}</td>
-                        <td class="align-L" id="siteName" style="display: none;"></td>
-                        <td id="matchTitle" class="align-L">{{bitem?.transaction_id}}</td>
-                        <td id="matchSelection">{{bitem?.round_id}}</td>
-                        <td><span id="matchType"></span>{{bitem?.amount}}</td>
-                        <td>{{bitem?.pl}}</td>
-                        <!--<td id="matchOddsReq">{{item?.price}}</td>-->
-                        <td id="matchStake">{{bitem?.date}}</td>
-                        <!--<td id="matchAvgOdds">{{bitem?.price}}</td>-->
+                            <!--<th width="8%">Avg. odds matched</th>-->
+                            <th width="10%">status</th>
+                            <th width="10%" id="userCancelTitle" style="display: none;">User Cancel</th>
+                        </tr>
+                        <tr id="matchRowTemplate" *ngFor="let bitem of bList; let i = index;">
+                            <td class="align-L"><a id="betID" href="javascript: void(0);"
+                                    class="expand-close">{{bitem?._id}}</a></td>
+                            <td class="align-L" id="playerID">{{bitem?.game_code}}</td>
+                            <td class="align-L" id="siteName" style="display: none;"></td>
+                            <td id="matchTitle" class="align-L">{{bitem?.transaction_id}}</td>
+                            <td id="matchSelection">{{bitem?.round_id}}</td>
+                            <td><span id="matchType"></span>{{bitem?.amount}}</td>
+                            <td>{{bitem?.pl}}</td>
+                            <!--<td id="matchOddsReq">{{item?.price}}</td>-->
+                            <td id="matchStake">{{bitem?.date}}</td>
+                            <!--<td id="matchAvgOdds">{{bitem?.price}}</td>-->
 
-                        <td><span id="pol" class="small-date"><span class="green">Settled</span></span></td>
-                        <!--<td><span id="pol" class="small-date"></span>{{item?.pl}}</td>
+                            <td><span id="pol" class="small-date"><span class="green">Settled</span></span></td>
+                            <!--<td><span id="pol" class="small-date"></span>{{item?.pl}}</td>
                         <td id="userCancel"></td>-->
-                    </tr>
-                    <tr id="matchRowTemplate" style="display: none;">
-                        <td class="align-L"><a id="betID" href="javascript: void(0);"></a></td>
-                        <td class="align-L" id="playerID"></td>
-                        <td id="matchTitle" class="align-L"></td>
-                        <td id="matchSelection"></td>
-                        <td><span id="matchType"></span></td>
-                        <td><span id="betPlaced" class="small-date"></span></td>
-                        <td id="matchStake"></td>
-                        <td id="matchAvgOdds"></td>
-                        <td><span id="pol" class="small-date"></span></td>
-                        <td id="userCancel"></td>
-                    </tr>
-                    <tr id="expandReductionRowTemplate" class="expand" style="display: none;">
-                        <td colspan="10"><img class="expand-arrow"
-                                src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
-                            <table id="txTableTemplate">
-                                <tbody>
-                                    <tr>
-                                        <th>Bet taken</th>
-                                        <th width="14%">Odds req.</th>
-                                        <th width="14%">Stake</th>
-                                        <th width="14%">Liability</th>
-                                        <th width="14%">Odds matched</th>
-                                        <th width="14%">Reduction</th>
-                                        <th width="14%">Actual Odds.</th>
-                                    </tr>
-                                    <tr id="txRowTemplate" style="display: none;">
-                                        <td><span id="betTaken" class="small-date"></span></td>
-                                        <td id="txOddsReq"></td>
-                                        <td id="txStake"></td>
-                                        <td id="txLiability"></td>
-                                        <td id="txOddsMatched"></td>
-                                        <td id="reduction"></td>
-                                        <td id="actualOdds"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                    <tr id="expandRowTemplate" class="expand" style="display: none;">
-                        <td colspan="2"></td>
-                        <td colspan="8"><img class="expand-arrow"
-                                src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
-                            <table id="txTableTemplate">
-                                <tbody>
-                                    <tr>
-                                        <th>Bet taken</th>
-                                        <th width="16%">Odds req.</th>
-                                        <th width="17%">Stake</th>
-                                        <th width="24%">Liability</th>
-                                        <th width="24%">Odds matched</th>
-                                    </tr>
-                                    <tr id="txRowTemplate" style="display: none;">
-                                        <td><span id="betTaken" class="small-date"></span></td>
-                                        <td id="txOddsReq"></td>
-                                        <td id="txStake"></td>
-                                        <td id="txLiability"></td>
-                                        <td id="txOddsMatched"></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                    <tr id="expand0" class="expand" style="display: none;">
-                        <td colspan="2"></td>
-                        <td colspan="8"><img class="expand-arrow"
-                                src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
-                            <table id="txTable0">
-                                <tbody>
-                                    <tr>
-                                        <th>Bet taken</th>
-                                        <th width="16%">Odds req.</th>
-                                        <th width="17%">Stake</th>
-                                        <th width="24%">Liability</th>
-                                        <th width="24%">Odds matched</th>
-                                    </tr>
-                                    <tr id="txRowTemplate" style="display: none;">
-                                        <td><span id="betTaken" class="small-date"></span></td>
-                                        <td id="txOddsReq"></td>
-                                        <td id="txStake"></td>
-                                        <td id="txLiability"></td>
-                                        <td id="txOddsMatched"></td>
-                                    </tr>
-                                    <tr id="txRow0" class="even" style="display: table-row;">
-                                        <td><span id="betTaken" class="small-date">2020-10-27 20:54:45</span></td>
-                                        <td id="txOddsReq">1.16</td>
-                                        <td id="txStake">10.00</td>
-                                        <td id="txLiability"><span class="red">(1.60)</span></td>
-                                        <td id="txOddsMatched">1.16</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="table-other">Betting History enables you to review the bets you have placed.</p>
-            <p class="table-other">Specify the time period during which your bets were placed, the type of markets on
-                which the bets were placed, and the sport.</p>
-            <p class="table-other" style="margin-top: 10px;">Betting History is available online for the past 30 days.
-            </p>
-            <div></div>
+                        </tr>
+                        <tr id="matchRowTemplate" style="display: none;">
+                            <td class="align-L"><a id="betID" href="javascript: void(0);"></a></td>
+                            <td class="align-L" id="playerID"></td>
+                            <td id="matchTitle" class="align-L"></td>
+                            <td id="matchSelection"></td>
+                            <td><span id="matchType"></span></td>
+                            <td><span id="betPlaced" class="small-date"></span></td>
+                            <td id="matchStake"></td>
+                            <td id="matchAvgOdds"></td>
+                            <td><span id="pol" class="small-date"></span></td>
+                            <td id="userCancel"></td>
+                        </tr>
+                        <tr id="expandReductionRowTemplate" class="expand" style="display: none;">
+                            <td colspan="10"><img class="expand-arrow"
+                                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
+                                <table id="txTableTemplate">
+                                    <tbody>
+                                        <tr>
+                                            <th>Bet taken</th>
+                                            <th width="14%">Odds req.</th>
+                                            <th width="14%">Stake</th>
+                                            <th width="14%">Liability</th>
+                                            <th width="14%">Odds matched</th>
+                                            <th width="14%">Reduction</th>
+                                            <th width="14%">Actual Odds.</th>
+                                        </tr>
+                                        <tr id="txRowTemplate" style="display: none;">
+                                            <td><span id="betTaken" class="small-date"></span></td>
+                                            <td id="txOddsReq"></td>
+                                            <td id="txStake"></td>
+                                            <td id="txLiability"></td>
+                                            <td id="txOddsMatched"></td>
+                                            <td id="reduction"></td>
+                                            <td id="actualOdds"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr id="expandRowTemplate" class="expand" style="display: none;">
+                            <td colspan="2"></td>
+                            <td colspan="8"><img class="expand-arrow"
+                                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
+                                <table id="txTableTemplate">
+                                    <tbody>
+                                        <tr>
+                                            <th>Bet taken</th>
+                                            <th width="16%">Odds req.</th>
+                                            <th width="17%">Stake</th>
+                                            <th width="24%">Liability</th>
+                                            <th width="24%">Odds matched</th>
+                                        </tr>
+                                        <tr id="txRowTemplate" style="display: none;">
+                                            <td><span id="betTaken" class="small-date"></span></td>
+                                            <td id="txOddsReq"></td>
+                                            <td id="txStake"></td>
+                                            <td id="txLiability"></td>
+                                            <td id="txOddsMatched"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr id="expand0" class="expand" style="display: none;">
+                            <td colspan="2"></td>
+                            <td colspan="8"><img class="expand-arrow"
+                                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">
+                                <table id="txTable0">
+                                    <tbody>
+                                        <tr>
+                                            <th>Bet taken</th>
+                                            <th width="16%">Odds req.</th>
+                                            <th width="17%">Stake</th>
+                                            <th width="24%">Liability</th>
+                                            <th width="24%">Odds matched</th>
+                                        </tr>
+                                        <tr id="txRowTemplate" style="display: none;">
+                                            <td><span id="betTaken" class="small-date"></span></td>
+                                            <td id="txOddsReq"></td>
+                                            <td id="txStake"></td>
+                                            <td id="txLiability"></td>
+                                            <td id="txOddsMatched"></td>
+                                        </tr>
+                                        <tr id="txRow0" class="even" style="display: table-row;">
+                                            <td><span id="betTaken" class="small-date">2020-10-27 20:54:45</span></td>
+                                            <td id="txOddsReq">1.16</td>
+                                            <td id="txStake">10.00</td>
+                                            <td id="txLiability"><span class="red">(1.60)</span></td>
+                                            <td id="txOddsMatched">1.16</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="table-other">Betting History enables you to review the bets you have placed.</p>
+                <p class="table-other">Specify the time period during which your bets were placed, the type of markets
+                    on
+                    which the bets were placed, and the sport.</p>
+                <p class="table-other" style="margin-top: 10px;">Betting History is available online for the past 30
+                    days.
+                </p>
+                <div></div>
+            </div>
         </div>
     </div>
 </div>

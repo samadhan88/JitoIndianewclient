@@ -2,6 +2,9 @@
 
 @media screen and (min-aspect-ratio: 4/3) {
 
+    .main-container {
+        width: 100%;
+    }
 
     // for loader
     .loading-overlay {
@@ -108,14 +111,14 @@
         position: relative;
         // margin-top: 5.24588vmax;
         width: 76.38889%;
-        margin-top: 93px;
+        margin-top: 105px;
     }
 
     .detail-wrap {
         max-width: 1300px;
         margin: auto;
         position: relative;
-        margin-top: 93px;
+        margin-top: 105px;
         z-index: 2;
     }
 

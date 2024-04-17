@@ -11648,6 +11648,15 @@ h3 .check-list a:before {
     display: block;
 }
 
+@media (max-aspect-ratio: 3/4) {
+    .main-container {
+        width: 100%;
+        overflow-x: scroll;
+        height: 100%;
+        margin-bottom: 14vw !important;
+    }
+}
+
 @media screen and (min-aspect-ratio: 1.3 / 1) {
     .select-list {
         width: 54.12294vmax;
@@ -11657,6 +11666,8 @@ h3 .check-list a:before {
     .select-list a {
         padding: 0.74963vmax 1.04948vmax;
     }
+
+
 }
 
 .chart-wrap h3 {

@@ -4,78 +4,79 @@
     </div>
 </div>
 
-
-<div class="main_wrap">
-    <div class="col-left">
-        <div class="sub_path">
-            <div class="path">
-                <ul>
-                    <li class="path-last"><a href="/#">My Account</a></li>
+<div class="main-container">
+    <div class="main_wrap">
+        <div class="col-left">
+            <div class="sub_path">
+                <div class="path">
+                    <ul>
+                        <li class="path-last"><a href="/#">My Account</a></li>
+                    </ul>
+                </div>
+                <ul id="path-pop" class="path-pop"></ul>
+                <ul class="menu-list">
+                    <li><a id="sub_menu_detail" routerLinkActive="router-link-active" routerLink="/account/myprofile">My
+                            Profile</a></li>
+                    <li><a id="sub_menu_summary" routerLinkActive="router-link-active"
+                            routerLink="/account/balance">Balance
+                            Overview</a></li>
+                    <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
+                            routerLink="/account/AccountStatement">Account Statement</a></li>
+                    <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
+                            routerLink="/account/transactionHis">Transaction His</a></li>
+                    <li><a id="sub_menu_my_bets" routerLinkActive="router-link-active" routerLink="/account/mybets">My
+                            Bets</a></li>
+                    <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
+                            routerLink="/account/request">Request Status</a></li>
+                    <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
+                            routerLink="/account/activitylog" class="select">Activity Log</a></li>
+                    <li><a id="sub_menu_activity_log" (click)="openModel()">Change password</a></li>
                 </ul>
             </div>
-            <ul id="path-pop" class="path-pop"></ul>
-            <ul class="menu-list">
-                <li><a id="sub_menu_detail" routerLinkActive="router-link-active" routerLink="/account/myprofile">My
-                        Profile</a></li>
-                <li><a id="sub_menu_summary" routerLinkActive="router-link-active" routerLink="/account/balance">Balance
-                        Overview</a></li>
-                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
-                        routerLink="/account/AccountStatement">Account Statement</a></li>
-                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
-                        routerLink="/account/transactionHis">Transaction His</a></li>
-                <li><a id="sub_menu_my_bets" routerLinkActive="router-link-active" routerLink="/account/mybets">My
-                        Bets</a></li>
-                <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
-                        routerLink="/account/request">Request Status</a></li>
-                <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
-                        routerLink="/account/activitylog" class="select">Activity Log</a></li>
-                <li><a id="sub_menu_activity_log" (click)="openModel()">Change password</a></li>
-            </ul>
         </div>
-    </div>
-    <div class="col-center report">
-        <div id="loading" class="loading-wrap" style="display: none; margin-top: 100px;">
-            <ul class="loading">
-                <li><img src="data:image/gif;base64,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"
-                        alt="load"></li>
-                <li>Loading...</li>
-            </ul>
-        </div>
-        <div id="message" class="message-wrap success"><a href="/#" class="btn-close">Close</a>
-            <p></p>
-        </div>
-        <h2>Activity Log</h2>
-        <table style="display: none;">
-            <tbody>
-                <tr>
-                    <td class="align-L" id="loginDate"></td>
-                    <td class="align-L"><span class="green"></span></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-            </tbody>
-        </table>
-        <table class="table01">
-            <tbody>
-                <tr>
-                    <th class="align-L" style="width: 18%;">Login Date &amp; Time</th>
-                    <th class="align-L" style="width: 30%;">Login Status</th>
-                    <th style="width: 15%;">IP Address</th>
-                    <th style="width: 15%;">ISP</th>
-                    <th>City/State/Country</th>
-                </tr>
-            </tbody>
-            <tbody id="content" *ngFor="let item of aList; let i = index;">
-                <tr>
-                    <td class="align-L" id="loginDate">{{item?.created_on}}</td>
-                    <td class="align-L"><span class="green">{{item?.title}}</span></td>
-                    <td>{{item?.ip_address}}</td>
-                    <td>{{item?.isp}}</td>
-                    <td>{{item?.location}}</td>
-                </tr>
-            </tbody>
-            <!--<tbody id="content">
+        <div class="col-center report">
+            <div id="loading" class="loading-wrap" style="display: none; margin-top: 100px;">
+                <ul class="loading">
+                    <li><img src="data:image/gif;base64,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"
+                            alt="load"></li>
+                    <li>Loading...</li>
+                </ul>
+            </div>
+            <div id="message" class="message-wrap success"><a href="/#" class="btn-close">Close</a>
+                <p></p>
+            </div>
+            <h2>Activity Log</h2>
+            <table style="display: none;">
+                <tbody>
+                    <tr>
+                        <td class="align-L" id="loginDate"></td>
+                        <td class="align-L"><span class="green"></span></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table01">
+                <tbody>
+                    <tr>
+                        <th class="align-L" style="width: 18%;">Login Date &amp; Time</th>
+                        <th class="align-L" style="width: 30%;">Login Status</th>
+                        <th style="width: 15%;">IP Address</th>
+                        <th style="width: 15%;">ISP</th>
+                        <th>City/State/Country</th>
+                    </tr>
+                </tbody>
+                <tbody id="content" *ngFor="let item of aList; let i = index;">
+                    <tr>
+                        <td class="align-L" id="loginDate">{{item?.created_on}}</td>
+                        <td class="align-L"><span class="green">{{item?.title}}</span></td>
+                        <td>{{item?.ip_address}}</td>
+                        <td>{{item?.isp}}</td>
+                        <td>{{item?.location}}</td>
+                    </tr>
+                </tbody>
+                <!--<tbody id="content">
                 <tr>
                     <td class="align-L" id="loginDate">2023-09-15 13:30:51</td>
                     <td class="align-L"><span class="green">Login sucess</span></td>
@@ -147,29 +148,29 @@
                     <td>Nagpur, Maharashtra, India</td>
                 </tr>
             </tbody>-->
-        </table>
-        <div>
-            <ul style="display: none;">
-                <li><a href="/#">Prev</a></li>
-                <li><a href="/#">Next</a></li>
-                <li><a href="/#">.</a></li>
-                <li id="more"><a href="/#">...</a></li>
-            </ul>
-            <ul id="pageNumberContent" class="pages" style="display: none;">
-                <li id="prev"><a href="/#" class="disable">Prev</a></li>
-                <li><a href="/#" class="select">1</a></li>
-                <li><a href="/#">2</a></li>
-                <li><a href="/#">3</a></li>
-                <li><a href="/#">4</a></li>
-                <li><a href="/#">5</a></li>
-                <li><a href="/#">6</a></li>
-                <li><a href="/#">7</a></li>
-                <li id="next"><a href="/#">Next</a></li>
-            </ul>
+            </table>
+            <div>
+                <ul style="display: none;">
+                    <li><a href="/#">Prev</a></li>
+                    <li><a href="/#">Next</a></li>
+                    <li><a href="/#">.</a></li>
+                    <li id="more"><a href="/#">...</a></li>
+                </ul>
+                <ul id="pageNumberContent" class="pages" style="display: none;">
+                    <li id="prev"><a href="/#" class="disable">Prev</a></li>
+                    <li><a href="/#" class="select">1</a></li>
+                    <li><a href="/#">2</a></li>
+                    <li><a href="/#">3</a></li>
+                    <li><a href="/#">4</a></li>
+                    <li><a href="/#">5</a></li>
+                    <li><a href="/#">6</a></li>
+                    <li><a href="/#">7</a></li>
+                    <li id="next"><a href="/#">Next</a></li>
+                </ul>
+            </div>
         </div>
     </div>
 </div>
-
 <div id="changePasswordModal" class="pop_bg" [ngStyle]="{ 'display': openbetsmodel }">
     <form [formGroup]="form" (ngSubmit)="change()">
         <div class="pop_box"><a class="close_pop" (click)="openModel()">close_pop</a>
