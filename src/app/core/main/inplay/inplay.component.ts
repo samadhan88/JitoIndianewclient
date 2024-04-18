@@ -50,7 +50,7 @@ export class InplayComponent extends BaseComponent implements OnInit {
   getInplayMatches() {
     this.apiservice.getLanInplaylist().subscribe((res) => {
       const data1= this.auth.stringDecryption(res.data);
-      //console.log('Inside getInplayMatches value of data1:' + JSON.stringify(data1));
+      console.log('Inside getInplayMatches value of data1:' + JSON.stringify(data1));
       this.newsData=this.auth.stringDecryption(res.commentry);
       this.inplayList = data1[this.sportName];
       this.inplayListTmp = data1;
