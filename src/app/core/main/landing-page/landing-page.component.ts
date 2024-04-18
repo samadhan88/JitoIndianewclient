@@ -52,9 +52,9 @@ export class LandingPageComponent {
     private authservice: AuthService,
     private router: Router,
     private env: EnvService) {
-      this.FbUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).fbLink;
+      //this.FbUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).fbLink;
       this.downloadtag = this.env.themeDefaultSetting(this.env.CURRANT_THEME).downloadTag;
-      this.whUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).whLink;
+      //this.whUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).whLink;
       this.infoEmail = this.env.themeDefaultSetting(this.env.CURRANT_THEME).infoEmail;
       this.operatorId=this.env.ISENV;
     
