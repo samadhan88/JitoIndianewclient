@@ -84,59 +84,72 @@
         </a>
     </div> -->
     <div class="wrap-highlight_list">
-        <p class="inplay-heading"><img src="/assets/image/img/inplay.png"> in-play</p>
+        <div class="heading1">
+            <p class="inplay-heading"><img src="/assets/image/img/inplay.png"> in-play</p>
+        </div>
+
         <ng-container *ngFor="let sitem of inplayList">
-        <div id="inPlayEventType_4" style="display: block;" *ngIf="sitem?.list && sitem?.list?.length">
-            <h3>{{sitem.title}}</h3>
-            <ul id="inPlayList_4" class="highlight-list">
-                <li class="inplay-on" *ngFor="let eitem of sitem.list">
-                    <a routerLink="/detail/{{eitem?.eventId}}/{{eitem?.sportId}}">
-                        <dl class="event-name">
-                            <dt><span id="streamingIcon" class="game-live" style="display: flex;" *ngIf="eitem?.is_tv === 1">game-live</span>
-                                <span id="fancyBetIcon" *ngIf="eitem?.is_fancy === 1" class="game-fancy in-play" style="display: flex;">
-                                    <pre>in-play</pre>Fancy
-                                </span>
-                                <span id="bookMakerIcon" *ngIf="eitem?.is_bm === 1" class="game-bookmaker in-play" style="display: flex;">
-                                    <pre>in-play</pre>BookMaker
-                                </span>
-                                <span id="inPlayStatus_30062394" class="time">In-Play</span>
-                            </dt>
-                            <dd id="eventName">{{eitem?.title}}</dd>
-                        </dl>
-                        <dl class="event-odds">
+            <div id="inPlayEventType_4" style="display: block;" *ngIf="sitem?.list && sitem?.list?.length">
+                <h3>{{sitem.title}}</h3>
+                <ul id="inPlayList_4" class="highlight-list">
+                    <li class="inplay-on" *ngFor="let eitem of sitem.list">
+                        <a routerLink="/detail/{{eitem?.eventId}}/{{eitem?.sportId}}">
+                            <dl class="event-name">
+                                <dt><span id="streamingIcon" class="game-live" style="display: flex;"
+                                        *ngIf="eitem?.is_tv === 1">game-live</span>
+                                    <span id="fancyBetIcon" *ngIf="eitem?.is_fancy === 1" class="game-fancy in-play"
+                                        style="display: flex;">
+                                        <pre>in-play</pre>Fancy
+                                    </span>
+                                    <span id="bookMakerIcon" *ngIf="eitem?.is_bm === 1" class="game-bookmaker in-play"
+                                        style="display: flex;">
+                                        <pre>in-play</pre>BookMaker
+                                    </span>
+                                    <span id="inPlayStatus_30062394" class="time">In-Play</span>
+                                </dt>
+                                <dd id="eventName">{{eitem?.title}}</dd>
+                            </dl>
+                            <dl class="event-odds">
 
 
-                            <button class="back-2">{{eitem?.odds?.[0]?.backPrice1 || '-'}}</button>
-                            <button class="lay-2">{{eitem?.odds?.[0]?.layPrice1 || '-'}}</button>
-                            <button class="back-3">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
-                            <button class="lay-3">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
-                            
-                            <button class="back-1">{{eitem?.odds?.[1]?.backPrice1 || '-'}}</button>
-                            <button class="lay-1">{{eitem?.odds?.[1]?.layPrice1 || '-'}}</button>
+                                <button class="back-1 desk">{{eitem?.odds?.[0]?.backPrice1 || '-'}}</button>
+                                <button class="lay-1 desk">{{eitem?.odds?.[0]?.layPrice1 || '-'}}</button>
+                                <button class="back-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                                <button class="lay-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                                <button class="back-1 ">{{eitem?.odds?.[1]?.backPrice1 || '-'}}</button>
+                                <button class="lay-1 ">{{eitem?.odds?.[1]?.layPrice1 || '-'}}</button>
 
-                            
 
-                        </dl>
-                    </a></li>
-            </ul>
-        </div>
-    </ng-container>
-    </div>
 
-    <div class="casino-list">
-        <p class="inplay-heading"><img src="/assets/image/img/casino.png"> Ezugi</p>
-        
-        <div class="casino-images" >
-            <ng-container *ngFor="let gitem of cList" >
-            <img *ngIf="gitem?.game_code=='EZUGI'" [src]="gitem?.image" (click)="getCasinoUrl(gitem)">
+
+
+
+                            </dl>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </ng-container>
+    </div>
+
+    <div class="casino-list">
+        <div class="heading1">
+            <p class="inplay-heading"><img src="/assets/image/img/casino.png"> Ezugi</p>
+        </div>
+        <div class="casino-images">
+            <ng-container *ngFor="let gitem of cList">
+                <img *ngIf="gitem?.game_code=='EZUGI'" [src]="gitem?.image" (click)="getCasinoUrl(gitem)">
+            </ng-container>
         </div>
 
     </div>
     <div class="casino-list">
-        <p class="inplay-heading"><img src="/assets/image/img/casino.png"> Evolution Gaming</p>
+        <div class="heading1">
+            <p class="inplay-heading"><img src="/assets/image/img/casino.png"> Evolution Gaming</p>
+        </div>
+
         <div class="casino-images">
-            <ng-container *ngFor="let gitem of cList" >
+            <ng-container *ngFor="let gitem of cList">
                 <img *ngIf="gitem?.game_code=='DC'" [src]="gitem?.image" (click)="getCasinoUrl(gitem)">
             </ng-container>
 
@@ -144,9 +157,12 @@
 
     </div>
     <div class="casino-list">
-        <p class="inplay-heading"><img src="/assets/image/img/casino.png"> Royal Gaming </p>
+
+        <div class="heading1">
+            <p class="inplay-heading"><img src="/assets/image/img/casino.png"> Royal Gaming </p>
+        </div>
         <div class="casino-images">
-            <ng-container *ngFor="let gitem of cList" >
+            <ng-container *ngFor="let gitem of cList">
                 <img *ngIf="gitem?.game_code=='RG'" [src]="gitem?.image" (click)="getCasinoUrl(gitem)">
             </ng-container>
 
@@ -154,9 +170,12 @@
 
     </div>
     <div class="casino-list">
-        <p class="inplay-heading"><img src="/assets/image/img/casino.png"> JiLi Gaming</p>
+
+        <div class="heading1">
+            <p class="inplay-heading"><img src="/assets/image/img/casino.png"> JiLi Gaming</p>
+        </div>
         <div class="casino-images">
-            <ng-container *ngFor="let gitem of cList" >
+            <ng-container *ngFor="let gitem of cList">
                 <img *ngIf="gitem?.game_code=='Jili'" [src]="gitem?.image" (click)="getCasinoUrl(gitem)">
             </ng-container>
 
@@ -165,9 +184,12 @@
     </div>
 
     <div class="casino-list">
-        <p class="inplay-heading"><img src="/assets/image/img/casino.png"> KINGMAKER</p>
+        <div class="heading1">
+            <p class="inplay-heading"><img src="/assets/image/img/casino.png"> KINGMAKER</p>
+        </div>
+
         <div class="casino-images">
-            <ng-container *ngFor="let gitem of cList" >
+            <ng-container *ngFor="let gitem of cList">
                 <img *ngIf="gitem?.game_code=='AWC'" [src]="gitem?.image" (click)="getCasinoUrl(gitem)">
             </ng-container>
 
@@ -189,10 +211,10 @@
     </div> -->
     <div id="supportWrap" class="support-wrap">
         <div class="support-service">
-            <a id="support_email" class="support-fb ui-link" ><img loading="lazy"
+            <a id="support_email" class="support-fb ui-link"><img loading="lazy"
                     src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
                     title="Email"></a>
-            <a id="support_whatsapp" class="support-whatsapp ui-link null" ><img loading="lazy"
+            <a id="support_whatsapp" class="support-whatsapp ui-link null"><img loading="lazy"
                     src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
                     title="WhatsApp"></a>
             <a id="support_telegram" class="support-telegram ui-link null"><img loading="lazy"

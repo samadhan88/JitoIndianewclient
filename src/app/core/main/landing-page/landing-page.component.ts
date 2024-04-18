@@ -211,6 +211,11 @@ else if(this.operatorId==10001){
   {"id":'100046',"game_name":'Teen Patti',"gamed":'0',"game_code":'EZUGI',"image":"http://cdn.dreamcasino.live/teen_patti_227100.webp"},
   {"id":'100049',"game_name":'Baccarat',"gamed":'0',"game_code":'EZUGI',"image":"https://cdn.dreamcasino.live/ezugi/ezg_baccarat.webp"},
   {"id":'100058',"game_name":'Baccarat Knockout',"gamed":'0',"game_code":'EZUGI',"image":"https://cdn.dreamcasino.live/ezugi/ezg_goldenbaccaratknockout.webp"},
+
+
+  {"id":'200296',"game_name":'Evolution Top Games',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/evo_topgames.webp"},
+  {"id":'200093',"game_name":'Super Spade Club Lobby',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/superspadeclub/super-spade-games-lobby-thumb.webp"},
+  {"id":'200211',"game_name":'Dream Catcher',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/evo_livedreamcatcher.webp"},
   {"id":'200109',"game_name":'Teen Patti',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/ssc_teenpatti.webp"},
   {"id":'200110',"game_name":'NC Andar Bahar',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/ssc_ncandarbahar.webp"},
   {"id":'200094',"game_name":'Speed Andar Bahar (vip)',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/superspadeclub/andarbahar-vip-thumb.webp"},
@@ -224,7 +229,8 @@ else if(this.operatorId==10001){
   {"id":'200295',"game_name":'Fan Tan',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/evo_fantan.webp"},
   {"id":'200192',"game_name":'Roulette',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/evo_liveroulette.webp"},
   {"id":'200204',"game_name":'Side Bet City',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/evo_sidebetcity.webp"},
-  {"id":'200211',"game_name":'Dream Catcher',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/evo_livedreamcatcher.webp"},
+
+  {"id":'900000',"game_name":'Royal Gaming Live Lobby',"gamed":'0',"game_code":'RG',"image":"https://cdn.dreamcasino.live/rg_live_lobby.webp"},
   {"id":'900001',"game_name":'7 Up Down',"gamed":'0',"game_code":'RG',"image":"https://cdn.dreamcasino.live/rg_7up_7down.webp"},
   {"id":'900003',"game_name":'Teen Patti',"gamed":'0',"game_code":'RG',"image":"https://cdn.dreamcasino.live/rg_teen_patti.webp"},
   {"id":'900006',"game_name":'Baccarat',"gamed":'0',"game_code":'RG',"image":"https://cdn.dreamcasino.live/rg_cricket_war.webp"},
@@ -233,6 +239,9 @@ else if(this.operatorId==10001){
   {"id":'900021',"game_name":'Lucky7',"gamed":'0',"game_code":'RG',"image":"https://cdn.dreamcasino.live/rg_lucky7.webp"},
   {"id":'900023',"game_name":'Akbar Romeo Walter',"gamed":'0',"game_code":'RG',"image":"https://cdn.dreamcasino.live/rg_arw.webp"},
   {"id":'900027',"game_name":'Dragon Tiger One day',"gamed":'0',"game_code":'RG',"image":"https://cdn.dreamdelhi.com/rg/dragon_tiger_one_day.webp"},
+
+
+  {"id":'600000',"game_name":'JiLi Lobby',"gamed":'0',"game_code":'Jili',"image":"https://cdn.dreamdelhi.com/jili/jili_lobby1.webp"},
   {"id":'600012',"game_name":'AK47',"gamed":'0',"game_code":'JiLi',"image":"http://cdn.dreamcasino.live/jili/Jili_AK47.webp"},
   {"id":'600013',"game_name":'Andar Bahar',"gamed":'0',"game_code":'Jili',"image":"http://cdn.dreamcasino.live/jili/Jili_Andar_Bahar.webp"},
   {"id":'600014',"game_name":'Rummy',"gamed":'0',"game_code":'Jili',"image":"http://cdn.dreamcasino.live/jili/Jili_Rummy.webp"},
@@ -241,6 +250,11 @@ else if(this.operatorId==10001){
   {"id":'600110',"game_name":'TeenPatti Joker',"gamed":'0',"game_code":'Jili',"image":"https://hx-app-assets.s3.eu-west-2.amazonaws.com/gap_casino/jili_teenpatti_joker.webp"},
   {"id":'600111',"game_name":'Callbreak Quick',"gamed":'0',"game_code":'Jili',"image":"https://hx-app-assets.s3.eu-west-2.amazonaws.com/gap_casino/jili_callbreak_quick.webp"},
   {"id":'600112',"game_name":'TeenPatti 20-20',"gamed":'0',"game_code":'Jili',"image":"https://hx-app-assets.s3.eu-west-2.amazonaws.com/gap_casino/jili_teenpatti_20-20.webp"},
+
+
+  {"id":'400000',"game_name":'SEXYBCRT LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/sexybcrt_lobby.webp"},
+  {"id":'400050',"game_name":'KINGMAKER LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/kingmaker_lobby.webp"},
+  {"id":'400350',"game_name":'RT SLOT LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/rt_lobby.webp"},
   {"id":'400056',"game_name":'sicbo',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/kingmaker/sicbo.webp"},
   {"id":'400061',"game_name":'NumberMatka',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/kingmaker/numbermatka.webp"},
   {"id":'400062',"game_name":'CardMatka',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/kingmaker/cardmatka.webp"},
@@ -249,15 +263,12 @@ else if(this.operatorId==10001){
   {"id":'400068',"game_name":'Bai Buu',"gamed":'0',"game_code":'AWC',"image":"http://hx-app-assets.s3.eu-west-2.amazonaws.com/gap_casino/kingmaker/BaiBuu.jpeg"},
   {"id":'400070',"game_name":'Baccarat',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/kingmaker/Bacarrat.webp"},
   {"id":'400088',"game_name":'Color Game',"gamed":'0',"game_code":'AWC',"image":"https://cdn.dreamdelhi.com/awc/color_game.webp"},
-  {"id":'400000',"game_name":'SEXYBCRT LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/sexybcrt_lobby.webp"},
-  {"id":'400050',"game_name":'KINGMAKER LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/kingmaker_lobby.webp"},
-  {"id":'400350',"game_name":'RT SLOT LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/rt_lobby.webp"},
-  {"id":'400436',"game_name":'RT TABLE LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/rt_lobby_2.webp"},
-  {"id":'400450',"game_name":'VENUS LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/venus_lobby.webp"},
-  {"id":'600000',"game_name":'JiLi Lobby',"gamed":'0',"game_code":'Jili',"image":"https://cdn.dreamdelhi.com/jili/jili_lobby1.webp"},
-  {"id":'900000',"game_name":'Royal Gaming Live Lobby',"gamed":'0',"game_code":'RG',"image":"https://cdn.dreamcasino.live/rg_live_lobby.webp"},
-  {"id":'200093',"game_name":'Super Spade Club Lobby',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/superspadeclub/super-spade-games-lobby-thumb.webp"},
-  {"id":'200296',"game_name":'Evolution Top Games',"gamed":'0',"game_code":'DC',"image":"https://cdn.dreamcasino.live/evo_topgames.webp"},
+
+  // {"id":'400436',"game_name":'RT TABLE LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/rt_lobby_2.webp"},
+  // {"id":'400450',"game_name":'VENUS LOBBY',"gamed":'0',"game_code":'AWC',"image":"http://cdn.dreamcasino.live/venus_lobby.webp"},
+
+
+
     ]
   
 }
