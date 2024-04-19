@@ -114,19 +114,21 @@
     <div class="menu-wrap">
         <div class="full-wrap">
             <ul id="tabMenu" class="menu">
-                <li><a class="null" [routerLink]="['/']">Home</a></li>
-                <li><a class="null" [routerLink]="['/inplay']">In-Play</a></li>
-                <li><a class="null">Multi Market</a></li>
-                <li><a class="null" routerLink="/sportsdetail/cricket"><span id="tagLive"
+                <li><a class="null" routerLinkActive="select" [routerLink]="['/']">Home</a></li>
+                <li><a class="null" routerLinkActive="select" [routerLink]="['/inplay']">In-Play</a></li>
+                <li><a class="null" routerLinkActive="select">Multi Market</a></li>
+                <li><a class="null" routerLinkActive="select" routerLink="/sportsdetail/cricket"><span id="tagLive"
                             class="tag-live"><strong></strong><span>{{criCount}}</span></span>Cricket</a></li>
-                <li><a class="null" routerLink="/sportsdetail/football"><span id="tagLive"
+                <li><a class="null" routerLink="/sportsdetail/football" routerLinkActive="select"><span id="tagLive"
                             class="tag-live"><strong></strong><span>{{fotCount}}</span></span>Soccer</a></li>
-                <li><a class="null" routerLink="/sportsdetail/tennis"><span id="tagLive"
+                <li><a class="null" routerLink="/sportsdetail/tennis" routerLinkActive="select"><span id="tagLive"
                             class="tag-live"><strong></strong><span>{{tenCount}}</span></span>Tennis</a></li>
                 <li class="dark_menu-li"><a id="casinoLoginBtn" class="casino tag-new" [routerLink]="['/']"
                         style="color: rgb(255, 255, 255);">Casino</a></li>
-                <li *ngIf="getTokenId()"><a class="null" routerLink="/deposit">deposit</a></li>
-                <li *ngIf="getTokenId()"><a class="null" routerLink="/withdraw">Withdraw</a></li>
+                <li *ngIf="getTokenId()"><a class="null" routerLinkActive="select" routerLink="/deposit">deposit</a>
+                </li>
+                <li *ngIf="getTokenId()"><a class="null" routerLinkActive="select" routerLink="/withdraw">Withdraw</a>
+                </li>
             </ul>
             <!-- <ul class="setting-wrap" style="background-image: linear-gradient(180deg, var(--theme-color1) 8%, var(--theme-color) 100%);">
                 <li><a id="login-trigger" class="setting" style="cursor: pointer;">Setting <img
@@ -174,7 +176,8 @@
             src="/assets/image/img/tennis.png">Tennis</a>
     <a routerLink="/sportsdetail/football" (click)="closeNav()"><img class="sidebarimg"
             src="/assets/image/img/football.png">Football</a>
-    <a routerLink="/casinodetail/400050/AWC" (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/casino.png">Casino</a>
+    <a routerLink="/casinodetail/400050/AWC" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/casino.png">Casino</a>
     <a routerLink="/deposit" (click)="closeNav()"><img class="sidebarimg"
             src="/assets/image/img/deposit.png">Deposit</a>
     <a routerLink="/withdraw" (click)="closeNav()"><img class="sidebarimg"

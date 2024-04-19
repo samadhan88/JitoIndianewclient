@@ -5488,9 +5488,11 @@
      border-bottom: 1px solid #383838
  }
 
+
+
  .menu a:hover,
  .setting-wrap a:hover {
-     background-color: #383838;
+     background-color: #4e9492;
      text-decoration: none
  }
 
@@ -25081,7 +25083,7 @@
  .menu .select,
  .setting-wrap .select {
      box-shadow: inset 0 1px 3px 0 rgba(52, 9, 9, 0.5);
-     background-image: linear-gradient(180deg, #DBBC68 0%, #FFDC7A 61%);
+     background-image: linear-gradient(180deg, #68d1db 0%, #7afff0 61%);
      background-position: inherit;
  }
 
@@ -25097,7 +25099,7 @@
 
  .menu a:hover,
  .setting-wrap a:hover {
-     background-color: #383838;
+     background-color: #71d6d3;
      text-decoration: none;
  }
 

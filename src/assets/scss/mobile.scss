@@ -11648,6 +11648,31 @@ h3 .check-list a:before {
     display: block;
 }
 
+.payment-methos-section {
+    text-align: center;
+    padding: 10px 0px;
+    background: #abddd0;
+}
+
+.payment-method-images {
+    display: flex;
+    justify-content: center;
+}
+
+.payment-method-images img {
+    width: 50px;
+    height: 35px;
+    margin: 0px 2px;
+}
+
+.payment-method-head p {
+    text-transform: capitalize;
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
 @media (max-aspect-ratio: 3/4) {
     .main-container {
         width: 100%;
