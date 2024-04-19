@@ -36,53 +36,6 @@
             <img src="/assets/image/media/3.jpg" alt="" width="100%">
         </div> -->
     </ngx-slick-carousel>
-
-    <!-- <div class="gamehall">
-        <a *ngIf="operatorId!=10001" [routerLink]="['/inplay']" style="" class="sports-title">
-            <dl class="entrance-title">
-                <dt>Sports</dt>
-                <dd style="background-image: var(--theme-edge-casino);"><span>Play Now</span></dd>
-            </dl>
-            <dl id="onLiveBoard" class="on_live">
-                <dt>
-                    <p class="live_icon"><span></span> LIVE</p>
-                </dt>
-                <dd id="onLiveCount_CRICKET" *ngFor="let sitem of sList">
-                    <p *ngIf="(sitem?.sport_slug=='cricket' ||
-                    sitem?.sport_slug=='tennis'||
-                    sitem?.sport_slug=='football')">{{sitem?.sport_name}}</p><span *ngIf="(sitem?.sport_slug=='cricket' ||
-                    sitem?.sport_slug=='tennis'||
-                    sitem?.sport_slug=='football')" id="count">{{sitem?.in_play_count}}</span>
-                </dd>
-            </dl><img src="/assets/image/media/Banner-1.jpg" alt="" draggable="false" loading="lazy">
-        </a>
-
-        <a *ngIf="operatorId==10001" [routerLink]="['/inplay']" class="sports-title">
-            <dl class="entrance-title">
-                <dt>Sports</dt>
-                <dd style="background-image: var(--theme-edge-casino);"><span>Play Now</span></dd>
-            </dl>
-            <dl id="onLiveBoard" class="on_live">
-                <dt>
-                    <p class="live_icon"><span></span> LIVE</p>
-                </dt>
-                <dd id="onLiveCount_CRICKET" *ngFor="let sitem of sList">
-                    <p *ngIf="(sitem?.sport_slug=='cricket' ||
-                    sitem?.sport_slug=='tennis'||
-                    sitem?.sport_slug=='football')">{{sitem?.sport_name}}</p><span *ngIf="(sitem?.sport_slug=='cricket' ||
-                    sitem?.sport_slug=='tennis'||
-                    sitem?.sport_slug=='football')" id="count">{{sitem?.in_play_count}}</span>
-                </dd>
-            </dl><img src="/assets/image/media/betbuzz365/banner_sports.0da533cd.jpg" alt="" draggable="false"
-                loading="lazy">
-        </a>
-        <a class="entrance" [routerLink]="['/inplay']">
-            <dl class="entrance-title">
-                <dt>In-Play</dt>
-                <dd style="background-image: var(--theme-edge-casino);"><span>Play Now</span></dd>
-            </dl><img src="/assets/image/media/Banner-2.jpg" alt="" draggable="false" loading="lazy">
-        </a>
-    </div> -->
     <div class="wrap-highlight_list">
         <div class="heading1">
             <p class="inplay-heading"><img src="/assets/image/img/inplay.png"> in-play</p>
@@ -156,19 +109,7 @@
         </div>
 
     </div>
-    <div class="casino-list">
-
-        <div class="heading1">
-            <p class="inplay-heading"><img src="/assets/image/img/casino.png"> Royal Gaming </p>
-        </div>
-        <div class="casino-images">
-            <ng-container *ngFor="let gitem of cList">
-                <img *ngIf="gitem?.game_code=='RG'" [src]="gitem?.image" (click)="getCasinoUrl(gitem)">
-            </ng-container>
-
-        </div>
-
-    </div>
+    
     <div class="casino-list">
 
         <div class="heading1">
@@ -197,18 +138,19 @@
 
     </div>
 
+    <div class="casino-list">
 
+        <div class="heading1">
+            <p class="inplay-heading"><img src="/assets/image/img/casino.png"> Royal Gaming </p>
+        </div>
+        <div class="casino-images">
+            <ng-container *ngFor="let gitem of cList">
+                <img *ngIf="gitem?.game_code=='RG'" [src]="gitem?.image" (click)="getCasinoUrl(gitem)">
+            </ng-container>
 
+        </div>
 
-    <!-- <div class="gamehall">
-        <a [ngClass]="{'entrance-half': gitem.gamed == 0, 'entrance': gitem.gamed == 1}" *ngFor="let gitem of cList">
-            <dl class="entrance-title" (click)="getCasinoUrl(gitem)">
-                <dt>{{gitem.game_name}}</dt>
-                <dd style="background-image: var(--theme-edge-casino);"><span>Play Now</span></dd>
-            </dl><img [src]="gitem.image" alt="" draggable="false" (click)="getCasinoUrl(gitem)" loading="lazy">
-        </a>
-
-    </div> -->
+    </div>
     <div id="supportWrap" class="support-wrap">
         <div class="payment-methos-section">
             <div class="payment-method-head">

@@ -40,6 +40,7 @@ export class LandingPageComponent {
   public whUrl: string;
   public infoEmail: string;
   public inplayList: any;
+  public inplayListTmp: any;
   chgtc = 'none';
   chrar = 'none';
   chkyc = 'none';
@@ -305,12 +306,12 @@ getInplayMatches() {
     const data1= this.authservice.stringDecryption(res.data);
     console.log('Inside getInplayMatches value of data1:' + JSON.stringify(data1));
     this.inplayList = data1['inplay'];
-    /*this.inplayListTmp = data1;
+    this.inplayListTmp = data1;
     //this.isNoData = 1;
     // loop for no data//
-    for (const item of this.inplayListTmp[this.sportName]) {
+    /*for (const item of this.inplayListTmp[this.sportName]) {
       if (item.list.length) {
-        this.isNoData = 0;
+        
       }
     }
     let tmp = 0;
