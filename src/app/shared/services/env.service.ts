@@ -80,7 +80,7 @@ export class EnvService {
           system_key: '1B1CzpjhoxaH',
           logo: '/assets/image/logo/Asset9.png',
           favIcon: '/assets/image/logo/favicon.png',
-          logo_small: '/assets/image/favicon.png',
+          logo_small: '/assets/image/logo/favicon.png',
           loginbg: '/assets/image/logo/KV-pic-9wickets1.png',
           theme_id: '1',
           systemname: 'Welcome in Lucky11exch',
