@@ -78,7 +78,7 @@ export class EnvService {
           uploadsUrl: '',
           operatorId: '10001',
           system_key: '1B1CzpjhoxaH',
-          logo: '/assets/image/logo/Lucky-11-logo.png',
+          logo: '/assets/image/logo/Asset9.png',
           favIcon: '/assets/image/logo/Lucky 11.ico',
           logo_small: '/assets/image/Lucky 11.ico',
           loginbg: '/assets/image/logo/KV-pic-9wickets1.png',
