@@ -20,11 +20,11 @@
                 <h3>{{sitem.title}}</h3>
                 <ul class="highlight-list" id="inPlayList_4">
 
-                    <li id="inPlayEvent_30062394"
+                    <li id="inPlayEvent_30062394" class="inplay1"
                         [ngClass]="{'inplay-on': sportName === 'inplay', 'inplay-off': sportName !== 'inplay'}"
                         *ngFor="let eitem of sitem.list"><a id="info"
                             routerLink="/detail/{{eitem?.eventId}}/{{eitem?.sportId}}">
-                            <dl>
+                            <dl class="event-name">
                                 <dt *ngIf="sportName === 'inplay'">
                                     <span id="streamingIcon" class="game-live" *ngIf="eitem?.is_tv === 1"
                                         style="display: flex;">game-live</span>
@@ -71,6 +71,23 @@
                                     </span>
                                 </dt>
                                 <dd id="eventName">{{eitem.title}}</dd>
+                            </dl>
+
+                            <dl class="event-odds">
+
+
+                                <button class="back-1 desk">{{eitem?.odds?.[0]?.backPrice1 || '-'}}</button>
+                                <button class="lay-1 desk">{{eitem?.odds?.[0]?.layPrice1 || '-'}}</button>
+                                <button class="back-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                                <button class="lay-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                                <button class="back-1 ">{{eitem?.odds?.[1]?.backPrice1 || '-'}}</button>
+                                <button class="lay-1 ">{{eitem?.odds?.[1]?.layPrice1 || '-'}}</button>
+
+
+
+
+
+
                             </dl>
                         </a>
                         <!-- <a id="multiMarketPin" class="pin-off"></a> -->
