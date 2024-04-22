@@ -9,10 +9,10 @@
     <ul id="highlightList" class="highlight-list">
       <div *ngFor="let eitem of aList">
         <div>
-          <li id="highlightEvent_-10020846"
+          <li id="highlightEvent_-10020846" class="inplay1"
             [ngClass]="{'inplay-on':eitem?.type ==='IN_PLAY',  'inplay-off': eitem?.type !=='IN_PLAY'}">
             <a id="eventName" [routerLink]="['/detail/'+eitem?.eventId+'/'+eitem?.sportId]">
-              <dl>
+              <dl class="event-name">
                 <dt><span id="streamingIcon" class="game-live" *ngIf="eitem?.type ===
                                   'IN_PLAY'" style="display: flex;">game-live</span>
                   <span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
@@ -43,6 +43,23 @@
                     'yyyy-MM-dd h:mm:ss'}}</span>
                 </dt>
                 <dd>{{eitem?.title}} </dd>
+              </dl>
+
+              <dl class="event-odds">
+
+
+                <button class="back-1 desk">{{eitem?.odds?.[0]?.backPrice1 || '-'}}</button>
+                <button class="lay-1 desk">{{eitem?.odds?.[0]?.layPrice1 || '-'}}</button>
+                <button class="back-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                <button class="lay-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                <button class="back-1 ">{{eitem?.odds?.[1]?.backPrice1 || '-'}}</button>
+                <button class="lay-1 ">{{eitem?.odds?.[1]?.layPrice1 || '-'}}</button>
+
+
+
+
+
+
               </dl>
             </a>
             <!-- <a id="multiMarketPin" class="pin-off">.</a> -->
