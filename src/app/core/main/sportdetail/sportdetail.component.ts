@@ -120,7 +120,7 @@ export class SportdetailComponent extends BaseComponent{
         if (this.sportname) {
           this.aList = this.aListTMP[this.sportname];
         }
-        //console.log("Inside getEventListLatest value of data1:" + JSON.stringify(this.aList));
+        console.log("Inside getEventListLatest value of data1:" + JSON.stringify(this.aList));
         // this.spinner.hide();
         this.showLoader = false;
         this.cdRef.detectChanges();

@@ -19,6 +19,10 @@ const routes: Routes = [
     component: LandingPageComponent
   },
   {
+    path: 'casino',
+    component: LandingPageComponent
+  },
+  {
     path: 'inplay',
     component: InplayComponent
   },

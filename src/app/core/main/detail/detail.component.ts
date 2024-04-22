@@ -898,7 +898,7 @@ export class DetailComponent extends BaseComponent {
       this.calculateProfit();
       // let profit = (+this.matchOddBetPrice * +this.betData.price) - +this.betData.price;
       // this.betData.profit = Math.round(profit)
-      this.showConfirmBet = true
+      //this.showConfirmBet = true;
     }
   }
 
@@ -1438,6 +1438,7 @@ export class DetailComponent extends BaseComponent {
     } else {
       this.betData.profit = +this.matchOddBetPrice;
     }
+    this.confirmBet()
   }
 
   calculateCurrentProfitLoss() {

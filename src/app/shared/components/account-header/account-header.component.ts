@@ -32,7 +32,7 @@ export class AccountHeaderComponent {
     private env: EnvService,
     private service: AccountService,
     private cdr: ChangeDetectorRef,
-    private router:Router,
+    public router:Router,
   ) {
     this.logoUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).logo;
     if (this.getTokenId()) {

@@ -5,7 +5,7 @@ import { EnvService } from 'src/app/shared/services/env.service';
 import { AuthService } from 'src/app/shared/services/auth.service';
 import { APIService } from 'src/app/shared/services/api.service';
 import {AccountStatementList, AccountStatementObj, AccountStatementBetList, AccountStatementBetObj} from 'src/app/shared/models/account';
-import { Router } from '@angular/router';
+import { Router,ActivatedRoute } from '@angular/router';
 import {SportList, SportListObj} from 'src/app/shared//models/dashboard';
 
 
@@ -20,6 +20,7 @@ export class LandingPageComponent {
   public operatorId: number;
   public downloadTag: string;
   public downloadtag: string;
+  public sportname: string;
   public sList: SportList[] = [];
   slides = [
     {img: "http://placehold.it/350x150/000000"},
@@ -52,9 +53,10 @@ export class LandingPageComponent {
 
   constructor(private cdr: ChangeDetectorRef,
     private service: AccountService,
+    private activatedRoute: ActivatedRoute,
     private apiservice: APIService,
     private authservice: AuthService,
-    private router: Router,
+    public router: Router,
     private env: EnvService) {
       //this.FbUrl = this.env.themeDefaultSetting(this.env.CURRANT_THEME).fbLink;
       this.downloadtag = this.env.themeDefaultSetting(this.env.CURRANT_THEME).downloadTag;
