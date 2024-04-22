@@ -250,6 +250,9 @@ warning- message-wrap -->
                                 oddsData?.match_odd?.[0]?.odds?.[i]?.laySize1:'00'}}</span></a>
                     </dd>
                 </dl>
+
+            </ng-container>
+            <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
                 <div id="betBoardTemplate" class="bet_slip-wrap lay" *ngIf="matchOddIndex === i">
                     <div id="messageWrap" class="message-wrap" style="display: none;">
                         <div class="message">
@@ -343,7 +346,7 @@ warning- message-wrap -->
                             class="bet-check">Accept Any Odds</a><span id="sportsBookMaxStake" style="display: none;"><a
                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span></div>
                 </div>
-            </ng-container>
+            </div>
         </div>
 
         <ng-container *ngIf="matchData?.bookmaker && matchData?.bookmaker?.length">
@@ -531,8 +534,13 @@ warning- message-wrap -->
                             </div>
                         </div>
                     </ng-container>
+
+
+
+
                 </div>
             </div>
+
         </ng-container>
         <div id="fancyBetTable_30062362" name="multiMarketItem" *ngIf="sportId === '4'">
             <div id="fancyBetHead" class="fancy_bet-head">
