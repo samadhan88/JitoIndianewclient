@@ -140,7 +140,7 @@ export class SignupComponent {
          if(this.windowRef.confirmationResult){
           this.frm.reset();
           console.log('Inside signup');
-          this.openbetsmodel = this.openbetsmodel === 'none' ? 'block' : 'none';
+          this.openbetsmodel = this.openbetsmodel === 'none' ? 'flex' : 'none';
          }
         
     })
