@@ -356,7 +356,8 @@ export class DetailComponent extends BaseComponent {
           // this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/tvstream.html?chanel=' + this.channelId);
           if (!this.bindTVURL) {
             // this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/tvstreamlcx.php?match_id=' + this.eventId + '&iframe=0');
-            this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://directlive88.com/directstreaming.php?chid=' + this.channelId);
+            //this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://directlive88.com/directstreaming.php?chid=' + this.channelId);
+            this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://wbx999.com/wkt/tv.php?eventId=' + this.eventId);
           }
           this.clientIp = data.items.clientIp || null;
           if (this.marketArr.length === 0) { // INIT MARKET ARRAY
