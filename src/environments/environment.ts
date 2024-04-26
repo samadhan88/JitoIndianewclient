@@ -21,8 +21,14 @@ export const environment = {
     appId: "1:96591011:web:4242f268cf49e4e017f316",
     measurementId: "G-4TE3WGJ6B8"},
 
- API_URL:'https://api.jeetoindia.games/api/',
+ //API_URL:'https://api.jeetoindia.games/api/',
+   //  API_ODDS_URL:'https://odds8443.jeetoindia.games/app/',
+     //API_GAME_URL:'https://api.jeetoindia.games/api/',
+
+     // For panless
+
+     API_URL:'https://api.panelss.com/api/',
      API_ODDS_URL:'https://odds8443.jeetoindia.games/app/',
-     API_GAME_URL:'https://api.jeetoindia.games/api/',
+     API_GAME_URL:'https://api.panelss.com/api/',
 
 };

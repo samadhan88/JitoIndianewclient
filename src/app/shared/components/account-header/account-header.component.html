@@ -1,39 +1,47 @@
-<header *ngIf="!getTokenId()">
-    <span style="font-size:30px;cursor:pointer" *ngIf="!toggleSidebar" (click)="openNav()">&#9776;</span>
-    <span style="font-size:30px;cursor:pointer" *ngIf="toggleSidebar" (click)="closeNav()">&times;</span>
-    <!-- <a href="javascript:void(0)" class="closebtn" *ngIf="toggleSidebar" (click)="closeNav()">&times;</a> -->
-    <h1 class="top-logo" [style.backgroundImage]="'url(' + logoUrl + ')'" routerLink="/">
+<div class="top" ondragstart="return false;">
+    <header *ngIf="!getTokenId()">
+        <span style="font-size:30px;cursor:pointer" id="sidenav" *ngIf="!toggleSidebar"
+            (click)="openNav()">&#9776;</span>
+        <span style="font-size:30px;cursor:pointer" *ngIf="toggleSidebar" (click)="closeNav()">&times;</span>
 
-    </h1>
+        <h1 class="top-logo" [style.backgroundImage]="'url(' + logoUrl + ')'" routerLink="/">
 
-    <a class="login-index ui-link signupbtn" [routerLink]="['/signin']">Signup</a>
+        </h1>
 
-    <a class="login-index ui-link" [routerLink]="['/login']">Login</a>
+        <a class="login-index ui-link signupbtn" [routerLink]="['/signin']">Signup</a>
+
+        <a class="login-index ui-link" [routerLink]="['/login']">Login</a>
 
 
 
 
-</header>
+    </header>
 
-<div class="top">
-    <div class="header full-wrap">
-        <h1><a [routerLink]="['/']"
-                style="width: 157px; margin-top: 8px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain"
-                [style.backgroundImage]="'url(' + logoUrl + ')'">The
-                Betbuzz365</a></h1>
+    <div *ngIf="getTokenId()" class="header full-wrap">
+        <div style="display: flex; margin-left: 20px;">
+            <span style="font-size:30px;cursor:pointer" id="sidenav" *ngIf="!toggleSidebar"
+                (click)="openNav()">&#9776;</span>
+            <span style="font-size:30px;cursor:pointer" *ngIf="toggleSidebar" (click)="closeNav()">&times;</span>
+            <h1 style="position: absolute; margin-left: 50px;"><a [routerLink]="['/']"
+                    style="width: 157px; margin-top: 0px; margin-left: 5.2px; background-repeat: no-repeat; background-size: contain"
+                    [style.backgroundImage]="'url(' + logoUrl + ')'">The
+                    Betbuzz365</a></h1>
+
+        </div>
+
         <ul class="account-wrap" *ngIf="getTokenId()">
             <li class="main-wallet" style="background-color: rgb(30, 30, 30);"><a id="multiWallet" class="a-wallet">
                     <ul id="accountCredit" style="display: flex;">
-                        <li><span>Main Balance</span> <span id="betCredit">PBU
+                        <li><span>Main Balance </span> <span id="betCredit">INR
                                 {{userBal}}</span></li>
                         <li><span>Exposure</span> <span id="totalExposure" class="red">({{userExp}})</span></li>
                     </ul>
                     <div class="wallet-detail" id="multiBalancePop">
                         <div class="wallet-detail-group">
                             <dl class="wallet-detail-content">
-                                <dt>Main Balance</dt>
+                                <dt>Main Balance </dt>
                                 <dd class="wallet-balance-num"> <span class="badge-currency"
-                                        id="currency">PBU</span><span id="mainBalance">0.00</span></dd>
+                                        id="currency">INR</span><span id="mainBalance">0.00</span></dd>
                                 <dd class="wallet-exposure">Exposure <span id="mainExposure">0.00</span></dd>
                             </dl>
                         </div>
@@ -41,7 +49,7 @@
                             <dl id="tempDl" class="wallet-detail-content">
                                 <dt id="vendorTitle_3">BPoker Balance</dt>
                                 <dd class="wallet-balance-num"> <span class="badge-currency"
-                                        id="vendorCurrency_3">PBU</span><span id="vendorBalance_3">0</span></dd>
+                                        id="vendorCurrency_3">INR</span><span id="vendorBalance_3">0</span></dd>
                                 <dd class="wallet-recall"><button class="btn-recall" id="recall_3">Recall</button></dd>
                             </dl>
                             <dl id="recallAllDl" class="wallet-detail-content">
@@ -64,26 +72,39 @@
                 </a><a id="menuRefresh" class="a-refresh" title="Refresh Main Wallet"><img
                         src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="></a>
             </li>
-            <li class="account" style="padding-right: 5px;"><a id="accountPopup" style="cursor: pointer;">My Account</a>
-                <ul class="asdf inactive" id="account_pop">
+            <li class="account" style="padding-right: 5px;"><a id="accountPopup" style="cursor: pointer;"
+                    (click)="showhideacc()">My Account</a>
+                <ul class="asdf" [ngClass]="{'inactive':hideacc,'active':showacc}" id="account_pop">
                     <li>
-                        <h4>client1<span class="gmt" title="Time Zone">GMT+5:30</span></h4>
+                        <h4>{{userName}}<span class="gmt" title="Time Zone">GMT+5:30</span></h4>
                     </li>
-                    <li><a target="_blank" href="/myprofile"><i aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;My
+                    <li><a routerLink="/account/myprofile" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;My
                             Profile</a></li>
-                    <li><a target="_blank" href="/balance"><i aria-hidden="true"
+                    <li><a routerLink="/account/balance" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Balance Overview</a></li>
-                    <li><a target="_blank" href="/AccountStatement"><i aria-hidden="true"
+                    <li><a routerLink="/account/AccountStatement" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Account Statement</a></li>
-                    <li><a target="_blank" href="/mybets"><i aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;My
+
+                    <li><a routerLink="/deposit" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Deposit</a></li>
+
+                    <li><a routerLink="/withdraw" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Withdraw</a></li>
+
+
+                    <li><a routerLink="/account/mybets" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;My
                             Bets</a></li>
-                    <li><a target="_blank" href="/bethistory"><i aria-hidden="true"
+                    <li><a routerLink="/account/bethistory" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Bets History</a></li>
-                    <li><a target="_blank" href="/ProfitLoss"><i aria-hidden="true"
+                    <li><a routerLink="/account/ProfitLoss" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Profit &amp; Loss</a></li>
-                    <li><a target="_blank" href="/activitylog"><i aria-hidden="true"
+                    <li><a routerLink="/account/request" (click)="showhideacc()"><i aria-hidden="true"
+                                style="margin-top: 2px;"></i>&nbsp;Request Status</a></li>
+                    <li><a routerLink="/account/activitylog" (click)="showhideacc()"><i aria-hidden="true"
                                 style="margin-top: 2px;"></i>&nbsp;Activity Log</a></li>
-                    <li class="logout"><a href="" id="logout">LOGOUT<img
+                    <li class="logout"><a id="logout" (click)="logout()">LOGOUT<img
                                 src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
                                 alt="logout"></a></li>
                 </ul>
@@ -93,17 +114,21 @@
     <div class="menu-wrap">
         <div class="full-wrap">
             <ul id="tabMenu" class="menu">
-                <li><a class="null" [routerLink]="['/']">Home</a></li>
-                <li><a class="null" [routerLink]="['/inplay']">In-Play</a></li>
-                <li><a class="null">Multi Market</a></li>
-                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
-                            class="tag-live"><strong></strong><span>2</span></span>Cricket</a></li>
-                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
-                            class="tag-live"><strong></strong><span>0</span></span>Soccer</a></li>
-                <li><a class="null" [routerLink]="['/sports']"><span id="tagLive"
-                            class="tag-live"><strong></strong><span>6</span></span>Tennis</a></li>
-                <li class="dark_menu-li"><a id="casinoLoginBtn" class="casino tag-new" [routerLink]="['/']"
-                        style="color: rgb(255, 255, 255);">Casino</a></li>
+                <li><a class="null" [ngClass]="{'select':router.url=== '/'}" [routerLink]="['/']">Home</a></li>
+                <li><a class="null" [ngClass]="{'select':router.url=== '/inplay'}" [routerLink]="['/inplay']">In-Play</a></li>
+
+                <li><a class="null" [ngClass]="{'select':router.url=== '/sportsdetail/cricket'}" routerLink="/sportsdetail/cricket"><span id="tagLive"
+                            class="tag-live"><strong></strong><span>{{criCount}}</span></span>Cricket</a></li>
+                <li><a class="null" routerLink="/sportsdetail/football" [ngClass]="{'select':router.url=== '/sportsdetail/football'}"><span id="tagLive"
+                            class="tag-live"><strong></strong><span>{{fotCount}}</span></span>Soccer</a></li>
+                <li><a class="null" routerLink="/sportsdetail/tennis" [ngClass]="{'select':router.url=== '/sportsdetail/tennis'}"><span id="tagLive"
+                            class="tag-live"><strong></strong><span>{{tenCount}}</span></span>Tennis</a></li>
+                <li class="dark_menu-li"><a id="casinoLoginBtn" class="casino tag-new" [routerLink]="['/casino']"
+                        style="color: rgb(255, 255, 255);" [ngClass]="{'select':router.url=== '/casino'}">Casino</a></li>
+                <li *ngIf="getTokenId()"><a class="null" [ngClass]="{'select':router.url=== '/deposit'}" routerLink="/deposit">deposit</a>
+                </li>
+                <li *ngIf="getTokenId()"><a class="null" [ngClass]="{'select':router.url=== '/withdraw'}" routerLink="/withdraw">Withdraw</a>
+                </li>
             </ul>
             <!-- <ul class="setting-wrap" style="background-image: linear-gradient(180deg, var(--theme-color1) 8%, var(--theme-color) 100%);">
                 <li><a id="login-trigger" class="setting" style="cursor: pointer;">Setting <img
@@ -115,10 +140,47 @@
 </div>
 
 
-<div id="mySidenav" class="sidenav">
-    <a href="javascript:void(0)" class="closebtn" (click)="closeNav()">&times;</a>
-    <a href="#">About</a>
-    <a href="#">Services</a>
-    <a href="#">Clients</a>
-    <a href="#">Contact</a>
-  </div>
+<!--<div id="mySidenav" class="sidenav">
+    <a class="closebtn" (click)="closeNav()">&times;</a>
+    <a href="#">Home</a>
+    <a href="#">In-Play</a>
+    <a href="#">Cricket</a>
+    <a href="#">Tennis</a>
+    <a href="#">Football</a>
+    <a href="#">Casino</a>
+</div>-->
+
+<div *ngIf="!getTokenId()" id="mySidenav" class="sidenav" appOutside data-badge=""
+    (clickOutside)="onClickedOutside($event)">
+    <a class="closebtn" (click)="closeNav()">&times;</a>
+    <a (click)="closeNav()"> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
+    <a routerLink="/inplay" (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>
+    <a routerLink="/sportsdetail/cricket" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/cricket.png">Cricket</a>
+    <a routerLink="/sportsdetail/tennis" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/tennis.png">Tennis</a>
+    <a routerLink="/sportsdetail/football" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/football.png">Football</a>
+    <a routerLink="/login"><img class="sidebarimg" src="/assets/image/img/casino.png">Casino</a>
+
+</div>
+
+<div *ngIf="getTokenId()" id="mySidenav" class="sidenav" appOutside data-badge=""
+    (clickOutside)="onClickedOutside($event)">
+    <a class="closebtn" (click)="closeNav()">&times;</a>
+    <a (click)="closeNav()"> <img class="sidebarimg" src="/assets/image/img/home.png"> Home</a>
+    <a routerLink="/inplay" (click)="closeNav()"><img class="sidebarimg" src="/assets/image/img/inplay.png">In-Play</a>
+    <a routerLink="/sportsdetail/cricket" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/cricket.png">Cricket</a>
+    <a routerLink="/sportsdetail/tennis" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/tennis.png">Tennis</a>
+    <a routerLink="/sportsdetail/football" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/football.png">Football</a>
+    <a routerLink="/casinodetail/400050/AWC" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/casino.png">Casino</a>
+    <a routerLink="/deposit" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/deposit.png">Deposit</a>
+    <a routerLink="/withdraw" (click)="closeNav()"><img class="sidebarimg"
+            src="/assets/image/img/withdraw.png">Withdraw</a>
+
+</div>

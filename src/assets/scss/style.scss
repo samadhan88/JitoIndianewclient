@@ -15,7 +15,7 @@
 .loading-wrap {
     width: 13vw;
     height: 9vw;
-    background: #fff;
+    // background: #fff;
     font-size: 1.2vw;
     color: #243a48;
     box-shadow: 0 .8vw 2.66667vw 0 rgba(0, 0, 0, .5);
@@ -2377,4 +2377,68 @@
 .react-datepicker__portal .react-datepicker__navigation--next--disabled:hover {
     border-left-color: #e6e6e6;
     cursor: default
+}
+
+.sidenav {
+    height: auto;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 103px;
+    left: 0;
+    background-color: #fff;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding: 0px;
+    z-index: 111;
+    padding: 15px 0px !important;
+    border-radius: 5px;
+
+}
+
+.sidenav a {
+    padding: 8px 20px;
+    text-decoration: none;
+    font-size: 13px;
+    color: #000 !important;
+    display: block;
+    transition: 0.3s;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    margin: 4px;
+    display: flex;
+    align-items: center;
+    background: #ccf8f3cf;
+    border: 1px solid #e0e6e6;
+    border-radius: 5px;
+}
+
+.sidenav a img {
+    width: 18px;
+    height: 18px;
+    margin-right: 15px;
+}
+
+.sidenav a:hover {
+    color: #f1f1f1;
+    text-decoration: none !important;
+    background: var(--theme-color);
+}
+
+.sidenav .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+    display: none;
+}
+
+@media screen and (max-height: 450px) {
+    .sidenav {
+        padding-top: 15px;
+    }
+
+    .sidenav a {
+        font-size: 18px;
+    }
 }

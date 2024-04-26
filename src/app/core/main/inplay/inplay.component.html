@@ -1,10 +1,6 @@
-<div class="loading-overlay loader" id="loading" *ngIf="showLoader">
+<div *ngIf="showLoader" class="loading-overlay loader" id="loading">
     <div class="loading-wrap" style="display: flex;">
-        <div class="loadingr">
-            <div></div>
-            <div></div>
-        </div>
-        <p>Loading...</p>
+        <img src="/assets/image/logo/Loader.gif" alt="">
     </div>
 </div>
 <div class="mian-wrap" style="min-height: 690px;">
@@ -24,10 +20,11 @@
                 <h3>{{sitem.title}}</h3>
                 <ul class="highlight-list" id="inPlayList_4">
 
-                    <li id="inPlayEvent_30062394"
+                    <li id="inPlayEvent_30062394" class="inplay1"
                         [ngClass]="{'inplay-on': sportName === 'inplay', 'inplay-off': sportName !== 'inplay'}"
-                        *ngFor="let eitem of sitem.list"><a id="info" routerLink="/detail/{{eitem?.eventId}}/{{eitem?.sportId}}">
-                            <dl>
+                        *ngFor="let eitem of sitem.list"><a id="info"
+                            routerLink="/detail/{{eitem?.eventId}}/{{eitem?.sportId}}">
+                            <dl class="event-name">
                                 <dt *ngIf="sportName === 'inplay'">
                                     <span id="streamingIcon" class="game-live" *ngIf="eitem?.is_tv === 1"
                                         style="display: flex;">game-live</span>
@@ -39,7 +36,8 @@
                                         style="display: flex;">
                                         <pre>in-play</pre>BookMaker
                                     </span>
-                                    <span id="sportsBookIcon_2" *ngIf="sitem?.slug === 'cricket'" class="game-sportsbook">Premium
+                                    <span id="sportsBookIcon_2" *ngIf="sitem?.slug === 'cricket'"
+                                        class="game-sportsbook">Premium
                                         Cricket</span>
                                     <span id="inPlayStatus_30062394" class="time">In-Play</span>
                                 </dt>
@@ -54,7 +52,7 @@
                                         style="display: flex;">
                                         <pre>in-play</pre>BookMaker
                                     </span>
-                                    <span id="inPlayStatus_30062394" class="time"> {{eitem?.time  | date:"shortTime"}}
+                                    <span id="inPlayStatus_30062394" class="time"> {{eitem?.time | date:"shortTime"}}
                                     </span>
                                 </dt>
                                 <dt *ngIf="sportName === 'tomorrow'">
@@ -68,12 +66,32 @@
                                         style="display: flex;">
                                         <pre>in-play</pre>BookMaker
                                     </span>
-                                    <span id="inPlayStatus_30062394" class="time"> Tomorrow {{eitem?.time  |  date:"shortTime"}}
+                                    <span id="inPlayStatus_30062394" class="time"> Tomorrow {{eitem?.time |
+                                        date:"shortTime"}}
                                     </span>
                                 </dt>
                                 <dd id="eventName">{{eitem.title}}</dd>
                             </dl>
-                        </a><a id="multiMarketPin" class="pin-off"></a></li>
+
+                            <dl class="event-odds">
+
+
+                                <button class="back-1 desk">{{eitem?.odds?.[0]?.backPrice1 || '-'}}</button>
+                                <button class="lay-1 desk">{{eitem?.odds?.[0]?.layPrice1 || '-'}}</button>
+                                <button class="back-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                                <button class="lay-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                                <button class="back-1 ">{{eitem?.odds?.[1]?.backPrice1 || '-'}}</button>
+                                <button class="lay-1 ">{{eitem?.odds?.[1]?.layPrice1 || '-'}}</button>
+
+
+
+
+
+
+                            </dl>
+                        </a>
+                        <!-- <a id="multiMarketPin" class="pin-off"></a> -->
+                    </li>
                     <!-- <li id="inPlayEvent_30062394" class="inplay-on"><a id="info"
                             href="/fullmarket/4/32630309/1.218234718">
                             <dl>
@@ -101,124 +119,5 @@
                 </ul>
             </div>
         </ng-container>
-        <!-- <div id="inPlayEventType_1" style="display: block;">
-            <h3>Soccer</h3>
-            <ul class="highlight-list" id="inPlayList_1">
-                <li id="inPlayEvent_-10065371" class="inplay-on"><a id="info" href="/fullmarket/1/32618149/1.218040400">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live" style="display: flex;">game-live</span><span
-                                    id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
-                                    Liquidity</span><span id="fancyBetIcon" class="game-fancy"
-                                    style="display: none;">Fancy</span><span id="feedingSiteIcon"
-                                    class="game-sportsbook" style="display: none;">Sportsbook</span><span
-                                    id="sportsBookIcon_1" class="game-sportsbook" style="display: none;">Premium
-                                    Tennis</span><span id="sportsBookIcon_2" class="game-sportsbook">Premium
-                                    Soccer</span><span id="inPlayStatus" class="time">In-Play 32</span><span
-                                    id="sportsBookEIcon_1" class="game-E"
-                                    style="display: none;"><i></i>Soccer</span><span id="sportsBookEIcon_4"
-                                    class="game-E" style="display: none;"><i></i>Cricket</span></dt>
-                            <dd id="eventName">Al-Akhdoud 0 - 0 Al-Ittihad</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-            </ul>
-        </div>
-        <div id="inPlayEventType_2" style="display: block;">
-            <h3>Tennis</h3>
-            <ul class="highlight-list" id="inPlayList_2">
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32630335/1.218234568">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">Kaja Juvan (0) 0 - 1 (1) Miriam Bulgaru</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32630585/1.218239962">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">Antoine Escoffier (0) 4 - 5 (1) Matteo Martineau</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32630701/1.218241420">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">Maks Kasnikowski (0) 3 - 6 (2) Jaume Munar</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32634972/1.218301415">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">Vasek Pospisil (1) 3 - 2 (1) Leo Borg</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32635041/1.218301587">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">Tomas Machac (1) 2 - 0 (1) Seong Chan Hong</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32634855/1.218299228">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">Alex De Minaur (1) 3 - 1 (0) Ugo Humbert</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32634319/1.218291739">
-                        <dl>
-                            <dt><span id="sportsBookIcon_2" class="game-sportsbook">Premium Tennis</span><span
-                                    id="inPlayStatus" class="time">In-Play</span></dt>
-                            <dd id="eventName">M Melnikova (0) 1 - 0 (1) S Bandecchi</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32634321/1.218291740">
-                        <dl>
-                            <dt><span id="sportsBookIcon_2" class="game-sportsbook">Premium Tennis</span><span
-                                    id="inPlayStatus" class="time">In-Play</span></dt>
-                            <dd id="eventName">M Sieg (0) 0 - 2 (1) G Lee</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32634944/1.218300199">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">G Diallo v E Ymer</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32635045/1.218301753">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">Tallon Griekspoor (0) 3 - 1 (0) Frances Tiafoe</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32630915/1.218243600">
-                        <dl>
-                            <dt><span id="streamingIcon" class="game-live">game-live</span><span id="sportsBookIcon_2"
-                                    class="game-sportsbook">Premium Tennis</span><span id="inPlayStatus"
-                                    class="time">In-Play</span></dt>
-                            <dd id="eventName">Coria v Lu Gerch</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-                <li id="inPlayEvent_-10065496" class="inplay-on"><a id="info" href="/fullmarket/2/32634251/1.218287801">
-                        <dl>
-                            <dt><span id="sportsBookIcon_2" class="game-sportsbook">Premium Tennis</span><span
-                                    id="inPlayStatus" class="time">In-Play</span></dt>
-                            <dd id="eventName">T Babos (0) 4 - 1 (0) J Stusek</dd>
-                        </dl>
-                    </a><a id="multiMarketPin" class="pin-off"></a></li>
-            </ul>
-        </div> -->
     </div>
 </div>

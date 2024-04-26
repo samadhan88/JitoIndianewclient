@@ -2,6 +2,9 @@
 
 @media screen and (min-aspect-ratio: 4/3) {
 
+    .main-container {
+        width: 100%;
+    }
 
     // for loader
     .loading-overlay {
@@ -10,11 +13,16 @@
 
     .loading-wrap {
         width: 200px;
-        height: 100px;
+        height: auto;
         font-size: 12px;
-        box-shadow: 0 0.44978vmax 1.49925vmax 0 rgba(0, 0, 0, 0.5);
+        box-shadow: none;
         border-radius: 0.74963vmax;
-        padding: 10px 0;
+        padding: 0;
+    }
+
+    .loading-wrap img {
+        width: 100%;
+        box-shadow: none;
     }
 
     .loadingr {
@@ -39,17 +47,19 @@
     // for loader
 
     header {
-        position: fixed;
+
         top: 0;
-        height: 5.24588vmax;
+        height: 63px;
         padding: 1vmax;
         display: flex;
         align-items: center;
         width: 100%;
+        padding: 0 20px !important;
+        z-index: 0;
     }
 
     .betbuzz365 header .top-logo {
-        height: 3.24588vmax;
+        height: 45px;
         margin-top: 0vmax;
     }
 
@@ -75,13 +85,13 @@
 
     header .login-index,
     header .btn-signup {
-        width: 7.1919vmax;
-        height: 2.7976vmax;
-        line-height: 4.7976vmax;
+        width: 90px;
+        height: 37px;
+        line-height: 50px;
         display: flex;
         box-shadow: inset 0 0.14993vmax 0 0 rgba(255, 255, 255, 0.5);
-        border-width: 0.14993vmax;
-        border-radius: 0.5997vmax;
+        border-width: 1px;
+        border-radius: 8px;
         margin-top: 0;
         align-items: center;
     }
@@ -101,16 +111,20 @@
         position: relative;
         // margin-top: 5.24588vmax;
         width: 76.38889%;
+        margin-top: 105px;
     }
 
     .detail-wrap {
         max-width: 1300px;
         margin: auto;
         position: relative;
+        margin-top: 105px;
+        z-index: 2;
     }
 
-    .slick-slide img {
-        height: 250px;
+    .slide img {
+        height: 300px;
+        width: 100%;
     }
 
     .sports-title {
@@ -119,7 +133,7 @@
     }
 
     .slick-slider {
-        padding: 0.89955vmax 0.89955vmax 0;
+        padding: 0.89955vmax 0 0;
     }
 
     .mian-wrap .gamehall a {
@@ -129,7 +143,7 @@
 
     .entrance-half {
         grid-column: auto !important;
-        aspect-ratio: 1 / 1.025;
+        aspect-ratio: 1 / 0.8;
     }
 
     .entrance {
@@ -428,19 +442,19 @@
     .menu-list a {
         flex: 1;
         position: relative;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: bold;
         line-height: 19px;
-        padding: 0.5% 0.5% 0.5% 4%;
+        padding: 0.5% 0.5% 0.5% 5%;
         flex-wrap: wrap;
         align-items: center;
     }
 
 
-    .highlight-list li a dl {
-        display: flex;
-        align-items: center;
-    }
+    // .highlight-list li a dl {
+    //     display: flex;
+    //     align-items: center;
+    // }
 
     .wrap-highlight {
         height: 45px;
@@ -929,7 +943,7 @@
         padding: 10px;
         width: 50%;
         border-bottom: 1px solid #7e97a7;
-        margin-left: auto;
+        margin: 0 auto;
     }
 
     .fancy_info-popup,
@@ -1038,10 +1052,79 @@
         border-radius: 5px;
     }
 
+    .top {
+        min-width: 100%;
+        background-attachment: fixed;
+        margin-bottom: 1px;
+        position: fixed;
+        z-index: 9;
+    }
+
+    .logout {
+        height: 25px;
+        font-size: 12px;
+        padding: 0px Im !important;
+        border-width: 0px;
+        display: flex !important;
+    }
+
+    .account-wrap ul .logout a {
+        background-color: #3a4e5a;
+        border-bottom-width: 0;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 4px;
+        width: 100%;
+        text-align: justify;
+        border-radius: 0px;
+
+    }
+
+    .logout:after {
+        width: 15px;
+        height: 15px;
+        margin-left: 0px;
+        position: absolute;
+
+    }
+
+    .pop_box {
+        width: auto !important;
+    }
+
+    .asdf {
+        visibility: hidden;
+    }
+
+    .sports-banner img {
+        height: 200px;
+        width: 100%;
+    }
 
 
+    .payment-methos-section {
+        text-align: center;
+        padding: 10px 0px;
+        background: #abddd0;
+    }
 
+    .payment-method-images {
+        display: flex;
+        justify-content: center;
+    }
 
+    .payment-method-images img {
+        width: 80px;
+        height: 50px;
+        margin: 0px 2px;
+    }
+
+    .payment-method-head p {
+        text-transform: capitalize;
+        color: #000;
+        font-size: 14px;
+        font-weight: 700;
+    }
 
 
 

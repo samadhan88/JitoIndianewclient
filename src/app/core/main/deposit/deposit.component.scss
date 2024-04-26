@@ -226,3 +226,48 @@
 .status-link-text {
     font-weight: 700;
 }
+
+@media screen and (min-aspect-ratio: 4/3) {
+    .cashin-page {
+        margin: 100px auto 0;
+        width: 50%;
+    }
+
+    .upload-file-section input {
+        border: none;
+        text-align: center;
+        box-shadow: none;
+        font-size: 15px;
+        padding: 15px;
+        margin-bottom: 0px;
+    }
+
+    ::-webkit-scrollbar {
+        width: 0;
+        /* Remove scrollbar space */
+        background: transparent;
+        /* Optional: just make scrollbar invisible */
+    }
+
+    /* Optional: show position indicator in red */
+    ::-webkit-scrollbar-thumb {
+        background: #FF0000;
+    }
+
+    .cash-options {
+        display: flex;
+        /* overflow-x: scroll; */
+        padding-bottom: 0px !important;
+        justify-content: center;
+        overflow-x: auto;
+    }
+
+    .cash-option-section {
+        padding: 5px;
+        margin: 1% 1%;
+    }
+
+    .cash-data-section {
+        margin: 1% 1% 20%;
+    }
+}

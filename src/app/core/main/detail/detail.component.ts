@@ -226,9 +226,9 @@ export class DetailComponent extends BaseComponent {
     }
     this.service.geteventDetail(this.eventId).subscribe((res) => {
       if (this.router.url.includes('detail')) {
-        /*this.interval1000 = setTimeout(() => {
+        this.interval1000 = setTimeout(() => {
           this.getEventDetail();
-        }, +this.eventDetailTiming || 5000);*/
+        }, +this.eventDetailTiming || 5000);
       }
       const data = this.auth.stringDecryption(res.data);
       console.log('data:' + JSON.stringify(data));
@@ -356,7 +356,8 @@ export class DetailComponent extends BaseComponent {
           // this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/tvstream.html?chanel=' + this.channelId);
           if (!this.bindTVURL) {
             // this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/tvstreamlcx.php?match_id=' + this.eventId + '&iframe=0');
-            this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://directlive88.com/directstreaming.php?chid=' + this.channelId);
+            //this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://directlive88.com/directstreaming.php?chid=' + this.channelId);
+            this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://wbx999.com/wkt/tv.php?eventId=' + this.eventId);
           }
           this.clientIp = data.items.clientIp || null;
           if (this.marketArr.length === 0) { // INIT MARKET ARRAY
@@ -402,16 +403,16 @@ export class DetailComponent extends BaseComponent {
         this.marketArr = [];
       }
       if (!this.interval1000) {
-        /*this.interval1000 = setTimeout(() => {
+        this.interval1000 = setTimeout(() => {
           this.getEventDetail();
-        }, +this.eventDetailTiming || 7000);*/
+        }, +this.eventDetailTiming || 7000);
       }
     }, (error) => {
       this.clearSesssionBind();
       if (!this.interval1000) { // API CALL TO GET ERROR OR FAIL API CALL
-        /*this.interval1000 = setTimeout(() => {
+        this.interval1000 = setTimeout(() => {
           this.getEventDetail();
-        }, +this.eventDetailTiming || 7000);*/
+        }, +this.eventDetailTiming || 7000);
       }
       if (!this.loaderShow) {
         this.loaderShow = true;
@@ -513,7 +514,7 @@ export class DetailComponent extends BaseComponent {
                   obj.oddsDataOld = this.oddsData.oddeven.filter((odds: any) => odds.market_id === obj.marketId)[0]
                 })
               }
-              //this.getOdds();
+              this.getOdds();
             } else {
               this.isFirstLoad = false;
             }
@@ -552,7 +553,7 @@ export class DetailComponent extends BaseComponent {
                   obj.oddsDataOld = this.oddsData.ballbyball.filter((odds: any) => odds.market_id === obj.marketId)[0]
                 })
               }
-              //this.getOdds();
+              this.getOdds();
             } else {
               this.isFirstLoad = false;
             }
@@ -898,7 +899,7 @@ export class DetailComponent extends BaseComponent {
       this.calculateProfit();
       // let profit = (+this.matchOddBetPrice * +this.betData.price) - +this.betData.price;
       // this.betData.profit = Math.round(profit)
-      this.showConfirmBet = true
+      //this.showConfirmBet = true;
     }
   }
 
@@ -1438,6 +1439,7 @@ export class DetailComponent extends BaseComponent {
     } else {
       this.betData.profit = +this.matchOddBetPrice;
     }
+    this.confirmBet()
   }
 
   calculateCurrentProfitLoss() {

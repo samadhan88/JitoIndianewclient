@@ -1,22 +1,30 @@
-<div class="loading-overlay loader" id="loading" *ngIf="showLoader">
+<div *ngIf="showLoader" class="loading-overlay loader" id="loading">
     <div class="loading-wrap" style="display: flex;">
-        <div class="loadingr">
-            <div></div>
-            <div></div>
-        </div>
-        <p>Loading...</p>
+        <img src="/assets/image/logo/Loader.gif" alt="">
     </div>
 </div>
 <div class="mian-wrap" style="min-height: 690px;">
     <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="slideConfig">
         <div ngxSlickItem class="slide">
-            <img src="/assets/image/media/casino.72b4ab9a.jpg" alt="" width="100%">
+            <img src="/assets/image/media/1.jpg" alt="" width="100%">
         </div>
         <div ngxSlickItem class="slide">
-            <img src="/assets/image/media/casino2.3668407d.jpg" alt="" width="100%">
+            <img src="/assets/image/media/2.jpg" alt="" width="100%">
         </div>
         <div ngxSlickItem class="slide">
-            <img src="/assets/image/media/casino3.beee50bc.jpg" alt="" width="100%">
+            <img src="/assets/image/media/33.jpg" alt="" width="100%">
+        </div>
+        <div ngxSlickItem class="slide">
+            <img src="/assets/image/media/4.jpg" alt="" width="100%">
+        </div>
+        <div ngxSlickItem class="slide">
+            <img src="/assets/image/media/5.jpg" alt="" width="100%">
+        </div>
+        <div ngxSlickItem class="slide">
+            <img src="/assets/image/media/6.jpg" alt="" width="100%">
+        </div>
+        <div ngxSlickItem class="slide">
+            <img src="/assets/image/media/7.jpg" alt="" width="100%">
         </div>
         <!-- <div ngxSlickItem class="slide">
             <img src="/assets/image/media/3.jpg" alt="" width="100%">
@@ -62,10 +70,10 @@
         <ul id="highlightList" class="highlight-list">
             <div>
                 <div *ngFor="let eitem of aList">
-                    <li id="highlightEvent_-10020846"
+                    <li id="highlightEvent_-10020846" class="inplay1"
                         [ngClass]="{'inplay-on':eitem?.type ==='IN_PLAY',  'inplay-off': eitem?.type !=='IN_PLAY'}">
                         <a id="eventName" [routerLink]="['/detail/'+eitem?.eventId+'/'+eitem?.sportId]">
-                            <dl>
+                            <dl class="event-name">
                                 <dt>
                                     <span id="streamingIcon" class="game-live" *ngIf="eitem?.type ===
                                     'IN_PLAY'" style="display: flex;">game-live</span>
@@ -100,13 +108,45 @@
                                 </dt>
                                 <dd>{{eitem?.title}} </dd>
                             </dl>
-                        </a><a id="multiMarketPin" class="pin-off">.</a>
+
+                            <dl class="event-odds">
+
+
+                                <button class="back-1 desk">{{eitem?.odds?.[0]?.backPrice1 || '-'}}</button>
+                                <button class="lay-1 desk">{{eitem?.odds?.[0]?.layPrice1 || '-'}}</button>
+                                <button class="back-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                                <button class="lay-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                                <button class="back-1 ">{{eitem?.odds?.[1]?.backPrice1 || '-'}}</button>
+                                <button class="lay-1 ">{{eitem?.odds?.[1]?.layPrice1 || '-'}}</button>
+
+
+
+
+
+
+                            </dl>
+                        </a>
+                        <!-- <a id="multiMarketPin" class="pin-off">.</a> -->
                     </li>
                 </div>
             </div>
         </ul>
     </div>
     <div id="supportWrap" class="support-wrap">
+        <div class="payment-methos-section">
+            <div class="payment-method-head">
+                <p>payment method</p>
+
+            </div>
+            <div class="payment-method-images">
+                <img src="/assets/image/img/phonepay.png" alt="" srcset="">
+                <img src="/assets/image/img/gpay.png" alt="" srcset="">
+                <img src="/assets/image/img/banktransfer.png" alt="" srcset="">
+                <img src="/assets/image/img/imps.png" alt="" srcset="">
+                <img src="/assets/image/img/paytm.png" alt="" srcset="">
+            </div>
+
+        </div>
         <div class="support-service">
             <a id="support_email" class="support-fb ui-link" href="{{FbUrl}}"><img
                     src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="

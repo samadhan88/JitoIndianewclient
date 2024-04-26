@@ -1,127 +1,126 @@
 <div *ngIf="showloader" class="loading-overlay loader" id="loading">
     <div class="loading-wrap" style="display: flex;">
-        <div class="loadingr">
-            <div></div>
-            <div></div>
-        </div>
-        <p>Loading...</p>
+        <img src="/assets/image/logo/Loader.gif" alt="">
     </div>
 </div>
 
-
-<div class="main_wrap">
-    <div class="col-left">
-        <div class="sub_path">
-            <div class="path"><a href="#path-pop" class="path-back">...</a>
-                <ul>
-                    <li class="path-last"><a>My Account</a></li>
+<div class="main-container">
+    <div class="main_wrap">
+        <div class="col-left">
+            <div class="sub_path">
+                <div class="path"><a href="#path-pop" class="path-back">...</a>
+                    <ul>
+                        <li class="path-last"><a>My Account</a></li>
+                    </ul>
+                </div>
+                <ul id="path-pop" class="path-pop"></ul>
+                <ul class="menu-list">
+                    <li><a id="sub_menu_detail" routerLinkActive="router-link-active" routerLink="/account/myprofile"
+                            class="select">My Profile</a></li>
+                    <li><a id="sub_menu_summary" routerLinkActive="router-link-active"
+                            routerLink="/account/balance">Balance
+                            Overview</a></li>
+                    <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
+                            routerLink="/account/AccountStatement">Account Statement</a></li>
+                    <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
+                            routerLink="/account/transactionHis">Transaction His</a></li>
+                    <li><a id="sub_menu_my_bets" routerLinkActive="router-link-active" routerLink="/account/mybets">My
+                            Bets</a></li>
+                    <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
+                            routerLink="/account/request">Request Status</a></li>
+                    <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
+                            routerLink="/account/activitylog">Activity Log</a></li>
+                    <li><a id="sub_menu_activity_log" (click)="openModel()">Change password</a></li>
                 </ul>
             </div>
-            <ul id="path-pop" class="path-pop"></ul>
-            <ul class="menu-list">
-                <li><a id="sub_menu_detail" routerLinkActive="router-link-active" routerLink="/account/myprofile"
-                        class="select">My Profile</a></li>
-                <li><a id="sub_menu_summary" routerLinkActive="router-link-active" routerLink="/account/balance">Balance
-                        Overview</a></li>
-                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
-                        routerLink="/account/AccountStatement">Account Statement</a></li>
-                <li><a id="sub_menu_accountCashStatement_log" routerLinkActive="router-link-active"
-                        routerLink="/account/transactionHis">Transaction His</a></li>
-                <li><a id="sub_menu_my_bets" routerLinkActive="router-link-active" routerLink="/account/mybets">My
-                        Bets</a></li>
-                <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
-                        routerLink="/account/request">Request Status</a></li>
-                <li><a id="sub_menu_activity_log" routerLinkActive="router-link-active"
-                        routerLink="/account/activitylog">Activity Log</a></li>
-                <li><a id="sub_menu_activity_log" (click)="openModel()">Change password</a></li>
-            </ul>
         </div>
-    </div>
-    <div class="col-center report">
-        <div id="loading" class="loading-wrap" style="display: none;">
-            <ul class="loading">
-                <li><img src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
-                        alt="gif"></li>
-                <li>Loading...</li>
-            </ul>
-        </div>
-        <div id="message" class="message-wrap success"><a class="btn-close">Close</a>
-            <p></p>
-        </div>
-        <div class="loading-wrap" style="display: none;">
-            <ul class="loading">
-                <li><img src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
-                        alt="gif"></li>
-                <li>Loading...</li>
-            </ul>
-        </div>
-        <h2>Account Details</h2>
-        <div class="event-left">
-            <div class="profile-wrap">
-                <h3>About You</h3>
-                <dl>
-                    <dt>First Name</dt>
-                    <dd>{{profileData?.name}}</dd>
-                    <dt>Last Name</dt>
-                    <dd> -</dd>
-                    <dt>Birthday</dt>
-                    <dd>--</dd>
-                    <dt>E-mail</dt>
-                    <dd>--</dd>
-                    <dt>Password</dt>
-                    <dd (click)="openModel()">********************************<a class="favor-set">Edit</a></dd>
-                    <dt>Languages</dt>
-                    <dd><select id="lang">
-                            <option value="en">English</option>
-                            <option value="cn">中文</option>
-                        </select></dd>
-                </dl>
+        <div class="col-center report">
+            <div id="loading" class="loading-wrap" style="display: none;">
+                <ul class="loading">
+                    <li><img src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                            alt="gif"></li>
+                    <li>Loading...</li>
+                </ul>
             </div>
-            <div class="profile-wrap">
-                <h3>Address</h3>
-                <dl>
-                    <dt>Address</dt>
-                    <dd>--</dd>
-                    <dt>Town/City</dt>
-                    <dd>--</dd>
-                    <dt>Country</dt>
-                    <dd>--</dd>
-                    <dt>Country/State</dt>
-                    <dd>--</dd>
-                    <dt>Postcode</dt>
-                    <dd>--</dd>
-                    <dt>Timezone</dt>
-                    <dd>IST</dd>
-                </dl>
+            <div id="message" class="message-wrap success"><a class="btn-close">Close</a>
+                <p></p>
             </div>
-        </div>
-        <div class="event-right">
-            <div class="profile-wrap">
-                <h3>Contact Details</h3>
-                <dl>
-                    <dt>Primary number</dt>
-                    <dd>--</dd>
-                </dl>
+            <div class="loading-wrap" style="display: none;">
+                <ul class="loading">
+                    <li><img src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                            alt="gif"></li>
+                    <li>Loading...</li>
+                </ul>
             </div>
-            <div class="profile-wrap">
-                <h3>Setting</h3>
-                <dl>
-                    <dt>Currency</dt>
-                    <dd>PBU</dd>
-                    <dt>Odds Format</dt>
-                    <dd>--</dd>
-                </dl>
+            <h2>Account Details</h2>
+            <div class="event-left">
+                <div class="profile-wrap">
+                    <h3>About You</h3>
+                    <dl>
+                        <dt>First Name</dt>
+                        <dd>{{profileData?.name}}</dd>
+                        <dt>Last Name</dt>
+                        <dd> -</dd>
+                        <dt>Birthday</dt>
+                        <dd>--</dd>
+                        <dt>E-mail</dt>
+                        <dd>--</dd>
+                        <dt>Password</dt>
+                        <dd (click)="openModel()">********************************<a class="favor-set">Edit</a></dd>
+                        <dt>Languages</dt>
+                        <dd><select id="lang">
+                                <option value="en">English</option>
+                                <option value="cn">中文</option>
+                            </select></dd>
+                    </dl>
+                </div>
+                <div class="profile-wrap">
+                    <h3>Address</h3>
+                    <dl>
+                        <dt>Address</dt>
+                        <dd>--</dd>
+                        <dt>Town/City</dt>
+                        <dd>--</dd>
+                        <dt>Country</dt>
+                        <dd>--</dd>
+                        <dt>Country/State</dt>
+                        <dd>--</dd>
+                        <dt>Postcode</dt>
+                        <dd>--</dd>
+                        <dt>Timezone</dt>
+                        <dd>IST</dd>
+                    </dl>
+                </div>
             </div>
-            <div class="profile-wrap">
-                <h3>Commission</h3>
-                <dl>
-                    <dt>Comm charged</dt>
-                    <dd>2 %</dd>
-                </dl>
+            <div class="event-right">
+                <div class="profile-wrap">
+                    <h3>Contact Details</h3>
+                    <dl>
+                        <dt>Primary number</dt>
+                        <dd>--</dd>
+                    </dl>
+                </div>
+                <div class="profile-wrap">
+                    <h3>Setting</h3>
+                    <dl>
+                        <dt>Currency</dt>
+                        <dd>INR</dd>
+                        <dt>Odds Format</dt>
+                        <dd>--</dd>
+                    </dl>
+                </div>
+                <div class="profile-wrap">
+                    <h3>Commission</h3>
+                    <dl>
+                        <dt>Comm charged</dt>
+                        <dd>2 %</dd>
+                    </dl>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
 
 <div id="changePasswordModal" class="pop_bg" [ngStyle]="{ 'display': openbetsmodel }">
     <form [formGroup]="form" (ngSubmit)="change()">

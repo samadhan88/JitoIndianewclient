@@ -162,7 +162,7 @@ export class ForgotPassComponent {
                .confirm(this.verificationCode)
                .then( (result:any) => {
                  console.log('successfully Verified:');
-                 this.openbetsmodel = this.openbetsmodel === 'none' ? 'block' : 'none';
+                 this.openbetsmodel = this.openbetsmodel === 'none' ? 'flex' : 'none';
                   this.authService.forgotpass(data1).subscribe((res) => this.onSuccess(res));
 
  })

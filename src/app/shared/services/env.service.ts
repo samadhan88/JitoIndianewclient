@@ -54,8 +54,8 @@ export class EnvService {
           operatorId: '1',
           system_key: 'skysportkMDIJiLCPC',
           logo: '/assets/image/logo/711bat.png',
-          favIcon: '/assets/image/logo/711fevicon.png',
-          logo_small: '/assets/image/711fevicon.ico',
+          favIcon: '/assets/image/logo/favicon.png',
+          logo_small: '/assets/image/favicon.png',
           loginbg: '/assets/image/logo/KV-pic-9wickets1.png',
           theme_id: '1',
           systemname: 'Welcome in 711Bat',
@@ -78,12 +78,12 @@ export class EnvService {
           uploadsUrl: '',
           operatorId: '10001',
           system_key: '1B1CzpjhoxaH',
-          logo: '/assets/image/logo/711bat.png',
-          favIcon: '/assets/image/logo/711fevicon.png',
-          logo_small: '/assets/image/711fevicon.ico',
+          logo: '/assets/image/logo/Asset9.png',
+          favIcon: '/assets/image/logo/favicon.png',
+          logo_small: '/assets/image/logo/favicon.png',
           loginbg: '/assets/image/logo/KV-pic-9wickets1.png',
           theme_id: '1',
-          systemname: 'Welcome in 711Bat',
+          systemname: 'Welcome in Lucky11exch',
           isActiveSYS: -1,
           systemInActiveMsg: '',
           primaryColor: '#16ACAB',
@@ -91,10 +91,10 @@ export class EnvService {
           whLink: 'https://api.whatsapp.com/send?phone=9233775439',
           themeClass: 'operator-id-1',
           apkdownloadLink: '/download/Baji365.apk',
-          downloadTag: '711bat.com',
+          downloadTag: 'Lucky11exch.com',
           loader: '/assets/image/lcxloader.gif',
           popupbgimage: '/assets/image/KV-pic-baji.png',
-          infoEmail: 'info@711bat.com'
+          infoEmail: 'info@lucky11exch.com'
         };
         break;
         case 10019:

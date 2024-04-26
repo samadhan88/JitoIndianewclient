@@ -63,7 +63,7 @@ warning- message-wrap -->
         <li><a class="btn-refresh" style="cursor: pointer;" (click)="Refersh()">Refresh</a></li>
     </ul>
 
-    <div class="loading-overlay loader" id="loading"
+    <!-- <div class="loading-overlay loader" id="loading"
         *ngIf="!isFirstLoad || showMatchOddLoader || showFancyLoader || showBookLoader || showOddEvenLoader || showFancy3Loader || showBallByBallLoader">
         <div class="loading-wrap" style="display: flex;">
             <div class="loadingr">
@@ -72,7 +72,16 @@ warning- message-wrap -->
             </div>
             <p>Loading...</p>
         </div>
+    </div> -->
+
+
+    <div *ngIf="!isFirstLoad || showMatchOddLoader || showFancyLoader || showBookLoader || showOddEvenLoader || showFancy3Loader || showBallByBallLoader"
+        class="loading-overlay loader" id="loading">
+        <div class="loading-wrap" style="display: flex;">
+            <img src="/assets/image/logo/Loader.gif" alt="">
+        </div>
     </div>
+
 
     <div id="mainWrap" class="mian-wrap" eventtype="4" eventid="30062362" marketid="1.174202586"
         style="min-height: 690px;">
@@ -109,7 +118,7 @@ warning- message-wrap -->
             <a id="minMaxButton" class="bet-limit" (click)="showMinMaxPopup = true"></a>
             <dl id="betsHead" class="bets-selections-head">
                 <dt><a class="a-depth" id="marketDepthBtn">Markets Depth</a>
-                    <p><span>Matched</span><strong id="totalMatched">PBU 693,194</strong></p>
+                    <p><span>Matched</span><strong id="totalMatched">INR 693,194</strong></p>
                 </dt>
                 <dd class="mode-land"></dd>
                 <dd class="mode-land"></dd>
@@ -177,24 +186,24 @@ warning- message-wrap -->
                         <p>Non Runner</p>
                     </dd>
                     <dd id="back_1 " class="backdesk"
-                        (click)="+oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1 >= 20 || +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1 >= 20 ? null :openBetPlace(matchObj, i, +oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1, 'back')">
+                        (click)="+oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice3 >= 20 || +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice3 >= 20 ? null :openBetPlace(matchObj, i, +oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice3, 'back')">
                         <a class="back-3  spark"
-                            [ngClass]="{'select': oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1 != oddsDataOld?.match_odd?.[0]?.odds?.[i]?.backPrice1}"
-                            fullmarketodds="2.22">{{oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1
+                            [ngClass]="{'select': oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice3 != oddsDataOld?.match_odd?.[0]?.odds?.[i]?.backPrice3}"
+                            fullmarketodds="2.22">{{oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice3
                             !== '-' ?
-                            oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1:
-                            0}}<span>{{oddsData?.match_odd?.[0]?.odds?.[i]?.backSize1 !== '' ?
-                                oddsData?.match_odd?.[0]?.odds?.[i]?.backSize1 : '00'}}</span></a>
+                            oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice3:
+                            0}}<span>{{oddsData?.match_odd?.[0]?.odds?.[i]?.backSize3 !== '' ?
+                                oddsData?.match_odd?.[0]?.odds?.[i]?.backSize3 : '00'}}</span></a>
                     </dd>
                     <dd id="back_1 " class="backdesk"
-                        (click)="+oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1 >= 20 || +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1 >= 20 ? null :openBetPlace(matchObj, i, +oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1, 'back')">
+                        (click)="+oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice2 >= 20 || +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice2 >= 20 ? null :openBetPlace(matchObj, i, +oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice2, 'back')">
                         <a class="back-2  spark"
-                            [ngClass]="{'select': oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1 != oddsDataOld?.match_odd?.[0]?.odds?.[i]?.backPrice1}"
-                            fullmarketodds="2.22">{{oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1
+                            [ngClass]="{'select': oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice2 != oddsDataOld?.match_odd?.[0]?.odds?.[i]?.backPrice2}"
+                            fullmarketodds="2.22">{{oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice2
                             !== '-' ?
-                            oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1:
-                            0}}<span>{{oddsData?.match_odd?.[0]?.odds?.[i]?.backSize1 !== '' ?
-                                oddsData?.match_odd?.[0]?.odds?.[i]?.backSize1 : '00'}}</span></a>
+                            oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice2:
+                            0}}<span>{{oddsData?.match_odd?.[0]?.odds?.[i]?.backSize2 !== '' ?
+                                oddsData?.match_odd?.[0]?.odds?.[i]?.backSize2 : '00'}}</span></a>
                     </dd>
 
                     <dd id="back_1 "
@@ -219,28 +228,31 @@ warning- message-wrap -->
                                 oddsData?.match_odd?.[0]?.odds?.[i]?.laySize1:'00'}}</span></a>
                     </dd>
                     <dd id="lay_1 " class="laydesk"
-                        (click)="+oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1 >= 20 || +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1 >= 20 ? null:openBetPlace(matchObj, i, +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1, 'lay')">
+                        (click)="+oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice2 >= 20 || +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice2 >= 20 ? null:openBetPlace(matchObj, i, +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice2, 'lay')">
                         <a class="lay-2  spark"
-                            [ngClass]="{'select': oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1 != oddsDataOld?.match_odd?.[0]?.odds?.[i]?.layPrice1}"
-                            fullmarketodds="2.24">{{oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1
+                            [ngClass]="{'select': oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice2 != oddsDataOld?.match_odd?.[0]?.odds?.[i]?.layPrice2}"
+                            fullmarketodds="2.24">{{oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice2
                             !==
                             '-' ?
-                            oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1 :
-                            0}}<span>{{oddsData?.match_odd?.[0]?.odds?.[i]?.laySize1 !== '' ?
-                                oddsData?.match_odd?.[0]?.odds?.[i]?.laySize1:'00'}}</span></a>
+                            oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice2 :
+                            0}}<span>{{oddsData?.match_odd?.[0]?.odds?.[i]?.laySize2 !== '' ?
+                                oddsData?.match_odd?.[0]?.odds?.[i]?.laySize2:'00'}}</span></a>
                     </dd>
                     <dd id="lay_1 " class="laydesk"
-                        (click)="+oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice1 >= 20 || +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1 >= 20 ? null:openBetPlace(matchObj, i, +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1, 'lay')">
+                        (click)="+oddsData?.match_odd?.[0]?.odds?.[i]?.backPrice3 >= 20 || +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice3 >= 20 ? null:openBetPlace(matchObj, i, +oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice3, 'lay')">
                         <a class="lay-3  spark"
-                            [ngClass]="{'select': oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1 != oddsDataOld?.match_odd?.[0]?.odds?.[i]?.layPrice1}"
-                            fullmarketodds="2.24">{{oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1
+                            [ngClass]="{'select': oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice3 != oddsDataOld?.match_odd?.[0]?.odds?.[i]?.layPrice3}"
+                            fullmarketodds="2.24">{{oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice3
                             !==
                             '-' ?
-                            oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice1 :
-                            0}}<span>{{oddsData?.match_odd?.[0]?.odds?.[i]?.laySize1 !== '' ?
-                                oddsData?.match_odd?.[0]?.odds?.[i]?.laySize1:'00'}}</span></a>
+                            oddsData?.match_odd?.[0]?.odds?.[i]?.layPrice3 :
+                            0}}<span>{{oddsData?.match_odd?.[0]?.odds?.[i]?.laySize3 !== '' ?
+                                oddsData?.match_odd?.[0]?.odds?.[i]?.laySize3:'00'}}</span></a>
                     </dd>
                 </dl>
+
+            </ng-container>
+            <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
                 <div id="betBoardTemplate" class="bet_slip-wrap lay" *ngIf="matchOddIndex === i">
                     <div id="messageWrap" class="message-wrap" style="display: none;">
                         <div class="message">
@@ -334,7 +346,7 @@ warning- message-wrap -->
                             class="bet-check">Accept Any Odds</a><span id="sportsBookMaxStake" style="display: none;"><a
                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span></div>
                 </div>
-            </ng-container>
+            </div>
         </div>
         
         <ng-container *ngIf="oddsData && matchData?.bookmaker && matchData?.bookmaker?.length">
@@ -522,8 +534,13 @@ warning- message-wrap -->
                             </div>
                         </div>
                     </ng-container>
+
+
+
+
                 </div>
             </div>
+
         </ng-container>
         <div id="fancyBetTable_30062362" name="multiMarketItem" *ngIf="oddsData && sportId === '4'">
             <div id="fancyBetHead" class="fancy_bet-head">
