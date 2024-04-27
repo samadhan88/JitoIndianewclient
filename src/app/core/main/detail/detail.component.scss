@@ -76,6 +76,107 @@
 }
 
 
+.details-row {
+    margin-top: 105px;
+    display: flex;
+}
+
+.detail-left-row {
+    width: 75%;
+}
+
+.detail-right-row {
+    width: 25%;
+    position: fixed;
+    right: 10px;
+}
+
+.detail-right-head {
+    display: flex;
+    align-items: center;
+
+}
+
+.detail-right-head-betslip {
+    width: 50%;
+    text-align: center;
+    color: #fff;
+    background: var(--theme-color);
+    height: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #fff;
+}
+
+.betslip-div li {
+    display: flex;
+    align-items: center;
+}
+
+.betslip-div .betslip-head {
+    height: 30px;
+    background: var(--theme-color);
+    border-bottom: 1px solid #454242;
+}
+
+.betslip-div .betslip-data {
+    height: 30px;
+    border-bottom: 1px solid #454242;
+}
+
+.betslip-market-name {
+    height: 30px;
+    background: var(--theme-color);
+    color: #fff;
+    font-weight: 700;
+    text-transform: capitalize;
+    border-bottom: 1px solid #454242;
+    display: flex;
+    align-items: center;
+    padding-left: 20px;
+}
+
+.betslip-div .betslip-head p {
+    color: #fff;
+    font-weight: 600;
+}
+
+.betslip-div li p {
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.betslip-div li .runners1 {
+    width: 40%;
+}
+
+.betslip-div li .odds1 {
+    width: 20%;
+}
+
+@media (max-aspect-ratio: 3/4) {
+    .details-row {
+        margin-top: 0px;
+        display: flex;
+    }
+
+    .detail-left-row {
+        width: 100%;
+    }
+
+    .detail-right-row {
+        display: none;
+    }
+}
+
+
+
+
+
+
 
 @media screen and (min-aspect-ratio: 4/3) {
     .marketing-list {
@@ -97,7 +198,7 @@
     }
 
     .inputodds {
-        width: 130px;
+        width: 80%;
         margin-bottom: 0px;
         text-align: center;
         height: 35px;
