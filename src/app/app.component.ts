@@ -23,7 +23,7 @@ export class AppComponent {
     if (window.localStorage.getItem('lastActiveDate')) {
       const lastActiveDate = moment(window.localStorage.getItem('lastActiveDate'));
       const minutesDiff = moment().diff(lastActiveDate, 'seconds');
-      if (minutesDiff >= 4) {
+      if (minutesDiff >= 10) {
         window.localStorage.clear();
         window.sessionStorage.clear();
         this.router.navigate(['/'])
