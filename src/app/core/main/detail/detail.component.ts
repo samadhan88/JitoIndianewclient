@@ -163,7 +163,6 @@ export class DetailComponent extends BaseComponent {
     //this.spinner.show();
     //this.getCurrentTime();
     this.getEventDetail();
-    this.getBetList();
     if (window.localStorage.getItem('eventDetailTiming')) {
       this.eventDetailTiming = window.localStorage.getItem('eventDetailTiming');
     }
@@ -173,6 +172,7 @@ export class DetailComponent extends BaseComponent {
 
     if (window.localStorage.getItem('ROYALTOKEN_KEY')) {
       this.getProfitLoss();
+      this.getBetList();
       this.getSetting();
     }
     this.broadcastService.on('updateBet').subscribe(res => {
