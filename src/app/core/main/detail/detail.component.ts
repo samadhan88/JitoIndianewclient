@@ -163,6 +163,7 @@ export class DetailComponent extends BaseComponent {
     //this.spinner.show();
     //this.getCurrentTime();
     this.getEventDetail();
+    this.getBetList();
     if (window.localStorage.getItem('eventDetailTiming')) {
       this.eventDetailTiming = window.localStorage.getItem('eventDetailTiming');
     }
@@ -177,6 +178,7 @@ export class DetailComponent extends BaseComponent {
     this.broadcastService.on('updateBet').subscribe(res => {
       this.getSetting();
     });
+    
   }
   valInit() {
     this.isFirstCheckScore = 0;
@@ -212,6 +214,21 @@ export class DetailComponent extends BaseComponent {
   Refersh() {
     console.log('Inside refresh of detail component');
     location.reload()
+  }
+  getBetList() {
+    //this.betlistLoading = true;
+    //$('#Matched-Unmatched').modal('show');
+    this.changedRef.detectChanges();
+    this.service.getMatchedUnmatchedBet(this.eventId).subscribe((res) => {
+      if (res.status === 1 && res.data !== null) {
+        this.currantBets = res.data.matched;
+      } else {
+        this.currantBets = [];
+      }
+      //this.betlistLoading = false;
+      console.log('this.currantBets:' + JSON.stringify(this.currantBets));
+      this.changedRef.detectChanges();
+    });
   }
 
   getCurrentTime() {

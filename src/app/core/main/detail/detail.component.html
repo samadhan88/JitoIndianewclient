@@ -676,7 +676,7 @@ warning- message-wrap -->
                                         <dd class="mode-land"></dd>
                                     </dl>
                                 </div>
-                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
                                     *ngIf="fancyDataIndex === fancyIndex">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
@@ -752,7 +752,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>
+                                </div>-->
                                 <div id="messageWrap" class="message-wrap" style="display: none;">
                                     <div class="message">
                                         <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -836,7 +836,7 @@ warning- message-wrap -->
                                         <dd class="mode-land"></dd>
                                     </dl>
                                 </div>
-                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
                                     *ngIf="oddEvenIndex === fancyIndex">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
@@ -910,7 +910,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>
+                                </div>-->
                                 <div id="messageWrap" class="message-wrap" style="display: none;">
                                     <div class="message">
                                         <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -994,7 +994,7 @@ warning- message-wrap -->
                                         <dd class="mode-land"></dd>
                                     </dl>
                                 </div>
-                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
                                     *ngIf="fancy3DataIndex === fancyIndex">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
@@ -1080,7 +1080,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>
+                                </div>-->
                                 <div id="messageWrap" class="message-wrap" style="display: none;">
                                     <div class="message">
                                         <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -1165,7 +1165,7 @@ warning- message-wrap -->
                                         <dd class="mode-land"></dd>
                                     </dl>
                                 </div>
-                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
                                     *ngIf="ballByBallDataIndex === fancyIndex">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
@@ -1263,7 +1263,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>
+                                </div>-->
                                 <div id="messageWrap" class="message-wrap" style="display: none;">
                                     <div class="message">
                                         <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -1476,8 +1476,8 @@ warning- message-wrap -->
 
             </div>
 
-            <div>
-                <div id="betBoardTemplate" class="bet_slip-wrap lay">
+            <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
+                <div id="betBoardTemplate" class="bet_slip-wrap lay" *ngIf="matchOddIndex === i">
                     <div id="messageWrap" class="message-wrap" style="display: none;">
                         <div class="message">
                             <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -1497,7 +1497,7 @@ warning- message-wrap -->
                             <div id="inputStake" type="text" value=" " class="input-num">
                                 <a id="stakeDown" class="icon-minus"
                                     (click)="matchOddBetPrice = matchOddBetPrice ? (+matchOddBetPrice - 1) : 0;calculateCurrentProfitLoss()"></a>
-                                <input type="text" id="stake" [(ngModel)]="matchOddBetPrice" disabled
+                                <input type="text" id="stake" [(ngModel)]="matchOddBetPrice" 
                                     class="typeing typed inputodds">
                                 <a id="stakeUp" class="icon-plus"
                                     (click)="matchOddBetPrice = matchOddBetPrice ? ( +matchOddBetPrice + 1 ): 1;calculateCurrentProfitLoss()"></a>
@@ -1511,22 +1511,6 @@ warning- message-wrap -->
                                 id="selectStake_1" stake="10">
                                 {{stackPrice?.bet_option}}</a></li>
                     </ul>
-                    <!-- <div id="keyboard" class="keyboard-wrap">
-                    <ul id="numPad" class="btn-tel">
-                        <li><a>1</a></li>
-                        <li><a>2</a></li>
-                        <li><a>3</a></li>
-                        <li><a>4</a></li>
-                        <li><a>5</a></li>
-                        <li><a>6</a></li>
-                        <li><a>7</a></li>
-                        <li><a>8</a></li>
-                        <li><a>9</a></li>
-                        <li><a>0</a></li>
-                        <li><a>00</a></li>
-                        <li><a>.</a></li>
-                    </ul><a id="delete" class="btn-delete"></a>
-                </div> -->
                     <div id="keyboard" class="keyboard-wrap">
                         <ul id="numPad" class="btn-tel">
                             <li
@@ -1588,40 +1572,6 @@ warning- message-wrap -->
                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span></div>
                 </div>
             </div>
-            <div>
-                <ul class="betslip-div">
-                    <li class="betslip-head">
-                        <p class="runners1">runners</p>
-                        <p class="odds1">odds</p>
-                        <p class="odds1">stacks</p>
-                        <p class="odds1">P/L</p>
-                    </li>
-
-                </ul>
-                <p class="betslip-market-name">match odds</p>
-                <ul class="betslip-div">
-                    <li class="betslip-data">
-                        <p class="runners1">runners</p>
-                        <p class="odds1">odds</p>
-                        <p class="odds1">stacks</p>
-                        <p class="odds1">P/L</p>
-                    </li>
-                    <li class="betslip-data">
-                        <p class="runners1">runners</p>
-                        <p class="odds1">odds</p>
-                        <p class="odds1">stacks</p>
-                        <p class="odds1">P/L</p>
-                    </li>
-                    <li class="betslip-data">
-                        <p class="runners1">runners</p>
-                        <p class="odds1">odds</p>
-                        <p class="odds1">stacks</p>
-                        <p class="odds1">P/L</p>
-                    </li>
-
-                </ul>
-            </div>
-        </div>
 <!--Match Odd betSlip-->
 
 <!--Bookmaker betSlip-->
@@ -1652,7 +1602,7 @@ warning- message-wrap -->
                                                 <a id="stakeDown" class="icon-minus"
                                                     (click)="bookmakerData.bookmakerBetPrice = bookmakerData.bookmakerBetPrice ? (+bookmakerData.bookmakerBetPrice - 1) : 0;calculateBookCurrentProfitLoss(bookmakerData)"></a>
                                                 <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
-                                                    [(ngModel)]="bookmakerData.bookmakerBetPrice" disabled
+                                                    [(ngModel)]="bookmakerData.bookmakerBetPrice" 
                                                     class="typeing typed inputodds">
                                                 <a id="stakeUp" class="icon-plus"
                                                     (click)="bookmakerData.bookmakerBetPrice = bookmakerData.bookmakerBetPrice ? ( +bookmakerData.bookmakerBetPrice + 1 ): 1;calculateBookCurrentProfitLoss(bookmakerData)"></a>
@@ -1760,7 +1710,7 @@ warning- message-wrap -->
                                                 <a id="stakeDown" class="icon-minus"
                                                     (click)="fancyBetPrice = fancyBetPrice ? (+fancyBetPrice - 1) : 0"></a>
                                                 <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
-                                                    [(ngModel)]="fancyBetPrice" disabled
+                                                    [(ngModel)]="fancyBetPrice" 
                                                     class="typeing typed inputodds">
                                                 <a id="stakeUp" class="icon-plus"
                                                     (click)="fancyBetPrice = fancyBetPrice ? ( +fancyBetPrice + 1 ): 1"></a>
@@ -1842,7 +1792,7 @@ warning- message-wrap -->
                                                 <a id="stakeDown" class="icon-minus"
                                                     (click)="oddEvenPrice = oddEvenPrice ? (+oddEvenPrice - 1) : 0"></a>
                                                 <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
-                                                    [(ngModel)]="oddEvenPrice" disabled class="typeing typed inputodds">
+                                                    [(ngModel)]="oddEvenPrice"  class="typeing typed inputodds">
                                                 <a id="stakeUp" class="icon-plus"
                                                     (click)="oddEvenPrice = oddEvenPrice ? ( +oddEvenPrice + 1 ): 1"></a>
                                             </div>
@@ -1922,7 +1872,7 @@ warning- message-wrap -->
                                                 <a id="stakeDown" class="icon-minus"
                                                     (click)="fancy3BetPrice = fancy3BetPrice ? (+fancy3BetPrice - 1) : 0"></a>
                                                 <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
-                                                    [(ngModel)]="fancy3BetPrice" disabled
+                                                    [(ngModel)]="fancy3BetPrice" 
                                                     class="typeing typed inputodds">
                                                 <a id="stakeUp" class="icon-plus"
                                                     (click)="fancy3BetPrice = fancy3BetPrice ? ( +fancy3BetPrice + 1 ): 1"></a>
@@ -2014,7 +1964,7 @@ warning- message-wrap -->
                                                 <a id="stakeDown" class="icon-minus"
                                                     (click)="ballByBallBetPrice = ballByBallBetPrice ? (+ballByBallBetPrice - 1) : 0"></a>
                                                 <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
-                                                    [(ngModel)]="ballByBallBetPrice" disabled
+                                                    [(ngModel)]="ballByBallBetPrice" 
                                                     class="typeing typed inputodds">
                                                 <a id="stakeUp" class="icon-plus"
                                                     (click)="ballByBallBetPrice = ballByBallBetPrice ? ( +ballByBallBetPrice + 1 ): 1"></a>
@@ -2093,7 +2043,7 @@ warning- message-wrap -->
                                 <!--Ball by Ball betslip-->
 
 
-        <!--<div>
+        <div>
             <ul class="betslip-div">
                 <li class="betslip-head">
                     <p class="runners1">runners</p>
@@ -2103,9 +2053,17 @@ warning- message-wrap -->
                 </li>
 
             </ul>
-            <p class="betslip-market-name">match odds</p>
-            <ul class="betslip-div">
+            <div *ngFor="let cnitem of currantBets">
+        <ng-container *ngIf="cnitem?.dataList.length">
+            <p class="betslip-market-name">{{cnitem?.title}}</p>
+            <ul class="betslip-div" *ngFor="let bitem of cnitem?.dataList">
                 <li class="betslip-data">
+                    <p class="runners1">{{bitem.runner}}</p>
+                    <p class="odds1">{{bitem?.rate}}</p>
+                    <p class="odds1">{{bitem.size}}</p>
+                    <p class="odds1">{{bitem.profit}}</p>
+                </li>
+                <!--<li class="betslip-data">
                     <p class="runners1">runners</p>
                     <p class="odds1">odds</p>
                     <p class="odds1">stacks</p>
@@ -2116,16 +2074,12 @@ warning- message-wrap -->
                     <p class="odds1">odds</p>
                     <p class="odds1">stacks</p>
                     <p class="odds1">P/L</p>
-                </li>
-                <li class="betslip-data">
-                    <p class="runners1">runners</p>
-                    <p class="odds1">odds</p>
-                    <p class="odds1">stacks</p>
-                    <p class="odds1">P/L</p>
-                </li>
+                </li>-->
 
             </ul>
-        </div>-->
+        </ng-container>
+    </div>
+        </div>
 
 
     </div>
