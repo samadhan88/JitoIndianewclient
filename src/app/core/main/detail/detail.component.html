@@ -2,17 +2,25 @@
 error - message-wrap error
 warning- message-wrap -->
 
+<div id="messageWrap" *ngIf="alertData.message" class="message-wrap {{alertData.type}}">
+    <div class="message">
+        <h4 id="header" *ngIf="alertData.header">{{alertData.header}}</h4>
+        <p id="info" [innerHTML]="alertData.message"></p>
+    </div><a id="close" class="close" (click)="this.alertData = {}">Close</a>
+</div>
+
+
 <div class="details-row">
     <div class="detail-left-row">
         <div class="detail-wrap">
 
 
-            <div id="messageWrap" *ngIf="alertData.message" class="message-wrap {{alertData.type}}">
+            <!-- <div id="messageWrap" *ngIf="alertData.message" class="message-wrap {{alertData.type}}">
                 <div class="message">
                     <h4 id="header" *ngIf="alertData.header">{{alertData.header}}</h4>
                     <p id="info" [innerHTML]="alertData.message"></p>
                 </div><a id="close" class="close" (click)="this.alertData = {}">Close</a>
-            </div>
+            </div> -->
             <div class="game-wrap detail-sport-header">
                 <h4 id="gameInfo" class="game-info">{{matchData?.sport}}
 
@@ -39,7 +47,7 @@ warning- message-wrap -->
 
                     </div>
                 </div>
-                <div id="streamingBox " class="tv-fix tvframe" *ngIf="isLogin()">
+                <div id="streamingBox " class="tv-fix tvframe  mobile-tv" *ngIf="isLogin()">
 
                     <div class="tv-wrap">
                         <div id="streamContainer" class="tv-box" *ngIf="bindTVURL && commonService?.showTv">
@@ -1418,105 +1426,200 @@ warning- message-wrap -->
     </div>
 
     <div class="detail-right-row">
+        <div class="right-side-section">
 
-        <div class="detail-right-head">
-            <p class="detail-right-head-betslip">
-                betslip
-            </p>
-            <p class="detail-right-head-betslip">
-                Matched
-            </p>
 
-        </div>
+            <div class="dekstop-tv-section">
+                <div class="game-wrap detail-sport-header">
+                    <h4 id="gameInfo" class="game-info">Live TV
 
-        <!--Match Odd betSlip-->
-        <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
-            <div id="betBoardTemplate" class="bet_slip-wrap lay" *ngIf="matchOddIndex === i">
-                <ul class="btn-list">
-                    <li>
-                        <p class="dynamic-min-bet">&nbsp;</p>
-                        <div id="inputOdds" class="input-num"><a id="oddsDown" class="icon-minus"
-                                (click)="subtractMatchOddPrice()"></a><span id="odds"
-                                class="typed">{{matchOddPrice}}</span><a id="oddsUp" class="icon-plus"
-                                (click)="addMatchOddPrice()"></a></div>
-                    </li>
-                    <li>
-                        <p class="dynamic-min-bet">Min Bet: 1 <strong id="dynamicMinBet"></strong></p>
-                        <div id="inputStake" type="text" value=" " class="input-num">
-                            <a id="stakeDown" class="icon-minus"
-                                (click)="matchOddBetPrice = matchOddBetPrice ? (+matchOddBetPrice - 1) : 0;calculateCurrentProfitLoss()"></a>
-                            <input type="text" id="stake" [(ngModel)]="matchOddBetPrice" disabled
-                                class="typeing typed inputodds">
-                            <a id="stakeUp" class="icon-plus"
-                                (click)="matchOddBetPrice = matchOddBetPrice ? ( +matchOddBetPrice + 1 ): 1;calculateCurrentProfitLoss()"></a>
-                        </div>
-                    </li>
-                </ul>
-                <ul id="stakePopupList" class="coin-list">
-                    <li *ngFor="let stackPrice of stackPriceArr"
-                        (click)="matchOddBetPrice = stackPrice?.bet_option;calculateCurrentProfitLoss()"><a
-                            id="selectStake_1" stake="10">
-                            {{stackPrice?.bet_option}}</a></li>
-                </ul>
-                <div id="keyboard" class="keyboard-wrap">
-                    <ul id="numPad" class="btn-tel">
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '1';calculateCurrentProfitLoss()">
-                            <a>1</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '2';calculateCurrentProfitLoss()">
-                            <a>2</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '3';calculateCurrentProfitLoss()">
-                            <a>3</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '4';calculateCurrentProfitLoss()">
-                            <a>4</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '5';calculateCurrentProfitLoss()">
-                            <a>5</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '6';calculateCurrentProfitLoss()">
-                            <a>6</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '7';calculateCurrentProfitLoss()">
-                            <a>7</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '8';calculateCurrentProfitLoss()">
-                            <a>8</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '9';calculateCurrentProfitLoss()">
-                            <a>9</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '0';calculateCurrentProfitLoss()">
-                            <a>0</a>
-                        </li>
-                        <li
-                            (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '00';calculateCurrentProfitLoss()">
-                            <a>00</a>
-                        </li>
-                        <li><a>.</a></li>
-                    </ul><a id="delete" class="btn-delete"
-                        (click)="removeMatchOddChar();calculateCurrentProfitLoss()"></a>
+                        <ul id="infoIcon" class="info-icon">
+                            <li id="inPlayIcon" *ngIf="matchData?.type==='IN_PLAY'"><img class="playtv"
+                                    src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw==">Play
+                            </li>
+
+                        </ul>
+                    </h4>
+
+
                 </div>
-                <ul class="btn-list">
-                    <li><a id="cancel" class="btn"
-                            (click)="matchOddIndex = -1; matchOddWin = null;matchOddLose = null;matchOddPL3 = null ">Cancel</a>
+
+
+                <div id="streamingBox " class="tv-fix tvframe" *ngIf="isLogin()">
+
+                    <div class="tv-wrap">
+                        <div id="streamContainer" class="tv-box" *ngIf="bindTVURL && commonService?.showTv">
+                            <div id="tv" class="tv">
+                                <ul class="tv-control">
+                                    <li (click)="commonService.showTv = false;">
+                                        <a class="close"></a>
+                                    </li>
+                                </ul>
+                                <iframe class="w-100 " style="width: 100%;height: 100%;" [src]="bindTVURL"
+                                    frameborder="0" scrolling="no" allow="autoplay; encrypted-media"
+                                    allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="detail-right-head">
+                <p class="detail-right-head-betslip">
+                    betslip
+                </p>
+                <p class="detail-right-head-betslip">
+                    Matched
+                </p>
+
+            </div>
+
+            <div>
+                <div id="betBoardTemplate" class="bet_slip-wrap lay">
+                    <div id="messageWrap" class="message-wrap" style="display: none;">
+                        <div class="message">
+                            <h4 id="header">The stake you have entered are below the minimum.</h4>
+                            <p id="info" style="display: none;">Your stake has been updated accordingly.</p>
+                        </div><a id="close" class="close">Close</a>
+                    </div>
+                    <ul class="btn-list">
+                        <li>
+                            <p class="dynamic-min-bet">&nbsp;</p>
+                            <div id="inputOdds" class="input-num"><a id="oddsDown" class="icon-minus"
+                                    (click)="subtractMatchOddPrice()"></a><span id="odds"
+                                    class="typed">{{matchOddPrice}}</span><a id="oddsUp" class="icon-plus"
+                                    (click)="addMatchOddPrice()"></a></div>
+                        </li>
+                        <li>
+                            <p class="dynamic-min-bet">Min Bet: 1 <strong id="dynamicMinBet"></strong></p>
+                            <div id="inputStake" type="text" value=" " class="input-num">
+                                <a id="stakeDown" class="icon-minus"
+                                    (click)="matchOddBetPrice = matchOddBetPrice ? (+matchOddBetPrice - 1) : 0;calculateCurrentProfitLoss()"></a>
+                                <input type="text" id="stake" [(ngModel)]="matchOddBetPrice" disabled
+                                    class="typeing typed inputodds">
+                                <a id="stakeUp" class="icon-plus"
+                                    (click)="matchOddBetPrice = matchOddBetPrice ? ( +matchOddBetPrice + 1 ): 1;calculateCurrentProfitLoss()"></a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <ul id="stakePopupList" class="coin-list">
+                        <li *ngFor="let stackPrice of stackPriceArr"
+                            (click)="matchOddBetPrice = stackPrice?.bet_option;calculateCurrentProfitLoss()"><a
+                                id="selectStake_1" stake="10">
+                                {{stackPrice?.bet_option}}</a></li>
+                    </ul>
+                    <!-- <div id="keyboard" class="keyboard-wrap">
+                    <ul id="numPad" class="btn-tel">
+                        <li><a>1</a></li>
+                        <li><a>2</a></li>
+                        <li><a>3</a></li>
+                        <li><a>4</a></li>
+                        <li><a>5</a></li>
+                        <li><a>6</a></li>
+                        <li><a>7</a></li>
+                        <li><a>8</a></li>
+                        <li><a>9</a></li>
+                        <li><a>0</a></li>
+                        <li><a>00</a></li>
+                        <li><a>.</a></li>
+                    </ul><a id="delete" class="btn-delete"></a>
+                </div> -->
+                    <div id="keyboard" class="keyboard-wrap">
+                        <ul id="numPad" class="btn-tel">
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '1';calculateCurrentProfitLoss()">
+                                <a>1</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '2';calculateCurrentProfitLoss()">
+                                <a>2</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '3';calculateCurrentProfitLoss()">
+                                <a>3</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '4';calculateCurrentProfitLoss()">
+                                <a>4</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '5';calculateCurrentProfitLoss()">
+                                <a>5</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '6';calculateCurrentProfitLoss()">
+                                <a>6</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '7';calculateCurrentProfitLoss()">
+                                <a>7</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '8';calculateCurrentProfitLoss()">
+                                <a>8</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '9';calculateCurrentProfitLoss()">
+                                <a>9</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '0';calculateCurrentProfitLoss()">
+                                <a>0</a>
+                            </li>
+                            <li
+                                (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '00';calculateCurrentProfitLoss()">
+                                <a>00</a>
+                            </li>
+                            <li><a>.</a></li>
+                        </ul><a id="delete" class="btn-delete"
+                            (click)="removeMatchOddChar();calculateCurrentProfitLoss()"></a>
+                    </div>
+                    <ul class="btn-list">
+                        <li><a id="cancel" class="btn"
+                                (click)="matchOddIndex = -1; matchOddWin = null;matchOddLose = null;matchOddPL3 = null ">Cancel</a>
+                        </li>
+                        <li><a id="placeBet" class="btn-send" (click)="matchOddPlaceBet()">Place Bet</a></li>
+                    </ul>
+                    <div id="acceptAnyOddsBox" class="bet-setting" style="display: none;"><a id="acceptAnyOdds"
+                            class="bet-check">Accept Any Odds</a><span id="sportsBookMaxStake" style="display: none;"><a
+                                id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span></div>
+                </div>
+            </div>
+            <div>
+                <ul class="betslip-div">
+                    <li class="betslip-head">
+                        <p class="runners1">runners</p>
+                        <p class="odds1">odds</p>
+                        <p class="odds1">stacks</p>
+                        <p class="odds1">P/L</p>
                     </li>
-                    <li><a id="placeBet" class="btn-send" (click)="matchOddPlaceBet()">Place Bet</a></li>
+
                 </ul>
-                <div id="acceptAnyOddsBox" class="bet-setting" style="display: none;"><a id="acceptAnyOdds"
-                        class="bet-check">Accept Any Odds</a><span id="sportsBookMaxStake" style="display: none;"><a
-                            id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span></div>
+                <p class="betslip-market-name">match odds</p>
+                <ul class="betslip-div">
+                    <li class="betslip-data">
+                        <p class="runners1">runners</p>
+                        <p class="odds1">odds</p>
+                        <p class="odds1">stacks</p>
+                        <p class="odds1">P/L</p>
+                    </li>
+                    <li class="betslip-data">
+                        <p class="runners1">runners</p>
+                        <p class="odds1">odds</p>
+                        <p class="odds1">stacks</p>
+                        <p class="odds1">P/L</p>
+                    </li>
+                    <li class="betslip-data">
+                        <p class="runners1">runners</p>
+                        <p class="odds1">odds</p>
+                        <p class="odds1">stacks</p>
+                        <p class="odds1">P/L</p>
+                    </li>
+
+                </ul>
             </div>
         </div>
 <!--Match Odd betSlip-->

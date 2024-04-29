@@ -558,7 +558,7 @@
 
     .tv {
         width: 100%;
-
+        height: 100%;
     }
 
     .tv-control {
@@ -926,15 +926,20 @@
     .keyboard-wrap a {
         font-size: 15px;
         line-height: 45px;
+        width: 3.58vw;
     }
 
     .keyboard-wrap .btn-delete {
-        flex: 0 1 50px;
+        flex: 0 1 3.52vw;
     }
 
     .keyboard-wrap .btn-delete:before {
-        width: 25px;
-        height: 20px;
+        width: 2vw;
+        height: 2vw;
+    }
+
+    .mobile-tv {
+        display: none;
     }
 
     .bet_slip-wrap {
@@ -1124,6 +1129,15 @@
         color: #000;
         font-size: 14px;
         font-weight: 700;
+    }
+
+    .message-wrap {
+        margin-top: 103px;
+    }
+
+    .message {
+        padding: 10px;
+        text-align: center;
     }
 
 
