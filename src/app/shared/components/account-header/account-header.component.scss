@@ -209,6 +209,21 @@
      border: 1px solid #969696;
  }
 
+ .close_pop {
+    position: absolute;
+    right: 15px;
+    background-position: -41px -632px;
+    height: 16px;
+    width: 17px;
+    background-image: url('/assets/image/img/agent-sf42eb279ae.png');
+    background-repeat: no-repeat;
+    display: block;
+    font-size: 0;
+    text-indent: -99999px;
+    color: #000;
+
+}
+
  .announce-footer .confirm-checkbox {
      margin-bottom: 12px;
  }

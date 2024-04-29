@@ -49,7 +49,7 @@ export class BaseComponent {
     this.metaService = injector.get(Meta);
     this.activatedRoute = injector.get(ActivatedRoute);
     this.changedRef = injector.get(ChangeDetectorRef);
-    this.spinner = injector.get(NgxSpinnerService);
+    //this.spinner = injector.get(NgxSpinnerService);
     this.sysConfigDt = injector.get(EnvService);
     this.loc = injector.get(Location);
     this.onResize();

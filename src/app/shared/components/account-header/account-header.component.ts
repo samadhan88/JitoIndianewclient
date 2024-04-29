@@ -5,6 +5,7 @@ import { AccountService } from 'src/app/shared/services/account.service';
 import { EnvService } from 'src/app/shared/services/env.service';
 import { Router } from '@angular/router';
 import {SportList, SportListObj} from 'src/app/shared//models/dashboard';
+import {FormGroup, Validators, FormBuilder, AbstractControl, ValidationErrors} from '@angular/forms';
 
 
 @Component({
@@ -18,7 +19,10 @@ export class AccountHeaderComponent {
   public userBal: any;
   public userExp: any;
   public criCount: any;
+  openbetsmodel = 'none';
+  form: FormGroup;
   public tenCount: any;
+  public errorMsg: string = '';
   public fotCount: any;
   public CommentData: any;
   public logoUrl: string;
@@ -31,6 +35,7 @@ export class AccountHeaderComponent {
     public commonService: SharedataService,
     private env: EnvService,
     private service: AccountService,
+    private formBuilder: FormBuilder,
     private cdr: ChangeDetectorRef,
     public router:Router,
   ) {
@@ -44,7 +49,18 @@ export class AccountHeaderComponent {
   }
   ngOnInit() {
   this.getlandingEvent();
-
+     this.createForm();
+  }
+  createForm() {
+    this.form = this.formBuilder.group({
+      newPassword: ['', [Validators.required]],
+      newPasswordConfirm: ['', [Validators.required,
+        Validators.minLength(6),
+        Validators.maxLength(20),
+        // Validators.pattern(new RegExp('^((?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,20})'))
+      ]],
+      changePassword: ['', [Validators.required]]
+    });
   }
  
   getTokenId() {
@@ -79,6 +95,37 @@ export class AccountHeaderComponent {
   showhideacc(){
     this.hideacc = !this.hideacc;
 this.showacc= !this.showacc;
+  }
+  openModel(){
+    this.errorMsg='';
+     this.form.reset();
+     this.showacc= false;
+    this.openbetsmodel = this.openbetsmodel === 'none' ? 'block' : 'none';
+  }
+  change(){
+    this.errorMsg=''
+    const input1 = document.getElementById('newPassword') as HTMLInputElement | null;
+      const input2 = document.getElementById('newPasswordConfirm') as HTMLInputElement | null;
+      const input3 = document.getElementById('changePassword') as HTMLInputElement | null;
+      const value1 = input1?.value;
+      const value2 = input2?.value;
+      const value3 = input3?.value;
+      const data={"oldpassword":value3,"password":value1,"cpassword":value2,"tnp":"FFOPxa1695624695056"}
+    if (value1 != '' &&  value2 != '' && value3!='' && (value1==value2)) {
+      this.auth.changePassword(data).subscribe((res) => {
+        if (res.status === 1) {
+          this.openbetsmodel = this.openbetsmodel === 'none' ? 'block' : 'none';
+        }
+        else{
+          this.errorMsg= res?.message;
+        }
+
+      });
+    }
+    else{
+      this.errorMsg='please enter valid data';
+    }
+
   }
   openNav() {
     this.toggleSidebar = true;

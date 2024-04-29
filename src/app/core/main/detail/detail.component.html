@@ -258,7 +258,7 @@ warning- message-wrap -->
                         </dl>
 
                     </ng-container>
-                    <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
+                   <!-- <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
                         <div id="betBoardTemplate" class="bet_slip-wrap lay" *ngIf="matchOddIndex === i">
                             <div id="messageWrap" class="message-wrap" style="display: none;">
                                 <div class="message">
@@ -353,7 +353,7 @@ warning- message-wrap -->
                                     style="display: none;"><a id="getSportsBookMaxStakeBtn"
                                         class="max-bet">Max</a></span></div>
                         </div>
-                    </div>
+                    </div>-->
                 </div>
 
                 <ng-container *ngIf="oddsData && matchData?.bookmaker && matchData?.bookmaker?.length">
@@ -447,7 +447,7 @@ warning- message-wrap -->
                                         </dl>
                                     </dd>
                                 </dl>
-                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
                                     *ngIf="bookmakerData?.showBetPlace">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
@@ -549,7 +549,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>
+                                </div>-->
                             </ng-container>
 
 
@@ -1429,14 +1429,9 @@ warning- message-wrap -->
 
         </div>
 
-        <div>
-            <div id="betBoardTemplate" class="bet_slip-wrap lay">
-                <div id="messageWrap" class="message-wrap" style="display: none;">
-                    <div class="message">
-                        <h4 id="header">The stake you have entered are below the minimum.</h4>
-                        <p id="info" style="display: none;">Your stake has been updated accordingly.</p>
-                    </div><a id="close" class="close">Close</a>
-                </div>
+        <!--Match Odd betSlip-->
+        <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
+            <div id="betBoardTemplate" class="bet_slip-wrap lay" *ngIf="matchOddIndex === i">
                 <ul class="btn-list">
                     <li>
                         <p class="dynamic-min-bet">&nbsp;</p>
@@ -1524,7 +1519,478 @@ warning- message-wrap -->
                             id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span></div>
             </div>
         </div>
-        <div>
+<!--Match Odd betSlip-->
+
+<!--Bookmaker betSlip-->
+<div *ngFor="let bookMarket of matchData?.bookmaker; let marketIndex = index">
+<ng-container *ngFor="let bookmakerData of matchData?.bookmaker?.[marketIndex]?.runners; let bookmakerIndex= index">
+<div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="bookmakerData?.showBetPlace">
+                                    <div id="messageWrap" class="message-wrap" style="display: none;">
+                                        <div class="message">
+                                            <h4 id="header">The stake you have entered are below the minimum.</h4>
+                                            <p id="info" style="display: none;">Your stake has been updated accordingly.
+                                            </p>
+                                        </div><a id="close" class="close">Close</a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li>
+                                            <p class="dynamic-min-bet">&nbsp;</p>
+                                            <div id="inputOdds" class="input-num"><a id="oddsDown" class="icon-minus"
+                                                    (click)="subtractBookMakerPrice(bookmakerData)"></a><span id="odds"
+                                                    class="typed">{{bookmakerData?.bookmakerPrice}}</span><a id="oddsUp"
+                                                    class="icon-plus" (click)="addBookMakerPrice(bookmakerData)"></a>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <p class="dynamic-min-bet">Min Bet: 1 <strong id="dynamicMinBet"></strong>
+                                            </p>
+                                            <div id="inputStake" type="text" value=" " class="input-num">
+                                                <a id="stakeDown" class="icon-minus"
+                                                    (click)="bookmakerData.bookmakerBetPrice = bookmakerData.bookmakerBetPrice ? (+bookmakerData.bookmakerBetPrice - 1) : 0;calculateBookCurrentProfitLoss(bookmakerData)"></a>
+                                                <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
+                                                    [(ngModel)]="bookmakerData.bookmakerBetPrice" disabled
+                                                    class="typeing typed inputodds">
+                                                <a id="stakeUp" class="icon-plus"
+                                                    (click)="bookmakerData.bookmakerBetPrice = bookmakerData.bookmakerBetPrice ? ( +bookmakerData.bookmakerBetPrice + 1 ): 1;calculateBookCurrentProfitLoss(bookmakerData)"></a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <ul id="stakePopupList" class="coin-list">
+                                        <li *ngFor="let stackPrice of stackPriceArr"
+                                            (click)="bookmakerData.bookmakerBetPrice = stackPrice?.bet_option;calculateBookCurrentProfitLoss(bookmakerData)">
+                                            <a id="selectStake_1" stake="10"> {{stackPrice?.bet_option}}</a>
+                                        </li>
+                                    </ul>
+                                    <div id="keyboard" class="keyboard-wrap">
+                                        <ul id="numPad" class="btn-tel">
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '1';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>1</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '2';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>2</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '3';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>3</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '4';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>4</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '5';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>5</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '6';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>6</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '7';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>7</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '8';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>8</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '9';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>9</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '0';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>0</a>
+                                            </li>
+                                            <li
+                                                (click)="bookmakerData.bookmakerBetPrice = ''+ (bookmakerData.bookmakerBetPrice || '') + '' + '00';calculateBookCurrentProfitLoss(bookmakerData)">
+                                                <a>00</a>
+                                            </li>
+                                            <li><a>.</a></li>
+                                        </ul><a id="delete" class="btn-delete"
+                                            (click)="removeBookMakerChar(bookmakerData);calculateBookCurrentProfitLoss(bookmakerData)"></a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li><a id="cancel" class="btn"
+                                                (click)="bookmakerData.showBetPlace = false;bookMarket.bookmakerWin = 0;bookMarket.bookmakerLose = 0;">Cancel</a>
+                                        </li>
+                                        <li><a id="placeBet" class="btn-send"
+                                                (click)="!showBookLoader ? bookmakerPlaceBet(bookmakerData) : null">Place
+                                                Bet</a>
+                                        </li>
+                                    </ul>
+                                    <div id="acceptAnyOddsBox" class="bet-setting" style="display: none;"><a
+                                            id="acceptAnyOdds" class="bet-check">Accept Any Odds</a><span
+                                            id="sportsBookMaxStake" style="display: none;"><a
+                                                id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
+                                    </div>
+                                </div>
+                                </ng-container>
+                                </div>
+                                <!--Bookmaker betSlip-->
+
+<!--fancy2Market  betSlip-->
+<div *ngFor="let fancyData of matchData?.fancy2; let fancyIndex=index">
+<div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="fancyDataIndex === fancyIndex">
+                                    <div id="messageWrap" class="message-wrap" style="display: none;">
+                                        <div class="message">
+                                            <h4 id="header">The stake you have entered are below the minimum.</h4>
+                                            <p id="info" style="display: none;">Your stake has been updated accordingly.
+                                            </p>
+                                        </div><a id="close" class="close">Close</a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li>
+                                            <p class="dynamic-min-bet">&nbsp;</p>
+                                            <div id="inputOdds" class="input-num"><a id="oddsDown" class="icon-minus"
+                                                    (click)="subtractFancyPrice()"></a><span id="odds"
+                                                    class="typed">{{fancyPrice}}</span><a id="oddsUp" class="icon-plus"
+                                                    (click)="addFancyPrice()"></a></div>
+                                        </li>
+                                        <li>
+                                            <p class="dynamic-min-bet">Min Bet: 1 <strong id="dynamicMinBet"></strong>
+                                            </p>
+                                            <div id="inputStake" type="text" value=" " class="input-num">
+                                                <a id="stakeDown" class="icon-minus"
+                                                    (click)="fancyBetPrice = fancyBetPrice ? (+fancyBetPrice - 1) : 0"></a>
+                                                <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
+                                                    [(ngModel)]="fancyBetPrice" disabled
+                                                    class="typeing typed inputodds">
+                                                <a id="stakeUp" class="icon-plus"
+                                                    (click)="fancyBetPrice = fancyBetPrice ? ( +fancyBetPrice + 1 ): 1"></a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <ul id="stakePopupList" class="coin-list">
+                                        <li *ngFor="let stackPrice of stackPriceArr"
+                                            (click)="fancyBetPrice = stackPrice?.bet_option"><a id="selectStake_1"
+                                                stake="10">
+                                                {{stackPrice?.bet_option}}</a></li>
+                                    </ul>
+                                    <div id="keyboard" class="keyboard-wrap">
+                                        <ul id="numPad" class="btn-tel">
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '1'"><a>1</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '2'"><a>2</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '3'"><a>3</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '4'"><a>4</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '5'"><a>5</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '6'"><a>6</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '7'"><a>7</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '8'"><a>8</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '9'"><a>9</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '0'"><a>0</a>
+                                            </li>
+                                            <li (click)="fancyBetPrice = ''+ (fancyBetPrice || '') + '' + '00'">
+                                                <a>00</a>
+                                            </li>
+                                            <li><a>.</a></li>
+                                        </ul><a id="delete" class="btn-delete" (click)="removeFancyChar()"></a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li><a id="cancel" class="btn" (click)="fancyDataIndex = -1">Cancel</a></li>
+                                        <li><a id="placeBet" class="btn-send"
+                                                (click)="!showFancyLoader && fancyData?.oddsData?.suspended === 0 ? fancyPlaceBet() : null">Place
+                                                Bet</a></li>
+                                    </ul>
+                                    <div id="acceptAnyOddsBox" class="bet-setting" style="display: none;"><a
+                                            id="acceptAnyOdds" class="bet-check">Accept Any Odds</a><span
+                                            id="sportsBookMaxStake" style="display: none;"><a
+                                                id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
+                                    </div>
+                                </div>
+                                </div>
+                                <!--fancyMarket Odd betSlip-->
+
+                                <!--oddeven market betslip-->
+                                <div *ngFor="let fancyData of matchData?.oddeven; let fancyIndex=index">
+                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="oddEvenIndex === fancyIndex">
+                                    <div id="messageWrap" class="message-wrap" style="display: none;">
+                                        <div class="message">
+                                            <h4 id="header">The stake you have entered are below the minimum.</h4>
+                                            <p id="info" style="display: none;">Your stake has been updated accordingly.
+                                            </p>
+                                        </div><a id="close" class="close">Close</a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li>
+                                            <p class="dynamic-min-bet">&nbsp;</p>
+                                            <div id="inputOdds" class="input-num"><a id="oddsDown" class="icon-minus"
+                                                    (click)="subtractOddEvenPrice()"></a><span id="odds"
+                                                    class="typed">{{oddevenPrice}}</span><a id="oddsUp"
+                                                    class="icon-plus" (click)="addOddEvenPrice()"></a></div>
+                                        </li>
+                                        <li>
+                                            <p class="dynamic-min-bet">Min Bet: 1 <strong id="dynamicMinBet"></strong>
+                                            </p>
+                                            <div id="inputStake" type="text" value=" " class="input-num">
+                                                <a id="stakeDown" class="icon-minus"
+                                                    (click)="oddEvenPrice = oddEvenPrice ? (+oddEvenPrice - 1) : 0"></a>
+                                                <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
+                                                    [(ngModel)]="oddEvenPrice" disabled class="typeing typed inputodds">
+                                                <a id="stakeUp" class="icon-plus"
+                                                    (click)="oddEvenPrice = oddEvenPrice ? ( +oddEvenPrice + 1 ): 1"></a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <ul id="stakePopupList" class="coin-list">
+                                        <li *ngFor="let stackPrice of stackPriceArr"
+                                            (click)="oddEvenPrice = stackPrice?.bet_option"><a id="selectStake_1"
+                                                stake="10">
+                                                {{stackPrice?.bet_option}}</a></li>
+                                    </ul>
+                                    <div id="keyboard" class="keyboard-wrap">
+                                        <ul id="numPad" class="btn-tel">
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '1'"><a>1</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '2'"><a>2</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '3'"><a>3</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '4'"><a>4</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '5'"><a>5</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '6'"><a>6</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '7'"><a>7</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '8'"><a>8</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '9'"><a>9</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '0'"><a>0</a>
+                                            </li>
+                                            <li (click)="oddEvenPrice = ''+ (oddEvenPrice || '') + '' + '00'"><a>00</a>
+                                            </li>
+                                            <li><a>.</a></li>
+                                        </ul><a id="delete" class="btn-delete" (click)="removeOddEvenChar()"></a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li><a id="cancel" class="btn" (click)="oddEvenIndex = -1">Cancel</a></li>
+                                        <li><a id="placeBet" class="btn-send"
+                                                (click)="!showOddEvenLoader && fancyData?.oddsData?.suspended === 0 ? oddEvenPlaceBet() : null">Place
+                                                Bet</a></li>
+                                    </ul>
+                                    <div id="acceptAnyOddsBox" class="bet-setting" style="display: none;"><a
+                                            id="acceptAnyOdds" class="bet-check">Accept Any Odds</a><span
+                                            id="sportsBookMaxStake" style="display: none;"><a
+                                                id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
+                                    </div>
+                                </div>
+                                </div>
+                                <!--oddeven market betslip-->
+
+                                <!--fancy3 betslip -->
+                                <div *ngFor="let fancyData of matchData?.fancy3; let fancyIndex=index">
+                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="fancy3DataIndex === fancyIndex">
+                                    <div id="messageWrap" class="message-wrap" style="display: none;">
+                                        <div class="message">
+                                            <h4 id="header">The stake you have entered are below the minimum.</h4>
+                                            <p id="info" style="display: none;">Your stake has been updated accordingly.
+                                            </p>
+                                        </div><a id="close" class="close">Close</a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li>
+                                            <p class="dynamic-min-bet">&nbsp;</p>
+                                            <div id="inputOdds" class="input-num"><a id="oddsDown" class="icon-minus"
+                                                    (click)="subtractFancy3Price()"></a><span id="odds"
+                                                    class="typed">{{fancy3Price}}</span><a id="oddsUp" class="icon-plus"
+                                                    (click)="addFancy3Price()"></a></div>
+                                        </li>
+                                        <li>
+                                            <p class="dynamic-min-bet">Min Bet: 1 <strong id="dynamicMinBet"></strong>
+                                            </p>
+                                            <div id="inputStake" type="text" value=" " class="input-num">
+                                                <a id="stakeDown" class="icon-minus"
+                                                    (click)="fancy3BetPrice = fancy3BetPrice ? (+fancy3BetPrice - 1) : 0"></a>
+                                                <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
+                                                    [(ngModel)]="fancy3BetPrice" disabled
+                                                    class="typeing typed inputodds">
+                                                <a id="stakeUp" class="icon-plus"
+                                                    (click)="fancy3BetPrice = fancy3BetPrice ? ( +fancy3BetPrice + 1 ): 1"></a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <ul id="stakePopupList" class="coin-list">
+                                        <li *ngFor="let stackPrice of stackPriceArr"
+                                            (click)="fancy3BetPrice = stackPrice?.bet_option"><a id="selectStake_1"
+                                                stake="10">
+                                                {{stackPrice?.bet_option}}</a></li>
+                                    </ul>
+                                    <div id="keyboard" class="keyboard-wrap">
+                                        <ul id="numPad" class="btn-tel">
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '1'">
+                                                <a>1</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '2'">
+                                                <a>2</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '3'">
+                                                <a>3</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '4'">
+                                                <a>4</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '5'">
+                                                <a>5</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '6'">
+                                                <a>6</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '7'">
+                                                <a>7</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '8'">
+                                                <a>8</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '9'">
+                                                <a>9</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '0'">
+                                                <a>0</a>
+                                            </li>
+                                            <li (click)="fancy3BetPrice = ''+ (fancy3BetPrice || '') + '' + '00'">
+                                                <a>00</a>
+                                            </li>
+                                            <li><a>.</a></li>
+                                        </ul><a id="delete" class="btn-delete" (click)="removeFancy3Char()"></a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li><a id="cancel" class="btn" (click)="fancy3DataIndex = -1">Cancel</a></li>
+                                        <li><a id="placeBet" class="btn-send"
+                                                (click)="!showFancy3Loader && fancyData?.oddsData?.suspended === 0 ? fancy3PlaceBet() : null">Place
+                                                Bet</a></li>
+                                    </ul>
+                                    <div id="acceptAnyOddsBox" class="bet-setting" style="display: none;"><a
+                                            id="acceptAnyOdds" class="bet-check">Accept Any Odds</a><span
+                                            id="sportsBookMaxStake" style="display: none;"><a
+                                                id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
+                                    </div>
+                                </div>
+                                </div>
+                                <!--fancy3 betslip-->
+
+                                <!--Ball by Ball betslip-->
+                                <div *ngFor="let fancyData of matchData?.ballbyball; let fancyIndex=index">
+                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="ballByBallDataIndex === fancyIndex">
+                                    <div id="messageWrap" class="message-wrap" style="display: none;">
+                                        <div class="message">
+                                            <h4 id="header">The stake you have entered are below the minimum.</h4>
+                                            <p id="info" style="display: none;">Your stake has been updated accordingly.
+                                            </p>
+                                        </div><a id="close" class="close">Close</a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li>
+                                            <p class="dynamic-min-bet">&nbsp;</p>
+                                            <div id="inputOdds" class="input-num"><a id="oddsDown" class="icon-minus"
+                                                    (click)="subtractBallByBallPrice()"></a><span id="odds"
+                                                    class="typed">{{ballByBallPrice}}</span><a id="oddsUp"
+                                                    class="icon-plus" (click)="addBallByBallPrice()"></a></div>
+                                        </li>
+                                        <li>
+                                            <p class="dynamic-min-bet">Min Bet: 1 <strong id="dynamicMinBet"></strong>
+                                            </p>
+                                            <div id="inputStake" type="text" value=" " class="input-num">
+                                                <a id="stakeDown" class="icon-minus"
+                                                    (click)="ballByBallBetPrice = ballByBallBetPrice ? (+ballByBallBetPrice - 1) : 0"></a>
+                                                <input type="text" id="bookmakerBetPrice" name="bookmakerBetPrice"
+                                                    [(ngModel)]="ballByBallBetPrice" disabled
+                                                    class="typeing typed inputodds">
+                                                <a id="stakeUp" class="icon-plus"
+                                                    (click)="ballByBallBetPrice = ballByBallBetPrice ? ( +ballByBallBetPrice + 1 ): 1"></a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    <ul id="stakePopupList" class="coin-list">
+                                        <li *ngFor="let stackPrice of stackPriceArr"
+                                            (click)="ballByBallBetPrice = stackPrice?.bet_option"><a id="selectStake_1"
+                                                stake="10">
+                                                {{stackPrice?.bet_option}}</a></li>
+                                    </ul>
+                                    <div id="keyboard" class="keyboard-wrap">
+                                        <ul id="numPad" class="btn-tel">
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '1'">
+                                                <a>1</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '2'">
+                                                <a>2</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '3'">
+                                                <a>3</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '4'">
+                                                <a>4</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '5'">
+                                                <a>5</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '6'">
+                                                <a>6</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '7'">
+                                                <a>7</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '8'">
+                                                <a>8</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '9'">
+                                                <a>9</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '0'">
+                                                <a>0</a>
+                                            </li>
+                                            <li
+                                                (click)="ballByBallBetPrice = ''+ (ballByBallBetPrice || '') + '' + '00'">
+                                                <a>00</a>
+                                            </li>
+                                            <li><a>.</a></li>
+                                        </ul><a id="delete" class="btn-delete" (click)="removeBallByBallChar()"></a>
+                                    </div>
+                                    <ul class="btn-list">
+                                        <li><a id="cancel" class="btn" (click)="ballByBallDataIndex = -1">Cancel</a>
+                                        </li>
+                                        <li><a id="placeBet" class="btn-send"
+                                                (click)="!showBallByBallLoader && fancyData?.oddsData?.suspended === 0 ? ballByBallPlaceBet() : null">Place
+                                                Bet</a></li>
+                                    </ul>
+                                    <div id="acceptAnyOddsBox" class="bet-setting" style="display: none;"><a
+                                            id="acceptAnyOdds" class="bet-check">Accept Any Odds</a><span
+                                            id="sportsBookMaxStake" style="display: none;"><a
+                                                id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
+                                    </div>
+                                </div>
+                                </div>
+                                <!--Ball by Ball betslip-->
+
+
+        <!--<div>
             <ul class="betslip-div">
                 <li class="betslip-head">
                     <p class="runners1">runners</p>
@@ -1556,7 +2022,7 @@ warning- message-wrap -->
                 </li>
 
             </ul>
-        </div>
+        </div>-->
 
 
     </div>

@@ -157,10 +157,10 @@ export class DetailComponent extends BaseComponent {
     //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/score-streaming.php?sport_id=' + this.sportId + '&match_id=' + this.eventId);
     //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://sportsscore.onupdate.in/#/?params=' + this.eventId + '&param=' + this.sportId);
     this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://j9exch.club/score-streaming.php?match_id=' + this.eventId + '&sport_id=' + this.sportId);
-    this.valInit();
+    //this.valInit();
   }
   ngOnInit() {
-    this.spinner.show();
+    //this.spinner.show();
     //this.getCurrentTime();
     this.getEventDetail();
     if (window.localStorage.getItem('eventDetailTiming')) {
@@ -184,14 +184,14 @@ export class DetailComponent extends BaseComponent {
     this.isScoreBoard = false;
     this.isTv = false;
     this.isTabs = 'live-market';
-    this.isFirstLoad = false;
+    //this.isFirstLoad = false;
     this.isDestroy = false;
-    this.isLoadFirst = true;
+    //this.isLoadFirst = true;
     this.annimationClass = 'fadeInUp';
     this.isActivePlaceBet = false;
     this.isActivePlaceBetSType = '';
-    this.isBetloaderShow = false;
-    this.loaderShow = false;
+    //this.isBetloaderShow = false;
+    //this.loaderShow = false;
     this.currantBets = [];
     // this.betlistLoading = true;
 
@@ -415,8 +415,8 @@ export class DetailComponent extends BaseComponent {
         }, +this.eventDetailTiming || 7000);
       }
       if (!this.loaderShow) {
-        this.loaderShow = true;
-        this.spinner.hide();
+        //this.loaderShow = true;
+        //this.spinner.hide();
       }
     });
   }
@@ -521,8 +521,8 @@ export class DetailComponent extends BaseComponent {
           }, +this.oddsTiming || 400); //
         }
         if (!this.loaderShow) { // INIT LOADER STOP
-          this.loaderShow = true;
-          this.spinner.hide();
+          //this.loaderShow = true;
+          //this.spinner.hide();
         }
       } catch (e) { // HANDEAL TO ANY KIND OF ERROR ON CODE
         console.log('Inside catch of detail component ');
@@ -560,8 +560,8 @@ export class DetailComponent extends BaseComponent {
           }, +this.oddsTiming || 200); //
         }
         if (!this.loaderShow) {
-          this.loaderShow = true;
-          this.spinner.hide();
+          //this.loaderShow = true;
+          //this.spinner.hide();
         }
       });
   }
@@ -571,7 +571,7 @@ export class DetailComponent extends BaseComponent {
     }
     let checkNoSS = false;
     if (this.matchData && this.matchData.sport_id === undefined && !this.matchData.length) {
-      this.spinner.hide();
+      //this.spinner.hide();
       return;
     }
     if (this.intervaleCase === 1) {
@@ -619,7 +619,7 @@ export class DetailComponent extends BaseComponent {
       }
 
       if (checkNoSS && !this.isBetloaderShow) {
-        this.spinner.hide();
+        //this.spinner.hide();
       }
     }
   }

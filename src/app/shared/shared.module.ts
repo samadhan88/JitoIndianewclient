@@ -15,7 +15,7 @@ import { BasicAuthInterceptor } from './interceptor/auth.interceptor';
 import { BetplaceService } from './services/betplace.service';
 import { AlertService } from './services/alert.service';
 import { AccountHeaderComponent } from './components/account-header/account-header.component';
-import { FormsModule } from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { ErrorInterceptor } from './interceptor/error.interceptor';
 import { BroadcastService } from './services/broadcast.service';
 import { ClickOutsideModule } from 'ng-click-outside';
@@ -32,7 +32,8 @@ import { ClickOutsideModule } from 'ng-click-outside';
     RouterModule,
     HttpClientModule,
     ClickOutsideModule,
-    FormsModule
+    FormsModule,
+    ReactiveFormsModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   exports: [
