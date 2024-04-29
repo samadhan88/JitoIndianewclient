@@ -1429,7 +1429,7 @@ warning- message-wrap -->
         <div class="right-side-section">
 
 
-            <div class="dekstop-tv-section">
+            <div class="dekstop-tv-section" *ngIf="isLogin()">
                 <div class="game-wrap detail-sport-header">
                     <h4 id="gameInfo" class="game-info">Live TV
 
@@ -1466,7 +1466,7 @@ warning- message-wrap -->
             </div>
 
 
-            <div class="detail-right-head">
+            <div class="detail-right-head" *ngIf="isLogin()">
                 <p class="detail-right-head-betslip">
                     betslip
                 </p>
@@ -2043,7 +2043,7 @@ warning- message-wrap -->
                                 <!--Ball by Ball betslip-->
 
 
-        <div>
+        <div *ngIf="isLogin()">
             <ul class="betslip-div">
                 <li class="betslip-head">
                     <p class="runners1">runners</p>
