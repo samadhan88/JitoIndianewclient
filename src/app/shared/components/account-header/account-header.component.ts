@@ -75,7 +75,7 @@ export class AccountHeaderComponent {
         this.userName = data?.userName;
         this.userBal=(+data?.balance?.balance).toFixed(2);
         this.userExp=(+data?.balance?.expose).toFixed(2);
-        console.log('Inside getUserData data:' + JSON.stringify(data));
+        //console.log('Inside getUserData data:' + JSON.stringify(data));
         this.CommentData = data.globalCommentary;
         if (this.interval300) {
         // window.localStorage.setItem('lastActiveDate', new Date().toISOString());

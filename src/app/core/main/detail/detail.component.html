@@ -266,8 +266,8 @@ warning- message-wrap -->
                         </dl>
 
                     </ng-container>
-                   <!-- <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
-                        <div id="betBoardTemplate" class="bet_slip-wrap lay" *ngIf="matchOddIndex === i">
+                    <div *ngFor="let matchObj of matchData?.match_odd?.runners; let i = index">
+                        <div id="betBoardTemplate" class="bet_slip-wrap lay" *ngIf="matchOddIndex === i && platformName === 'mobile'">
                             <div id="messageWrap" class="message-wrap" style="display: none;">
                                 <div class="message">
                                     <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -361,7 +361,7 @@ warning- message-wrap -->
                                     style="display: none;"><a id="getSportsBookMaxStakeBtn"
                                         class="max-bet">Max</a></span></div>
                         </div>
-                    </div>-->
+                    </div>
                 </div>
 
                 <ng-container *ngIf="oddsData && matchData?.bookmaker && matchData?.bookmaker?.length">
@@ -455,8 +455,8 @@ warning- message-wrap -->
                                         </dl>
                                     </dd>
                                 </dl>
-                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
-                                    *ngIf="bookmakerData?.showBetPlace">
+                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="bookmakerData?.showBetPlace &&  platformName === 'mobile'">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
                                             <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -557,7 +557,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>-->
+                                </div>
                             </ng-container>
 
 
@@ -676,8 +676,8 @@ warning- message-wrap -->
                                         <dd class="mode-land"></dd>
                                     </dl>
                                 </div>
-                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
-                                    *ngIf="fancyDataIndex === fancyIndex">
+                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="fancyDataIndex === fancyIndex &&  platformName === 'mobile'">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
                                             <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -752,7 +752,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>-->
+                                </div>
                                 <div id="messageWrap" class="message-wrap" style="display: none;">
                                     <div class="message">
                                         <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -836,8 +836,8 @@ warning- message-wrap -->
                                         <dd class="mode-land"></dd>
                                     </dl>
                                 </div>
-                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
-                                    *ngIf="oddEvenIndex === fancyIndex">
+                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="oddEvenIndex === fancyIndex &&  platformName === 'mobile'">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
                                             <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -910,7 +910,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>-->
+                                </div>
                                 <div id="messageWrap" class="message-wrap" style="display: none;">
                                     <div class="message">
                                         <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -994,8 +994,8 @@ warning- message-wrap -->
                                         <dd class="mode-land"></dd>
                                     </dl>
                                 </div>
-                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
-                                    *ngIf="fancy3DataIndex === fancyIndex">
+                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="fancy3DataIndex === fancyIndex && platformName === 'mobile'">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
                                             <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -1080,7 +1080,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>-->
+                                </div>
                                 <div id="messageWrap" class="message-wrap" style="display: none;">
                                     <div class="message">
                                         <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -1165,8 +1165,8 @@ warning- message-wrap -->
                                         <dd class="mode-land"></dd>
                                     </dl>
                                 </div>
-                                <!--<div id="betBoardTemplate" class="bet_slip-wrap lay"
-                                    *ngIf="ballByBallDataIndex === fancyIndex">
+                                <div id="betBoardTemplate" class="bet_slip-wrap lay"
+                                    *ngIf="ballByBallDataIndex === fancyIndex && platformName === 'mobile'">
                                     <div id="messageWrap" class="message-wrap" style="display: none;">
                                         <div class="message">
                                             <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -1263,7 +1263,7 @@ warning- message-wrap -->
                                             id="sportsBookMaxStake" style="display: none;"><a
                                                 id="getSportsBookMaxStakeBtn" class="max-bet">Max</a></span>
                                     </div>
-                                </div>-->
+                                </div>
                                 <div id="messageWrap" class="message-wrap" style="display: none;">
                                     <div class="message">
                                         <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -2057,9 +2057,9 @@ warning- message-wrap -->
         <ng-container *ngIf="cnitem?.dataList.length">
             <p class="betslip-market-name">{{cnitem?.title}}</p>
             <ul class="betslip-div" *ngFor="let bitem of cnitem?.dataList">
-                <li class="betslip-data" [ngClass]="{'back-1':bitem?.bType === 'back', 'lay-1': bitem?.bType === 'lay'}">
+                <li class="betslip-data" [ngClass]="{'back-1':bitem?.bType === 'back' || bitem?.bType === 'yes', 'lay-1': bitem?.bType === 'lay' || bitem?.bType === 'no'}">
                     <p class="runners1">{{bitem.runner}}</p>
-                    <p class="odds1">{{bitem?.rate}}</p>
+                    <p class="odds1">{{bitem?.price}}</p>
                     <p class="odds1">{{bitem.size}}</p>
                     <p class="odds1">{{bitem.profit}}</p>
                 </li>
@@ -2146,7 +2146,7 @@ warning- message-wrap -->
 
 
 
-<div id="fancyBetRulesWrap" class="overlay" *ngIf="showBook">
+<!--<div id="fancyBetRulesWrap" class="overlay" *ngIf="showBook">
     <div class="side-wrap rules-pop">
         <div class="side-head">
             <h3 id="fancyBetHeader" class="">{{fancyBets?.[0]?.runner}}</h3>
@@ -2172,7 +2172,7 @@ warning- message-wrap -->
                             style="color: black;"><strong>{{fancyBet.bType === 'no' ? fancyBet?.loss :
                                 fancyBet?.win}}</strong></span></td>
                 </tr>
-                <!-- <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
+                 <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
                     <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
                             style="color: black;"><strong>1</strong></span></td>
                     <td style="width: 270px; height: 18px; text-align: center;"><span
@@ -2213,11 +2213,175 @@ warning- message-wrap -->
                             style="color: black;"><strong>7</strong></span></td>
                     <td style="width: 270px; height: 18px; text-align: center;"><span
                             style="color: black;"><strong>-51.00</strong></span></td>
-                </tr> -->
+                </tr> 
             </tbody>
         </table>
         <ul class="btn-list">
             <li><a class="btn ui-link" (click)="showBook = false">OK</a></li>
         </ul>
+    </div>
+</div>-->
+
+<div id="fancyBetRulesWrap" class="overlay" *ngIf="showBook">
+    <div class="side-wrap rules-pop">
+        <div class="side-head">
+            <h3 id="fancyBetHeader" class="">{{fancyBets?.[0]?.runner}}</h3>
+            <h3 id="electionHeader" style="display: none;">Rules of Election Fancy Bets</h3><a
+                (click)="showBook = false" class="close ui-link">Close</a>
+        </div>
+        <table style="width: 70%; border-collapse: collapse; margin: auto; height: auto;">
+            <tbody class="booktd">
+                <tr style="height: 18px; border: 1px solid rgb(34, 34, 34);">
+                    <td
+                        style="width: 271px; background-color: rgb(34, 34, 34); height: 18px; text-align: center; border: 1px solid rgb(34, 34, 34);">
+                        <strong><span style="color: var(--theme-color);">Runs</span></strong>
+                    </td>
+                    <td style="width: 270px; background-color: rgb(34, 34, 34); height: 18px; text-align: center;"><span
+                            style="color: var(--theme-color);"><strong>Position</strong></span></td>
+                </tr>
+                <tr *ngFor="let fancyBet of fancyBets"
+                    [ngStyle]="{'background-color': fancyBet.bType === 'yes' || fancyBet.bType === 'back' ? 'rgb(189, 218, 238)':'rgba(250, 170, 186, 0.51)' }"
+                    style="height: 18px; border: 1px solid black; background-color: rgb(189, 218, 238);">
+                    <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
+                            style="color: black;"><strong>{{fancyBet.bType}}</strong></span></td>
+                    <td style="width: 270px; height: 18px; text-align: center;"><span
+                            style="color: black;"><strong>{{fancyBet.bType === 'no' ? fancyBet?.loss :
+                                fancyBet?.win}}</strong></span></td>
+                </tr>
+                 <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
+                    <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
+                            style="color: black;"><strong>1</strong></span></td>
+                    <td style="width: 270px; height: 18px; text-align: center;"><span
+                            style="color: black;"><strong>-51.00</strong></span></td>
+                </tr>
+                <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
+                    <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
+                            style="color: black;"><strong>2</strong></span></td>
+                    <td style="width: 270px; height: 18px; text-align: center;"><span
+                            style="color: black;"><strong>-51.00</strong></span></td>
+                </tr>
+                <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
+                    <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
+                            style="color: black;"><strong>3</strong></span></td>
+                    <td style="width: 270px; height: 18px; text-align: center;"><span
+                            style="color: black;"><strong>-51.00</strong></span></td>
+                </tr>
+                <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
+                    <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
+                            style="color: black;"><strong>4</strong></span></td>
+                    <td style="width: 270px; height: 18px; text-align: center;"><span
+                            style="color: black;"><strong>-51.00</strong></span></td>
+                </tr>
+                <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
+                    <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
+                            style="color: black;"><strong>5</strong></span></td>
+                    <td style="width: 270px; height: 18px; text-align: center;"><span
+                            style="color: black;"><strong>-51.00</strong></span></td>
+                </tr>
+                <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
+                    <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
+                            style="color: black;"><strong>6</strong></span></td>
+                    <td style="width: 270px; height: 18px; text-align: center;"><span
+                            style="color: black;"><strong>-51.00</strong></span></td>
+                </tr>
+                <tr style="height: 18px; border: 1px solid black; background-color: rgba(250, 170, 186, 0.51);">
+                    <td style="width: 271px; height: 18px; border: 1px solid black; text-align: center;"><span
+                            style="color: black;"><strong>7</strong></span></td>
+                    <td style="width: 270px; height: 18px; text-align: center;"><span
+                            style="color: black;"><strong>-51.00</strong></span></td>
+                </tr> 
+            </tbody>
+        </table>
+        <ul class="btn-list">
+            <li><a class="btn ui-link" (click)="showBook = false">OK</a></li>
+        </ul>
+    </div>
+</div>
+
+<div id="Book-Unbook" class="modal fade show" tabindex="-1" role="dialog" aria-labelledby="scrollableModalTitle" aria-modal="true" *ngIf="showBook">
+    <div class="modal-dialog modal-dialog-scrollable matched-unmatched-table">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center" id="session-title">Book <i class="mdi mdi-arrow-right"></i> Fancy</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="modal-body p-1">
+                <div class="panel-body">
+                    <ul class="nav nav-tabs nav-justified">
+                        <li class="nav-item">
+                            <a href="#My-Book" data-toggle="tab" aria-expanded="true" class="nav-link active rounded-0">
+                my book
+              </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#My-Bets" data-toggle="tab" aria-expanded="false" class="nav-link rounded-0">
+                my bets
+              </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content pt-1">
+                        <div class="tab-pane match-unmatch-table active" id="My-Book">
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>{{isFancy3 ? 'Back' : 'Runs'}}</th>
+                                            <th>{{isFancy3 ? 'Lay' : 'Profit / loss'}}</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody *ngIf="!isFancy3 && isLoadFancyPl">
+                                        <tr *ngFor="let fitem of fancy2PL" [ngClass]="{'market-profit': fitem?.profitLoss >= 0 ,'market-loss': fitem?.profitLoss < 0}">
+                                            <td>{{fitem?.price}}</td>
+                                            <td>{{fitem?.profitLoss}}</td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody *ngIf="isFancy3 && isLoadFancyPl">
+                                        <tr>
+                                            <td [ngStyle]="{'color': fancy2PL?.yes_profitloss < 0 ? 'red' : 'green'}">{{fancy2PL?.yes_profitloss}}</td>
+                                            <td [ngStyle]="{'color': fancy2PL?.no_profitloss < 0 ? 'red' : 'green'}">{{fancy2PL?.no_profitloss}}</td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody *ngIf="!isLoadFancyPl">
+                                        <tr>
+                                            <td colspan="2">Loading book...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+
+                        <div class="tab-pane match-unmatch-table" id="My-Bets">
+                            <div class="table-responsive">
+                                <table class="table mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>runners</th>
+                                            <th>odds</th>
+                                            <th>stakes</th>
+                                            <th>p/l</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody *ngIf="isLoadFancyPl">
+                                        <tr *ngFor="let bItem of fancyBets" [ngClass]="{'back-tr': bItem?.bType === 'yes' || bItem?.bType === 'back','lay-tr':  bItem?.bType === 'no' || bItem?.bType === 'lay'}">
+                                            <td>{{bItem?.runner}}</td>
+                                            <td *ngIf="bItem?.mType === 'match_odd' || bItem?.mType === 'fancy3' || bItem?.mType === 'oddeven' || bItem?.mType === 'bookmaker'">{{bItem?.price}}</td>
+                                            <td *ngIf="bItem?.mType !== 'match_odd' && bItem?.mType !== 'fancy3' && bItem?.mType !== 'oddeven' && bItem?.mType !== 'bookmaker'">{{bItem?.rate == '100' ? bItem?.price : bItem?.price + '/' + bItem?.rate}}</td>
+                                            <td>{{bItem?.size}}</td>
+                                            <td>{{ (bItem?.bType === 'no' || bItem?.bType === 'lay') ? bItem?.loss : bItem?.win}}</td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody *ngIf="!isLoadFancyPl">
+                                        <tr>
+                                            <td colspan="4">Loading bets...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

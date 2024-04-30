@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, Injector } from '@angular/core';
+import { Component, Injector,HostListener } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { BaseComponent } from 'src/app/shared/components/common.component';
 import { APIService } from 'src/app/shared/services/api.service';
@@ -34,6 +34,7 @@ export class DetailComponent extends BaseComponent {
   oddEvenIndex = -1;
   matchOddPrice: any;
   bookmakerPrice: any;
+  isMobile = false;
   fancyPrice: any;
   ballByBallPrice: any;
   fancy3Price: any;
@@ -174,6 +175,7 @@ export class DetailComponent extends BaseComponent {
       this.getProfitLoss();
       this.getBetList();
       this.getSetting();
+      this.checkWidth(window.innerWidth);
     }
     this.broadcastService.on('updateBet').subscribe(res => {
       this.getSetting();
@@ -186,7 +188,7 @@ export class DetailComponent extends BaseComponent {
     this.isScoreBoard = false;
     this.isTv = false;
     this.isTabs = 'live-market';
-    //this.isFirstLoad = false;
+    this.isFirstLoad = false;
     this.isDestroy = false;
     //this.isLoadFirst = true;
     this.annimationClass = 'fadeInUp';
@@ -248,7 +250,7 @@ export class DetailComponent extends BaseComponent {
         }, +this.eventDetailTiming || 5000);
       }
       const data = this.auth.stringDecryption(res.data);
-      console.log('data:' + JSON.stringify(data));
+      //console.log('data:' + JSON.stringify(data));
       if (res.status === 1 && data != null) {
         try {
           this.intervaleCase = 1;
@@ -365,7 +367,7 @@ export class DetailComponent extends BaseComponent {
             }
             this.matchData.bookmaker = data.items.bookmaker;
           }
-          console.log(this.matchData, 'this.matchData')
+          //console.log(this.matchData, 'this.matchData')
           this.eventTitle = data.items.title; // SET EVENT TITLE
           this.isTV = data.items.is_tv;
           this.time = Number(data.items.time);
@@ -389,7 +391,7 @@ export class DetailComponent extends BaseComponent {
             this.isFirstLoad = true;
           }
           if (!this.isFirstLoad && this.marketArr.length) { // LOAD FIRST TIME ODDS FUNCTIONS
-            this.isFirstLoad = true;
+            //this.isFirstLoad = true;
             this.getOdds();
           }
           if (!this.isFirstCheckScore && this.matchData.isScore) { // CHECK FIRST TIME SCORE FLAG ON
@@ -438,7 +440,15 @@ export class DetailComponent extends BaseComponent {
     });
   }
 
+  checkWidth(width: number) {
+    this.isMobile = width <= 600;
+    console.log('this.isMobile:' + this.isMobile);
+  }
 
+  /*@HostListener('window:resize', ['$event'])
+  onResize(event:any) {
+    this.checkWidth(event.target.innerWidth);
+  }*/
   getOdds() {
     this.service.getOddsData(this.marketArr).subscribe((resData) => {
       try {
@@ -446,6 +456,7 @@ export class DetailComponent extends BaseComponent {
         const data = resData.data;
         //console.log('Inside getOdds value of this.oddsData:' + JSON.stringify(data ));
         this.oddsData = data.items;
+        this.isFirstLoad = true;
         //console.log(this.oddsData, 'this.oddsData')
         if (this.matchData && this.matchData.fancy2 && this.matchData.fancy2.length) {
           this.matchData.fancy2.forEach((obj: any) => {
@@ -1676,7 +1687,8 @@ export class DetailComponent extends BaseComponent {
           this.fancy2PL = plData;
         }
         this.fancyBets = response.data.betList;
-        //  console.log(this.fancyBets, 'this.fancyBets')
+          console.log(JSON.stringify(this.fancyBets), + 'this.fancyBets');
+          console.log(JSON.stringify(this.fancy2PL), + 'this.fancy2PL')
 
         this.showBook = true;
       }
