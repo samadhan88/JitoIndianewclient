@@ -3696,6 +3696,52 @@ header .a-open_tv span {
     display: block;
 }
 
+
+.bookpopup {
+    z-index: 9;
+    background: #fff;
+    position: absolute;
+    /* display: flex; */
+    left: 5%;
+    top: 25%;
+    width: 90%;
+}
+
+.bookpopup .modal-header {
+    display: flex;
+    padding: 15px;
+    justify-content: space-between;
+    background: var(--theme-color);
+    font-size: 18px;
+}
+
+.bookpopup .close {
+    border: none;
+    padding: 5px;
+    border-radius: 50%;
+}
+
+.bookpopup .panel-body ul {
+    display: flex;
+    list-style: none;
+
+    height: 35px;
+    align-items: center;
+    font-size: 15px;
+    text-transform: capitalize;
+}
+
+.bookpopup .panel-body ul li {
+    width: 50%;
+    text-align: center;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--theme-color);
+}
+
+
 header .top-logo {
     flex: 1;
     width: 36.8vw;
