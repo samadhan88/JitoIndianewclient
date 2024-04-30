@@ -154,9 +154,9 @@ export class DetailComponent extends BaseComponent {
     this.eventId = this.activatedRoute.snapshot.params?.['id'];
     this.matchId = this.activatedRoute.snapshot.params?.['matchId'];
     this.sportId = this.activatedRoute.snapshot.params?.['sportId'];
-    //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/score-streaming.php?sport_id=' + this.sportId + '&match_id=' + this.eventId);
+    this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lucky11exch.com/score-streaming.php?match_id='+ this.eventId);
     //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://sportsscore.onupdate.in/#/?params=' + this.eventId + '&param=' + this.sportId);
-    this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://j9exch.club/score-streaming.php?match_id=' + this.eventId + '&sport_id=' + this.sportId);
+    //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://j9exch.club/score-streaming.php?match_id=' + this.eventId + '&sport_id=' + this.sportId);
     //this.valInit();
   }
   ngOnInit() {
@@ -938,6 +938,7 @@ export class DetailComponent extends BaseComponent {
             this.broadcastService.broadcast('placeBet', true);
             this.getProfitLoss();
             this.getEventDetail();
+            this.getBetList();
             this.bookIndex = -1;
             this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = 0;
             this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose = 0;
@@ -1062,6 +1063,7 @@ export class DetailComponent extends BaseComponent {
           this.broadcastService.broadcast('placeBet', true);
           this.getProfitLoss();
           this.getEventDetail();
+          this.getBetList();
           if (this.showMatchOddLoader) {
             this.matchOddIndex = -1;
             this.matchOddWin = null;
@@ -1154,6 +1156,7 @@ export class DetailComponent extends BaseComponent {
           this.broadcastService.broadcast('placeBet', true);
           this.getProfitLoss();
           this.getEventDetail();
+          this.getBetList();
           if (this.showMatchOddLoader) {
             this.matchOddIndex = -1;
             this.matchOddWin = null;
@@ -1246,6 +1249,7 @@ export class DetailComponent extends BaseComponent {
           this.broadcastService.broadcast('placeBet', true);
           this.getProfitLoss();
           this.getEventDetail();
+          this.getBetList();
           this.fancy3DataIndex = -1;
           this.showFancy3Loader = false;
           // this.alert.success(response.message);
@@ -1308,6 +1312,7 @@ export class DetailComponent extends BaseComponent {
           this.broadcastService.broadcast('placeBet', true);
           this.getProfitLoss();
           this.getEventDetail();
+          this.getBetList();
           this.ballByBallDataIndex = -1;
           this.showBallByBallLoader = false;
           // this.alert.success(response.message);
@@ -1370,6 +1375,7 @@ export class DetailComponent extends BaseComponent {
           this.broadcastService.broadcast('placeBet', true);
           this.getProfitLoss();
           this.getEventDetail();
+          this.getBetList();
           this.oddEvenIndex = -1;
           this.showOddEvenLoader = false;
           // this.alert.success(response.message);

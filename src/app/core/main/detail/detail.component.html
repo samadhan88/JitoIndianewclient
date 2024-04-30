@@ -2057,7 +2057,7 @@ warning- message-wrap -->
         <ng-container *ngIf="cnitem?.dataList.length">
             <p class="betslip-market-name">{{cnitem?.title}}</p>
             <ul class="betslip-div" *ngFor="let bitem of cnitem?.dataList">
-                <li class="betslip-data">
+                <li class="betslip-data" [ngClass]="{'back-1':bitem?.bType === 'back', 'lay-1': bitem?.bType === 'lay'}">
                     <p class="runners1">{{bitem.runner}}</p>
                     <p class="odds1">{{bitem?.rate}}</p>
                     <p class="odds1">{{bitem.size}}</p>
