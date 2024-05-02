@@ -1071,11 +1071,13 @@ export class DetailComponent extends BaseComponent {
       this.commonService.setBetStatus(3); // CLOSE LOADER
       if (response.status === 1) {
         if (response.data) {
+          console.log('Inside showMatchOddLoader if condition:');
           this.broadcastService.broadcast('placeBet', true);
           this.getProfitLoss();
           this.getEventDetail();
           this.getBetList();
           if (this.showMatchOddLoader) {
+            console.log('Inside showMatchOddLoader if condition:');
             this.matchOddIndex = -1;
             this.matchOddWin = null;
             this.matchOddLose = null;
