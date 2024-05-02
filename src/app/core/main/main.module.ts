@@ -16,6 +16,7 @@ import { DepositComponent } from './deposit/deposit.component';
 import { WithdrawComponent } from './withdraw/withdraw.component';
 import { ClipboardModule } from 'ngx-clipboard';
 import { SportdetailComponent } from './sportdetail/sportdetail.component';
+import { EditStackComponent } from './edit-stack/edit-stack.component';
 
 @NgModule({
   declarations: [
@@ -28,6 +29,7 @@ import { SportdetailComponent } from './sportdetail/sportdetail.component';
     DepositComponent,
     WithdrawComponent,
     SportdetailComponent,
+    EditStackComponent,
   ],
   imports: [
     CommonModule,

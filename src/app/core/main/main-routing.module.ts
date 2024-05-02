@@ -11,6 +11,7 @@ import { DepositComponent } from './deposit/deposit.component';
 import { WithdrawComponent } from './withdraw/withdraw.component';
 import { ClipboardModule } from 'ngx-clipboard';
 import { SportdetailComponent } from './sportdetail/sportdetail.component';
+import { EditStackComponent } from './edit-stack/edit-stack.component';
 
 
 const routes: Routes = [
@@ -25,6 +26,10 @@ const routes: Routes = [
   {
     path: 'inplay',
     component: InplayComponent
+  },
+  {
+    path: 'edit-stack',
+    component: EditStackComponent
   },
   {
     path: 'sports',
