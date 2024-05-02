@@ -1618,6 +1618,7 @@ export class DetailComponent extends BaseComponent {
     let bookmakerLose = +bookData.bookmakerBetPrice;
     let bookIndex = this.bookIndex + (this.bookMarketIndex * this.matchData.bookmaker.length)
     if (+this.profitLossData?.bookmaker?.[bookIndex]?.profit_loss && this.bookIndex > 0 && bookData.bookBetData.bet_type === 'back') {
+      debugger
       this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose = bookmakerWin + +this.profitLossData?.bookmaker?.[bookIndex]?.profit_loss;
       this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = this.profitLossData?.bookmaker?.[bookIndex - 1]?.profit_loss - bookmakerLose;
     } else if (+this.profitLossData?.bookmaker?.[bookIndex]?.profit_loss && this.bookIndex === 0 && bookData.bookBetData.bet_type === 'back') {
@@ -1647,7 +1648,7 @@ export class DetailComponent extends BaseComponent {
       this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = -this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin;
     }
     if (this.bookIndex === 1 && bookData.bookBetData.bet_type === 'back') {
-      this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = -this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin;
+      // this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = -this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin;
     }
     if (this.bookIndex === 1 && bookData.bookBetData.bet_type !== 'back') {
       this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose = -(+bookmakerWin.toFixed(2));
