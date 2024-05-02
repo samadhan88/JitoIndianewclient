@@ -946,6 +946,7 @@ export class DetailComponent extends BaseComponent {
         this.commonService.setBetStatus(3); // CLOSE LOADER
         if (response.status === 1) {
           if (response.data) {
+            bookmakerData.showBetPlace = false;
             this.broadcastService.broadcast('placeBet', true);
             this.getProfitLoss();
             this.getEventDetail();
@@ -1618,7 +1619,6 @@ export class DetailComponent extends BaseComponent {
     let bookmakerLose = +bookData.bookmakerBetPrice;
     let bookIndex = this.bookIndex + (this.bookMarketIndex * this.matchData.bookmaker.length)
     if (+this.profitLossData?.bookmaker?.[bookIndex]?.profit_loss && this.bookIndex > 0 && bookData.bookBetData.bet_type === 'back') {
-      debugger
       this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose = bookmakerWin + +this.profitLossData?.bookmaker?.[bookIndex]?.profit_loss;
       this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = this.profitLossData?.bookmaker?.[bookIndex - 1]?.profit_loss - bookmakerLose;
     } else if (+this.profitLossData?.bookmaker?.[bookIndex]?.profit_loss && this.bookIndex === 0 && bookData.bookBetData.bet_type === 'back') {
