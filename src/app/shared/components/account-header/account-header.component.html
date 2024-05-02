@@ -74,7 +74,8 @@
             </li>
             <li class="account" style="padding-right: 5px;"><a id="accountPopup" style="cursor: pointer;"
                     (click)="showhideacc()">My Account</a>
-                <ul class="asdf" [ngClass]="{'inactive':hideacc,'active':showacc}" id="account_pop">
+                <ul class="asdf" [ngClass]="{'inactive':hideacc,'active':showacc}" id="account_pop" appOutside data-badge=""
+    (clickOutside)="onClickedOutsideAcc($event)">
                     <li>
                         <h4>{{userName}}<span class="gmt" title="Time Zone">GMT+5:30</span></h4>
                     </li>

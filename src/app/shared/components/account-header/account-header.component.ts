@@ -143,6 +143,13 @@ this.showacc= !this.showacc;
     (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "0";
     }
   }
+  onClickedOutsideAcc(e:any){
+    if(e?.target?.id!== 'accountPopup' ){
+       this.hideacc =true;
+  this.showacc =false;
+    //  (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "0";
+      }
+  }
   getlandingEvent(){
     this.auth.getLandingEventDetail('').subscribe((res) => {
       const data= this.auth.stringDecryption(res.responseData_array);

@@ -23,11 +23,11 @@ export class AppComponent {
     if (window.localStorage.getItem('lastActiveDate')) {
       const lastActiveDate = moment(window.localStorage.getItem('lastActiveDate'));
       const minutesDiff = moment().diff(lastActiveDate, 'seconds');
-      if (minutesDiff >= 10) {
+      /*if (minutesDiff >= 10) {
         window.localStorage.clear();
         window.sessionStorage.clear();
         this.router.navigate(['/'])
-      }
+      }*/
     }
     this.idleService.onTimeout.subscribe(() => {
       if (window.localStorage.getItem('ROYALTOKEN_KEY') && !this.router.url.includes('casinodetail')) {

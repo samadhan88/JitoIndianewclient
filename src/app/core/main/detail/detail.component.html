@@ -2281,19 +2281,19 @@ warning- message-wrap -->
                 <div class="modal-header">
                     <h4 class="modal-title text-center" id="session-title">Book <i class="mdi mdi-arrow-right"></i>
                         Fancy</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <button type="button" class="close" data-dismiss="modal" (click)="showBook = false;" aria-hidden="true">×</button>
                 </div>
                 <div class="modal-body p-1">
                     <div class="panel-body">
                         <ul class="nav nav-tabs nav-justified">
                             <li class="nav-item">
-                                <a href="#My-Book" data-toggle="tab" aria-expanded="true"
+                                <a  data-toggle="tab" aria-expanded="true"
                                     class="nav-link active rounded-0">
                                     my book
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="#My-Bets" data-toggle="tab" aria-expanded="false" class="nav-link rounded-0">
+                                <a  data-toggle="tab" aria-expanded="false" class="nav-link rounded-0">
                                     my bets
                                 </a>
                             </li>
