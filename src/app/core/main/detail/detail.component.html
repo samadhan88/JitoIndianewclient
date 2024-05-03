@@ -2310,7 +2310,7 @@ warning- message-wrap -->
                                         </thead>
                                         <tbody *ngIf="!isFancy3 && isLoadFancyPl">
                                             <tr *ngFor="let fitem of fancy2PL"
-                                                [ngClass]="{'market-profit': fitem?.profitLoss >= 0 ,'market-loss': fitem?.profitLoss < 0}">
+                                                [ngClass]="{'back-1': fitem?.profitLoss >= 0 ,'lay-1': fitem?.profitLoss < 0}">
                                                 <td>{{fitem?.price}}</td>
                                                 <td>{{fitem?.profitLoss}}</td>
                                             </tr>

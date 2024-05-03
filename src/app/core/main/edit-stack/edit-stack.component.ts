@@ -1,4 +1,6 @@
-import {Component, Input, OnInit, AfterViewInit, Injector, ViewChild, ElementRef, ViewRef} from '@angular/core';
+import {Component, Input, OnInit,ChangeDetectorRef, AfterViewInit, Injector, ViewChild, ElementRef, ViewRef} from '@angular/core';
+import { AuthService } from 'src/app/shared/services/auth.service';
+import { BroadcastService } from 'src/app/shared/services/broadcast.service';
 @Component({
   selector: 'app-edit-stack',
   templateUrl: './edit-stack.component.html',
@@ -10,11 +12,18 @@ export class EditStackComponent {
   public stackValue: number;
   public isActiveTab: number;
   public isActive: boolean;
+  public defaultStake: any;
+  public defaultStakeID: string;
+  public stackId: any;
+  public stackvalue: any;
   public bindButton: any;
   public stackButtion: any;
   public primaryColor: string;
   @ViewChild('stackValue', {static: false}) stackValues: ElementRef;
   constructor(inj: Injector,
+    public changedRef: ChangeDetectorRef,
+    private auth: AuthService,
+    public broadcastService: BroadcastService
     //private commonService: SharedataService,
     //private service: APIService,
     //private alert: AlertService,
@@ -26,21 +35,21 @@ this.isActive = false;
 const body = document.getElementsByTagName('body')[0];
 body.classList.remove('right-bar-enabled');
 }
-/*ngOnInit(): void {
-  this.primaryColor = this.sysConfigDt.themeDefaultSetting(this.sysConfigDt.CURRANT_THEME).primaryColor;
+ngOnInit(): void {
+  //this.primaryColor = this.sysConfigDt.themeDefaultSetting(this.sysConfigDt.CURRANT_THEME).primaryColor;
   //this.spinner.show();
-  this.getAndSetBetOptions();
+  this.getBetOption(null);
 }
 ngAfterViewInit(): void {
 
-  this.stackButtion = this.setStackShortcut(this.getToken('betstack'));
-}*/
+  //this.stackButtion = this.setStackShortcut(this.getToken('betstack'));
+}
 numberOnly(event:any): boolean {
-  /*
+  
   const charCode = (event.which) ? event.which : event.keyCode;
   if (charCode > 31 && (charCode < 48 || charCode > 57)) {
     return false;
-  }*/
+  }
   return true;
 
 }
@@ -53,12 +62,13 @@ addStackPrice() {
         return item;
       }).indexOf(this.stackValue);
       if (index < 0) {
+        this.defaultStake=this.stackValue;
         this.stackPriceArr.push(this.stackValue);
         this.stackPriceArr = this.stackPriceArr.sort((a:any, b:any) => a - b);
         this.stackValue = -1;
         // this.updateOprionInLocalStorage();
         this.stackValues.nativeElement.value = '';
-        //this.saveStack();
+        this.saveStack();
       } else {
         this.errorMsg = 'Already exist..!! Please try another..';
       }
@@ -72,6 +82,33 @@ addStackPrice() {
   }
   console.log('Inside addStackPrice after value of this.stackPriceArr:' + JSON.stringify(this.stackPriceArr));
 }
+
+/*addStackPrice() {
+  //this.errorMsg = '';
+  this.stackValue = Number(this.stackValues.nativeElement.value);
+  //if (this.stackValue !== null && this.stackValue !== 0 && this.stackValue !== undefined) {
+  // if (this.stackPriceArr.length <= 6) {
+  let index = $.map(this.stackPriceArr, (item) => {
+    return item;
+  }).indexOf(this.stackValue);
+  if (index < 0) {
+    this.stackPriceArr.push(this.stackValue);
+    this.stackPriceArr = this.stackPriceArr.sort((a: any, b: any) => a - b);
+    //this.stackValue = -1;
+    //this.stackValues.nativeElement.value = '';
+    this.saveStack();
+  } else {
+    //this.errorMsg = 'Already exist..!! Please try another..';
+  }
+  /*} else {
+    //this.errorMsg = 'Maximum stack button Six!';
+  }*/
+  /*}  else if (this.stackValue !== null && (this.stackValue === 0 || this.stackValue === undefined)) {
+    //this.errorMsg = 'stack button value zero or empty not valid!';
+  } else if (this.stackValue !== null ) {
+    //this.errorMsg = 'Minimum stack button value is greater than 10 or equal!';
+  }*/
+//}
 removeStackPrice(index: number) {
   delete this.stackPriceArr[index];
   let i = 0;
@@ -86,46 +123,93 @@ removeStackPrice(index: number) {
   this.stackPriceArr = newArr;
   if (this.stackPriceArr.length === 0) {
   }
- // this.saveStack();
+  this.saveStack();
 }
 /*saveStack() {
-  if (this.stackPriceArr.length > 0) {
-    const strOptions = this.stackPriceArr + '';
-    const data = {bet_option: strOptions};
-    this.setToken('betstack', strOptions);
-    this.auth.updateBetOptions(data).subscribe((response: any) => {
+
+  if (this.stackId == null) {
+    const input1 = document.getElementById('userCoin') as HTMLInputElement | null;
+    const value1 = input1?.value;
+    const data = { "id": this.defaultStakeID, "stake": value1 };
+    //this.setToken('betstack', strOptions);
+    this.auth.setBetOptions(data).subscribe((response: any) => {
       if (response.status === 1) {
-        // this.alert.success(response.message);
+        this.broadcastService.broadcast('updateBet', true);
+        //this.opensettingmodel = this.opensettingmodel === 'none' ? 'block' : 'none';
       }
     });
   }
-}*/
-/*getAndSetBetOptions() {
-  if (this.getToken('betstack') !== null) {
-    // this.stackPriceArr = this.getToken('betstack').split(',');
-    console.log('Inside getAndSetBetOptions before value of this.stackPriceArr:' + JSON.stringify(this.stackPriceArr));
-    this.stackPriceArr = this.optionSplit(this.getToken('betstack'));
-    console.log('Inside getAndSetBetOptions after value of this.stackPriceArr:' + JSON.stringify(this.stackPriceArr));
-  } else {
-    this.auth.headerCall().subscribe((res) => {
-      if (res.status === 1) {
-        if (res.data.betOption) {
-          this.stackPriceArr = this.optionSplit(res.data.betOption);
-          //this.setToken('betstack', res.data.betOption);
-        }
+  else {
+    const input1 = document.getElementById('stakeEdit_322') as HTMLInputElement | null;
+    const value1 = input1?.value;
+    //console.log('value1' + value1 + ':this.stackId' + this.stackId);
+    const data = { "id": this.stackId, "stake": this.stackvalue };
+    //this.setToken('betstack', strOptions);
+    this.auth.setBetOptions(data).subscribe((response: any) => {
+      if (response.status === 1) {
+        this.broadcastService.broadcast('updateBet', true);
+        //this.opensettingmodel = this.opensettingmodel === 'none' ? 'block' : 'none';
       }
     });
   }
-  this.changedRef.detectChanges();
+
 }*/
-/*optionSplit(data) {
+saveStack() {
+      if (this.stackPriceArr.length > 0) {
+        const strOptions = this.stackPriceArr + '';
+        console.log('Inside strOptions' + JSON.stringify(strOptions));
+        const data = {bet_option: this.defaultStake};
+//        this.setToken('betstack', strOptions);
+        this.auth.updateBetOptions(data).subscribe((response: any) => {
+          if (response.status === 1) {
+            // this.alert.success(response.message);
+            this.broadcastService.broadcast('updateBet', true);
+          }
+        });
+      }
+    }
+opensetting() {
+  //this.editStake = true;
+  const data = {};
+  this.auth.getBetOptions(data).subscribe((res) => {
+    if (res.status === 1) {
+      // const data = this.auth.stringDecryption(res.data);
+      //if (data.betOption) {
+      this.stackPriceArr = res?.data;
+      this.defaultStake = this.stackPriceArr[0].bet_option;
+      this.defaultStakeID = this.stackPriceArr[0].id;
+      console.log('this.stackPriceArr:' + JSON.stringify(this.stackPriceArr));
+      //this.setToken('betstack', data.betOption);
+      //}
+    }
+  });
+  //this.opensettingmodel = this.opensettingmodel === 'none' ? 'block' : 'none';
+}
+getBetOption(strOptions: any) {
+
+  const data = {};
+  this.auth.getBetOptions(data).subscribe((res) => {
+    if (res.status === 1) {
+      // const data = this.auth.stringDecryption(res.data);
+      //if (data.betOption) {
+      this.stackPriceArr = this.optionSplit(res.data);
+      this.defaultStake = this.stackPriceArr[0].bet_option;
+      this.defaultStakeID = this.stackPriceArr[0].id;
+      //console.log('this.stackPriceArr:' + JSON.stringify(this.stackPriceArr));
+      //this.setToken('betstack', data.betOption);
+      //}
+    }
+  });
+
+}
+optionSplit(data:any) {
   console.log('Inside optionSplit after value of data:' + JSON.stringify(data));
-  const opData = data.split(',');
-  const tmp = [];
+  //const opData = data.split(',');
+  const tmp:any = [];
   let strOption = '';
-  opData.forEach((item, index) => {
+  data.forEach((item:any, index:any) => {
     if (index < 7) {
-      tmp.push(item);
+      tmp.push(item?.bet_option);
       if (strOption === '') {
         strOption += item;
       } else {
@@ -133,8 +217,9 @@ removeStackPrice(index: number) {
       }
     }
   });
-  this.setToken('betstack', strOption);
+  console.log('Inside optionSplit after value of tmp:' + JSON.stringify(tmp));
+  //this.setToken('betstack', strOption);
   return tmp;
-}*/
+}
 
 }
