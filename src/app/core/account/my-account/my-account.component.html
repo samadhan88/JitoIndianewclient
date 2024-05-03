@@ -53,5 +53,38 @@
                         <img src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="rgb(49,204,197)" fill-rule=" evenodd" d=" M9.718 5L17 12l-7.282 7L8 17.348 13.592 12 8 6.652"/></svg>'
                                 alt="">
                 </li>
+
+                <li><a (click)="openModel()"><i aria-hidden="true" style="margin-top: 2px;"></i>&nbsp;Change
+                                Password</a>
+                        <img src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="rgb(49,204,197)" fill-rule=" evenodd" d=" M9.718 5L17 12l-7.282 7L8 17.348 13.592 12 8 6.652"/></svg>'
+                                alt="">
+                </li>
+
+
         </ul><a id="logout" class="logout" (click)="logout()">LOGOUT</a>
+</div>
+
+
+<div id="changePasswordModal" class="pop_bg" [ngStyle]="{ 'display': openbetsmodel }">
+        <form [formGroup]="form" (ngSubmit)="change()">
+                <div class="pop_box"><a class="close_pop" (click)="openModel()"></a>
+                        <h3>Change Password</h3>
+                        <dl class="form_list">
+                                <dt>New Password</dt>
+                                <dd><input id="newPassword" formControlName="newPassword" type="password"
+                                                placeholder="Enter" value=""><span id="newPasswordErrorText"
+                                                class="error-text"></span>
+                                </dd>
+                                <dt>New Password Confirm</dt>
+                                <dd><input id="newPasswordConfirm" formControlName="newPasswordConfirm" type="password"
+                                                placeholder="Enter" value=""><span id="newPasswordConfirmErrorText"
+                                                class="error-text"></span></dd>
+                                <dt>Your Password</dt>
+                                <dd><input id="changePassword" formControlName="changePassword" type="password"
+                                                placeholder="Enter" value=""></dd>
+                                <dd><a id="changePasswordBtn" class="btn-send" (click)="change()">Change</a></dd>
+                                <dd *ngIf="errorMsg" id="errorMsg" class="state">{{errorMsg}}</dd>
+                        </dl>
+                </div>
+        </form>
 </div>

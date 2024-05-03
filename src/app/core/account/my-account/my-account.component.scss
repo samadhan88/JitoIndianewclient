@@ -36,3 +36,44 @@
 
     color: var(--head-background);
 }
+
+.close_pop {
+    position: absolute;
+    right: 15px;
+    background-position: -41px -632px;
+    height: 16px;
+    width: 17px
+}
+
+.close_pop,
+.go-back img,
+.pop-close img {
+    background-image: url('/assets/image/img/agent-sf42eb279ae.png');
+    background-repeat: no-repeat
+}
+
+.pop_bg {
+    position: absolute;
+    top: 25%;
+    width: 85%;
+    margin: 3%;
+    background: #bdbdbd;
+    height: auto;
+    padding: 5%;
+    border-radius: 10px;
+}
+
+.form_list dd input,
+.form_list dd span {
+    display: block;
+}
+
+.form_list dd input {
+    width: 90%;
+    margin: 5px auto;
+}
+
+.form_list dd a {
+    width: 90%;
+    margin: 10px auto;
+}

@@ -1,0 +1,106 @@
+.edit-satck-header {
+    background: var(--h3-bg);
+    margin: 20px auto;
+    border: 1px solid var(--theme-color);
+    color: #fff;
+    border-radius: 5px;
+}
+
+.edit-satck-header h3 {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 16px;
+}
+
+.edit-satck-card {
+    border: 1px solid var(--theme-color);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.edit-stack-card-header h3 {
+    font-size: 15px;
+    text-transform: capitalize;
+}
+
+.edit-stack-card-body {
+    margin: 30px 0;
+}
+
+.stacks-input-field input,
+.stacks-input-field label {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.stacks-input-field label {
+    text-transform: capitalize;
+    color: #000;
+}
+
+.stacks-input-field input {
+    height: 45px !important;
+    padding: 0px;
+    font-size: 16px;
+    text-align: center;
+    width: 50%;
+    margin: 10px auto;
+}
+
+.stacks-input-field button {
+    font-size: 16px;
+    text-align: center;
+    width: 50%;
+    margin: 10px auto;
+    background: var(--h3-bg);
+    height: 40px;
+    border: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+}
+
+.stacks-input-field input::placeholder {
+    color: #000;
+}
+
+.edit-stack-buttons {
+    margin: 10px auto;
+    display: flex;
+    justify-content: center;
+}
+
+.edit-stack-buttons button {
+    width: 100px;
+    font-size: 15px;
+    margin: 5px;
+    height: 30px;
+    border-radius: 5px;
+    background: var(--h3-bg);
+    border: none;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+@media (max-aspect-ratio: 3/4) {
+    .edit-stack-buttons {
+        margin: 10px auto;
+        display: inline-block;
+
+    }
+
+    .stacks-input-field button,
+    .stacks-input-field input {
+        width: 80%;
+    }
+
+    .mian-wrap {
+        margin: 15px 8px;
+    }
+}
