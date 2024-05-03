@@ -25,17 +25,30 @@ export class MyAccountComponent {
   public hideacc =true;
   public showacc =false;
   public toggleSidebar = false;
-  constructor(private authService: AuthService,private router:Router,private service: AccountService,private cdr: ChangeDetectorRef) {
+  constructor(private authService: AuthService,private router:Router,private service: AccountService,
+    private formBuilder: FormBuilder,private cdr: ChangeDetectorRef) {
 
   }
   ngOnInit() {
     this.getProfileData();
+    this.createForm();
     }
     openModel(){
       this.errorMsg='';
        this.form.reset();
        this.showacc= false;
       this.openbetsmodel = this.openbetsmodel === 'none' ? 'block' : 'none';
+    }
+    createForm() {
+      this.form = this.formBuilder.group({
+        newPassword: ['', [Validators.required]],
+        newPasswordConfirm: ['', [Validators.required,
+          Validators.minLength(6),
+          Validators.maxLength(20),
+          // Validators.pattern(new RegExp('^((?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,20})'))
+        ]],
+        changePassword: ['', [Validators.required]]
+      });
     }
     change(){
       this.errorMsg=''
