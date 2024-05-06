@@ -1643,14 +1643,14 @@ export class DetailComponent extends BaseComponent {
     }
     this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = +this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin.toFixed(2);
     this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose = +this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose.toFixed(2);
-    if (this.bookIndex === 0 && bookData.bookBetData.bet_type === 'back') {
-      // this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose = -this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose;
+    if (this.bookIndex === 0 && bookData.bookBetData.bet_type === 'back' && !+this.profitLossData?.bookmaker?.[bookIndex]?.profit_loss) {
+      this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose = -this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose;
     }
     if (this.bookIndex === 0 && bookData.bookBetData.bet_type !== 'back') {
       this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = -this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin;
     }
-    if (this.bookIndex === 1 && bookData.bookBetData.bet_type === 'back') {
-      // this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = -this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin;
+    if (this.bookIndex === 1 && bookData.bookBetData.bet_type === 'back' && !+this.profitLossData?.bookmaker?.[bookIndex]?.profit_loss) {
+      this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin = -this.matchData.bookmaker[this.bookMarketIndex].bookmakerWin;
     }
     if (this.bookIndex === 1 && bookData.bookBetData.bet_type !== 'back') {
       this.matchData.bookmaker[this.bookMarketIndex].bookmakerLose = -(+bookmakerWin.toFixed(2));
