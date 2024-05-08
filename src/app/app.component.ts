@@ -31,12 +31,12 @@ export class AppComponent {
     }
     this.idleService.onTimeout.subscribe(() => {
       if (window.localStorage.getItem('ROYALTOKEN_KEY') && !this.router.url.includes('casinodetail')) {
-        window.localStorage.clear();
-        window.sessionStorage.clear();
-        this.router.navigate(['/'])
+        //window.localStorage.clear();
+        //window.sessionStorage.clear();
+        //this.router.navigate(['/'])
       }
       if (!window.localStorage.getItem('ROYALTOKEN_KEY') && !this.router.url.includes('casinodetail')) {
-        this.router.navigate(['/'])
+        //this.router.navigate(['/'])
       }
     });
     // Check for activity in other tabs

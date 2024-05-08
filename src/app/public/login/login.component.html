@@ -9,7 +9,7 @@
     </header>
     <div class="login-area">
 
-        <dl class="form-login" [formGroup]="login_form">
+        <form class="form-login" [formGroup]="login_form" (ngSubmit)="submitLoginMob()">
             <div class="login-deskhead" routerLink="/"> <a class="close ui-link"  style="padding: 0px;"></a>
 
             </div>
@@ -44,13 +44,13 @@
             </dd>
             <dd class="forgot-text"><a style="display:flex;align-items:center;" [routerLink]="['/forgotPass']"> Forgot
                     Password?</a></dd>
-            <dd><a class="btn-send ui-link" id="loginBtn" type="submit" (click)="submitLoginMob()">Login</a></dd>
+            <dd><button class="btn-send ui-link" id="loginBtn" type="submit" >Login</button></dd>
             <dd id="errorMsg" class="state">{{errorMsg}}</dd>
 
             <dd class="register-text">new member?<a [routerLink]="['/signin']" style="display:flex;align-items:center;">
                     Signup</a></dd>
 
-        </dl>
+        </form>
 
         <div id="supportWrap" class="support-wrap">
             <div class="support-service">
