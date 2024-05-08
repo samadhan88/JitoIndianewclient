@@ -2621,7 +2621,7 @@
  .marquee-box h4:after,
  .marquee-box .tc-content h5:after,
  .tc-content .marquee-box h5:after {
-     content: '';
+     content: '|';
      position: absolute;
      right: -7px;
      top: 0;
@@ -2720,7 +2720,8 @@
  }
 
  .marquee-box h4::after {
-     background-image: url('/images/sprite/main-s1aea395e8c.png');
+     //  background-image: url('/assets/image/img/main-s1aea395e8cc.png');
+     background-image: url('../../../../assets/image/img/main-s1aea395e8c.png');
      background-repeat: no-repeat;
  }
 
