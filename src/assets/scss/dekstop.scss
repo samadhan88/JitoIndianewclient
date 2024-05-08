@@ -111,7 +111,7 @@
         position: relative;
         // margin-top: 5.24588vmax;
         width: 76.38889%;
-        margin-top: 105px;
+        margin-top: 130px;
     }
 
     .detail-wrap {
@@ -858,13 +858,21 @@
     }
 
     .btn-list {
-        padding: 10px 0;
+        padding: 3px 0;
         width: 100%;
         margin-left: auto;
     }
 
+    .btn-list li .btn,
+    .btn-list li .btn-send {
+        border-radius: 5px;
+        font-size: 12px;
+        line-height: 25px;
+    }
+
+
     p.dynamic-min-bet {
-        font-size: 13px;
+        font-size: 12px;
         text-align: center;
         padding: 0;
         margin-bottom: 0;
@@ -876,27 +884,27 @@
     }
 
     .input-num {
-        font-size: 13px;
+        font-size: 12px;
         width: 100%;
-        line-height: 35px;
+        line-height: 25px;
         box-shadow: inset 0 0.29985vmax 0 0 rgba(0, 0, 0, 0.1);
         border-radius: 5px;
     }
 
     .input-num a {
         width: 35px;
-        height: 35px;
+        height: 25px;
     }
 
 
     .icon-minus:before {
-        width: 21px;
+        width: 15px;
         height: 5px;
     }
 
     .icon-plus:before {
-        width: 21px;
-        height: 21px;
+        width: 15px;
+        height: 15px;
     }
 
     .icon-minus {
@@ -908,25 +916,25 @@
     }
 
     .coin-list {
-        margin-bottom: 10px;
+        margin-bottom: 3px;
         display: flex;
         width: 100%;
         margin-left: auto;
     }
 
     .coin-list a {
-        line-height: 35px;
+        line-height: 25px;
     }
 
     .keyboard-wrap {
-        margin-bottom: 10px;
+        margin-bottom: 3px;
         width: 100%;
         margin-left: auto;
     }
 
     .keyboard-wrap a {
-        font-size: 15px;
-        line-height: 45px;
+        font-size: 12px;
+        line-height: 25px;
         width: 3.58vw;
     }
 
@@ -946,7 +954,7 @@
     .bet_slip-wrap {
         border-left: 1px solid #7e97a7;
 
-        padding: 10px 0;
+        padding: 0;
         width: 100%;
         border-bottom: 1px solid #7e97a7;
         margin: 0 auto;
@@ -1218,6 +1226,10 @@
         height: 84vh;
     }
 
+    .marquee-box {
+        font-size: 12px;
+        height: 25px;
+    }
 
 
 

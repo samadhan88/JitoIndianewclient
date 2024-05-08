@@ -77,7 +77,7 @@
 
 
 .details-row {
-    margin-top: 105px;
+    margin-top: 130px;
     display: flex;
 }
 
@@ -89,6 +89,10 @@
     width: 25%;
     position: fixed;
     right: 10px;
+    // width: 25%;
+    // position: relative;
+    // right: 10px;
+    // margin-left: 1%;
 }
 
 .detail-right-head {
@@ -102,8 +106,8 @@
     text-align: center;
     color: #fff;
     background: var(--theme-color);
-    height: 30px;
-    font-size: 16px;
+    height: 23px;
+    font-size: 12px;
     font-weight: 700;
     display: flex;
     justify-content: center;
@@ -117,7 +121,7 @@
 }
 
 .betslip-div .betslip-head {
-    height: 30px;
+    height: 25px;
     background: var(--theme-color);
     border-bottom: 1px solid #454242;
 }
@@ -142,6 +146,7 @@
 .betslip-div .betslip-head p {
     color: #fff;
     font-weight: 600;
+    font-size: 12px;
 }
 
 .betslip-div li p {
@@ -201,7 +206,7 @@
         width: 80%;
         margin-bottom: 0px;
         text-align: center;
-        height: 35px;
+        height: 25px;
         font-size: 15px;
         padding: 0px;
         border: none;
