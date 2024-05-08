@@ -175,6 +175,13 @@ export class AuthService {
       }),
     );
   }
+  removeBetOptions(data: any) {
+    return this.http.post(this.env.API_URL + 'fancy/remove-bet-options', data).pipe(
+      tap((code: any) => {
+        return code;
+      }),
+    );
+  }
   getBetOptions(data: any) {
     return this.http.post(this.env.API_URL + 'fancy/get-bet-options', data).pipe(
       tap((code: any) => {

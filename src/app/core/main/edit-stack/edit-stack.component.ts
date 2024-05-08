@@ -109,21 +109,16 @@ addStackPrice() {
     //this.errorMsg = 'Minimum stack button value is greater than 10 or equal!';
   }*/
 //}
-removeStackPrice(index: number) {
-  delete this.stackPriceArr[index];
-  let i = 0;
-  const newArr = new Array();
-  this.bindButton = '';
-  this.stackPriceArr.forEach((item:any) => {
-    if (this.stackPriceArr[i] !== '') {
-      newArr.push(item);
-    }
-    i++;
-  });
-  this.stackPriceArr = newArr;
-  if (this.stackPriceArr.length === 0) {
-  }
-  this.saveStack();
+removeStackPrice(index:any) {
+  //if (this.stackPriceArr.length > 0) {
+    //console.log('Inside removeStackPrice value of index:' + JSON.stringify(index));
+    const data = {id: index};
+    this.auth.removeBetOptions(data).subscribe((response: any) => {
+      if (response.status === 1) {
+        this.getBetOption(null);
+      }
+    });
+  //}
 }
 /*saveStack() {
 
@@ -164,6 +159,7 @@ saveStack() {
           if (response.status === 1) {
             // this.alert.success(response.message);
             this.broadcastService.broadcast('updateBet', true);
+            this.getBetOption(null);
           }
         });
       }
@@ -192,7 +188,7 @@ getBetOption(strOptions: any) {
     if (res.status === 1) {
       // const data = this.auth.stringDecryption(res.data);
       //if (data.betOption) {
-      this.stackPriceArr = this.optionSplit(res.data);
+      this.stackPriceArr = res.data;
       this.defaultStake = this.stackPriceArr[0].bet_option;
       this.defaultStakeID = this.stackPriceArr[0].id;
       //console.log('this.stackPriceArr:' + JSON.stringify(this.stackPriceArr));

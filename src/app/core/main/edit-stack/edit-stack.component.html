@@ -33,7 +33,7 @@
       <div class="edit-stack-buttons">
 
 
-        <button *ngFor="let item of stackPriceArr; let ind = index;">{{item}} <i (click)="removeStackPrice(ind)"
+        <button *ngFor="let item of stackPriceArr; let ind = index;">{{item?.bet_option}} <i (click)="removeStackPrice(item?.id)"
             class="fa fa-window-close"></i></button>
 
       </div>
