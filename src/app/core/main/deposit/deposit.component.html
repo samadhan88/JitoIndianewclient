@@ -1,7 +1,7 @@
 <div class="cashin-page">
     <form action="/action_page.php" [formGroup]="frm">
         <div class="cash-option-section">
-            <div class="cash-options">
+            <div class="cash-options" style="text-align: center;">
                 <a *ngFor="let item of cList" (click)="getDataList(item.slug )">
                     <img src="{{item.image}}" alt="">
                 </a>
@@ -44,12 +44,12 @@
                     <label for=""> Branch Name</label>
                     <input type="text" name="brName" formControlName="brName" readonly>
                 </div>-->
-                <div class="mb-3 text-center" *ngIf="isActiveImg">
+                <div class="mb-3 text-center" *ngIf="isActiveImg" style="text-align: center;">
 
-                    <a class="tablinks1"  id="defaultOpen">  
-                         <img src="{{qrUrl}}"></a>
-                
-                  </div>
+                    <a class="tablinks1" id="defaultOpen">
+                        <img src="{{qrUrl}}"></a>
+
+                </div>
 
                 <form action="/action_page.php" [formGroup]="form" (ngSubmit)="storeAccountDetail()">
 
@@ -103,7 +103,7 @@
                         <div *ngIf="fval['utrNo']?.errors &&  fval['utrNo']?.errors?.['pattern']" class="state">
                             Please, Enter digit`s UTR Number
                         </div>
-        
+
                         <div *ngIf="fval['utrNo']?.errors?.['minlength'] && !fval['utrNo']?.errors?.['passwordInvalid'] && !fval['utrNo']?.errors?.['required'] && !fval['utrNo']?.errors?.['pattern']"
                             class="state">Minimum UTR Number length is 12 digit.
                         </div>

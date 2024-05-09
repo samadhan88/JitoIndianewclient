@@ -102,14 +102,17 @@
     text-transform: capitalize;
 
 }
-.tablinks1 img{
+
+.tablinks1 img {
     width: 250px;
-      height: 250px;
-  }
-  .tablinks1 img{
+    height: 250px;
+}
+
+.tablinks1 img {
     width: 200px;
-      height: 200px;
-  }
+    height: 200px;
+}
+
 .utr {
     display: block;
     position: relative;
@@ -235,7 +238,7 @@
 
 @media screen and (min-aspect-ratio: 4/3) {
     .cashin-page {
-        margin: 130px auto 0;
+        margin: 135px auto 0;
         width: 50%;
     }
 
