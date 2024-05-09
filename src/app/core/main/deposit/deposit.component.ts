@@ -276,7 +276,7 @@ toggle1(){
      //this.branchNam=data1.branch_name;
      this.mList=data1.users;
      this.bAList=data1.bank_accounts;
-     this.qrUrl='https://adminapi.panelss.com/api/' + data1.bank_accounts[0].image;
+     this.qrUrl= 'https://adminapi.panelss.com/' + data1.bank_accounts[0].image;
     // console.log('Inside getDataList of deposit component value of this.bAList is:' + JSON.stringify(this.bAList));
      //console.log('Inside getDataList of deposit component value of this.name is:' +this.name+ ' this.AccNo:' +this.AccNo+' this.IfscCode:'+ this.IfscCode + 'this.bankNam is:' + this.bankNam+' this.branchNam:'+ this.branchNam );
      //console.log('Inside getDataList of deposit component value of this.mList is:' + JSON.stringify(this.mList));

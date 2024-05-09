@@ -44,6 +44,12 @@
                     <label for=""> Branch Name</label>
                     <input type="text" name="brName" formControlName="brName" readonly>
                 </div>-->
+                <div class="mb-3 text-center" *ngIf="isActiveImg">
+
+                    <a class="tablinks1"  id="defaultOpen">  
+                         <img src="{{qrUrl}}"></a>
+                
+                  </div>
 
                 <form action="/action_page.php" [formGroup]="form" (ngSubmit)="storeAccountDetail()">
 

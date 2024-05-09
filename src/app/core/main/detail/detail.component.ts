@@ -250,7 +250,7 @@ export class DetailComponent extends BaseComponent {
         }, +this.eventDetailTiming || 5000);
       }
       const data = this.auth.stringDecryption(res.data);
-      //console.log('data:' + JSON.stringify(data));
+      console.log('data:' + JSON.stringify(data));
       if (res.status === 1 && data != null) {
         try {
           this.intervaleCase = 1;
