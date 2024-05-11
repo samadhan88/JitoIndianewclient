@@ -65,6 +65,7 @@ export class DetailComponent extends BaseComponent {
   public sportId: string = '';
   public dateTime: any;
   public isTv: any;
+  public CLIENT_IPV4: any;
   public isTV: any;
   // **FLAGE************************************
   public isFirstCheckScore: number = 0;
@@ -164,6 +165,7 @@ export class DetailComponent extends BaseComponent {
     //this.spinner.show();
     //this.getCurrentTime();
     this.getEventDetail();
+    this.getClientIPV4();
     if (window.localStorage.getItem('eventDetailTiming')) {
       this.eventDetailTiming = window.localStorage.getItem('eventDetailTiming');
     }
@@ -217,6 +219,18 @@ export class DetailComponent extends BaseComponent {
     console.log('Inside refresh of detail component');
     location.reload()
   }
+  getClientIPV4() {
+    $.get('https://api.ipify.org?format=json', (res) => {
+  //    localStorage.setItem('ip', res.ip);
+      this.CLIENT_IPV4 = res.ip;
+      console.log('this.CLIENT_IPV4:' + JSON.stringify(this.CLIENT_IPV4));
+    });
+    // this.service.getClientIPV4().subscribe((res) => {
+    //   if (res.ip) {
+    //     this.CLIENT_IPV4 = res.ip;
+    //   }
+    // });
+  }
   getBetList() {
     //this.betlistLoading = true;
     //$('#Matched-Unmatched').modal('show');
@@ -250,7 +264,7 @@ export class DetailComponent extends BaseComponent {
         }, +this.eventDetailTiming || 5000);
       }
       const data = this.auth.stringDecryption(res.data);
-      console.log('data:' + JSON.stringify(data));
+      //console.log('data:' + JSON.stringify(data));
       if (res.status === 1 && data != null) {
         try {
           this.intervaleCase = 1;
@@ -333,6 +347,17 @@ export class DetailComponent extends BaseComponent {
             } else {
               this.matchData.match_odd = data.items.match_odd;
             }
+            if (this.matchData.tied_match?.runners?.length && data.items.tied_match?.runners?.length) {
+              this.matchData.tied_match.runners.forEach((obj: any) => {
+                let runnersObj: any = data.items.tied_match?.runners.filter((odds: any) => odds.marketId === obj.marketId)?.[0];
+                if (runnersObj) {
+                  obj = runnersObj;
+                }
+              })
+            } else {
+              this.matchData.tied_match = data.items.tied_match;
+            }
+            console.log('this.matchData.tied_match:' + JSON.stringify(this.matchData.tied_match));
             // this.matchData.match_odd.runners = data.items.match_odd?.runners;
             if (data.items.bookmaker && data.items.bookmaker.length && this.matchData.bookmaker && this.matchData.bookmaker.length) {
               data.items.bookmaker.forEach((obj: any) => {
@@ -457,7 +482,7 @@ export class DetailComponent extends BaseComponent {
         //console.log('Inside getOdds value of this.oddsData:' + JSON.stringify(data ));
         this.oddsData = data.items;
         this.isFirstLoad = true;
-        //console.log(this.oddsData, 'this.oddsData')
+        console.log(this.oddsData, 'this.oddsData')
         if (this.matchData && this.matchData.fancy2 && this.matchData.fancy2.length) {
           this.matchData.fancy2.forEach((obj: any) => {
             if (!obj.oddsData) {

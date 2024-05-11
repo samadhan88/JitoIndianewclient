@@ -156,7 +156,7 @@ export class DepositComponent {
     this.isActivemob=false;
     this.isActiveImg=true;
     this.isUni_Pay=false;
-    this.qrUrl='https://adminapi.panelss.com/api/' + data1.bank_accounts[0].image;
+    this.qrUrl='https://adminapi.panelss.com/' + data1.bank_accounts[0].image;
         }
         else if(data1.slug==='eazy-pe')
         {
