@@ -267,7 +267,7 @@ export class DetailComponent extends BaseComponent {
         this.tvIframe.nativeElement.innerHTML = 'TV Connecting.. Plz wait..';
       }*/
       //const data = {channel: this.channelNo ? this.channelNo : null, ipv4: this.CLIENT_IPV4 ? this.CLIENT_IPV4 : null}; // this.CLIENT_IPV4
-      const data = {"channelId":this.channelId,"ipv4":this.CLIENT_IPV4};
+      const data = {"channel":this.channelId,"ipv4":this.CLIENT_IPV4};
       this.service.getTvIframe(data).subscribe((res) => {
         if (res.code === 200 && res.data) {
           //this.bindIframe(null);
@@ -286,10 +286,20 @@ export class DetailComponent extends BaseComponent {
     
 
     this.service.getScoreboardData(this.eventId).subscribe((res) => {
-      if ( res != null && res?.[0]?.data != null) {
+      console.log('Inside getScoreboard res:' + JSON.stringify(res));
+      if ( res != null ) {
         //this.openIframe(res.data);
         console.log('Inside getScoreboard of details component');
+        this.iframeLoad1.nativeElement.innerHTML = res;
+      }
+      else if(res?.[0]?.data != null){
         this.iframeLoad1.nativeElement.innerHTML = res?.[0]?.data;
+      }
+      else if(res?.data != null){
+        this.iframeLoad1.nativeElement.innerHTML = res?.data;
+      }
+      else{
+
       }
 
     });

@@ -49,7 +49,7 @@ export class DepositComponent {
    }
    ngOnInit(): void {
     //this.getUserData();
-    this.toggle();
+    //this.toggle();
   }
    createForm() {
     this.frm = this.formBuilder.group({
@@ -85,7 +85,7 @@ export class DepositComponent {
 }*/
   uploadFile(event:any) {
     this.selectedFile = event.target.files[0];
-    console.log(this.selectedFile);
+    //console.log(this.selectedFile);
 
   }
   getAccountDetail(){ 
@@ -305,14 +305,15 @@ storeAccountDetail(){
     payload.append(key, JSON.stringify(data[key]))
   }
   if(this.selectedFile!= null){
-    console.log('this.selectedFile:');
-    console.log(this.selectedFile);
+    //console.log('this.selectedFile:');
+    //console.log(this.selectedFile);
     payload.append('input_img', this.selectedFile, this.selectedFile.name);
     this.isutr=0;
    }
   payload.append('tnp', this.generateRandom(6));
-  console.log('this.isutr:' + this.isutr);
-    if((this.isutr===0 || this.form.controls['utrNo'].value!=null && this.form.controls['utrNo'].value!='') && (this.form.controls['Amount'].value!='' && this.form.controls['Amount'].value!=null)){
+  console.log('this.isutr:' + payload);
+    //if((this.isutr===0 || this.form.controls['utrNo'].value!=null && this.form.controls['utrNo'].value!='') && (this.form.controls['Amount'].value!='' && this.form.controls['Amount'].value!=null)){
+    if( this.form.valid){
   this.service.depositAmount(payload).subscribe((res:any) => {
     this.isSubmit = false;
      this.onSuccess(res);
@@ -321,11 +322,11 @@ storeAccountDetail(){
     else if(this.form.controls['Amount'].value==''){
       this.errorMsg = 'please enter amount';  
     }
-    else if(this.form.controls['utrNo'].value=='' || this.form.controls['utrNo'].value==null){
+    /*else if(this.form.controls['utrNo'].value=='' || this.form.controls['utrNo'].value==null){
       this.errorMsg = 'please enter utr number';  
-    }
+    }*/
     else{
-
+      this.errorMsg = 'please enter UTR Number'; 
     }
    }
    onSuccess(res:any){
