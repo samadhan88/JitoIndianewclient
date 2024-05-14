@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, Injector,HostListener } from '@angular/core';
+import { Component, Injector,HostListener,ViewChild,ElementRef } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { BaseComponent } from 'src/app/shared/components/common.component';
 import { APIService } from 'src/app/shared/services/api.service';
@@ -15,6 +15,8 @@ import { SharedataService } from 'src/app/shared/services/sharedata.service';
   styleUrls: ['./detail.component.scss']
 })
 export class DetailComponent extends BaseComponent {
+  @ViewChild('tvIframe') tvIframe: ElementRef;
+  @ViewChild('iframeLoad1', { static: false }) iframeLoad1: ElementRef;
   showMinMaxPopup = false;
   showFancyMinMaxPopup = false;
   showBookMinMaxPopup = false;
@@ -163,9 +165,8 @@ export class DetailComponent extends BaseComponent {
   }
   ngOnInit() {
     //this.spinner.show();
-    //this.getCurrentTime();
     this.getEventDetail();
-    this.getClientIPV4();
+    
     if (window.localStorage.getItem('eventDetailTiming')) {
       this.eventDetailTiming = window.localStorage.getItem('eventDetailTiming');
     }
@@ -174,10 +175,13 @@ export class DetailComponent extends BaseComponent {
     }
 
     if (window.localStorage.getItem('ROYALTOKEN_KEY')) {
+      this.getCurrentTime();
       this.getProfitLoss();
       this.getBetList();
       this.getSetting();
+      this.getScoreboard();
       this.checkWidth(window.innerWidth);
+      
     }
     this.broadcastService.on('updateBet').subscribe(res => {
       this.getSetting();
@@ -223,7 +227,8 @@ export class DetailComponent extends BaseComponent {
     $.get('https://api.ipify.org?format=json', (res) => {
   //    localStorage.setItem('ip', res.ip);
       this.CLIENT_IPV4 = res.ip;
-      console.log('this.CLIENT_IPV4:' + JSON.stringify(this.CLIENT_IPV4));
+      //console.log('this.CLIENT_IPV4:' + JSON.stringify(this.CLIENT_IPV4));
+      this.getIframe();
     });
     // this.service.getClientIPV4().subscribe((res) => {
     //   if (res.ip) {
@@ -242,7 +247,7 @@ export class DetailComponent extends BaseComponent {
         this.currantBets = [];
       }
       //this.betlistLoading = false;
-      console.log('this.currantBets:' + JSON.stringify(this.currantBets));
+      //console.log('this.currantBets:' + JSON.stringify(this.currantBets));
       this.changedRef.detectChanges();
     });
   }
@@ -250,7 +255,43 @@ export class DetailComponent extends BaseComponent {
   getCurrentTime() {
     this.service.geteventDetail(this.eventId).subscribe((res) => {
       const data = this.auth.stringDecryption(res.data);
+      this.channelId = data.items.channelId || null;
+      this.getClientIPV4();
       
+    });
+  }
+  getIframe() {
+    //this.isActive = !this.isActive;
+    /*if (this.isActive) {
+      if (this.tvIframe !== undefined && this.tvIframe !== null) {
+        this.tvIframe.nativeElement.innerHTML = 'TV Connecting.. Plz wait..';
+      }*/
+      //const data = {channel: this.channelNo ? this.channelNo : null, ipv4: this.CLIENT_IPV4 ? this.CLIENT_IPV4 : null}; // this.CLIENT_IPV4
+      const data = {"channelId":this.channelId,"ipv4":this.CLIENT_IPV4};
+      this.service.getTvIframe(data).subscribe((res) => {
+        if (res.code === 200 && res.data) {
+          //this.bindIframe(null);
+          console.log('Inside getScoreboard of details component');
+          this.tvIframe.nativeElement.innerHTML = res.data;
+        } else {
+          this.tvIframe.nativeElement.innerHTML = 'Something wrong..';
+          //this.bindIframe(null);
+        }
+      });
+     /*else {
+      this.tvIframe.nativeElement.innerHTML = '';
+    }*/
+  }
+  getScoreboard() {
+    
+
+    this.service.getScoreboardData(this.eventId).subscribe((res) => {
+      if ( res != null && res?.[0]?.data != null) {
+        //this.openIframe(res.data);
+        console.log('Inside getScoreboard of details component');
+        this.iframeLoad1.nativeElement.innerHTML = res?.[0]?.data;
+      }
+
     });
   }
   getEventDetail(): void {
@@ -357,7 +398,7 @@ export class DetailComponent extends BaseComponent {
             } else {
               this.matchData.tied_match = data.items.tied_match;
             }
-            console.log('this.matchData.tied_match:' + JSON.stringify(this.matchData.tied_match));
+            //console.log('this.matchData.tied_match:' + JSON.stringify(this.matchData.tied_match));
             // this.matchData.match_odd.runners = data.items.match_odd?.runners;
             if (data.items.bookmaker && data.items.bookmaker.length && this.matchData.bookmaker && this.matchData.bookmaker.length) {
               data.items.bookmaker.forEach((obj: any) => {
@@ -397,10 +438,12 @@ export class DetailComponent extends BaseComponent {
           this.isTV = data.items.is_tv;
           this.time = Number(data.items.time);
           this.channelId = data.items.channelId || null;
+          //console.log('this.channelId:' + this.channelId);
           // this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/tvstream.html?chanel=' + this.channelId);
           if (!this.bindTVURL) {
             // this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/tvstreamlcx.php?match_id=' + this.eventId + '&iframe=0');
             //this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://directlive88.com/directstreaming.php?chid=' + this.channelId);
+            //this.getClientIPV4()
             this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://wbx999.com/wkt/tv.php?eventId=' + this.eventId);
           }
           this.clientIp = data.items.clientIp || null;
@@ -467,7 +510,7 @@ export class DetailComponent extends BaseComponent {
 
   checkWidth(width: number) {
     this.isMobile = width <= 600;
-    console.log('this.isMobile:' + this.isMobile);
+    //console.log('this.isMobile:' + this.isMobile);
   }
 
   /*@HostListener('window:resize', ['$event'])
@@ -482,7 +525,7 @@ export class DetailComponent extends BaseComponent {
         //console.log('Inside getOdds value of this.oddsData:' + JSON.stringify(data ));
         this.oddsData = data.items;
         this.isFirstLoad = true;
-        console.log(this.oddsData, 'this.oddsData')
+        //console.log(this.oddsData, 'this.oddsData')
         if (this.matchData && this.matchData.fancy2 && this.matchData.fancy2.length) {
           this.matchData.fancy2.forEach((obj: any) => {
             if (!obj.oddsData) {

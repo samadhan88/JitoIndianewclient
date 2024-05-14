@@ -32,7 +32,7 @@ export class EnvService {
   // LIVE_SCORE_URL = 'https://scoreboard.dbm9.com/fscoreboard.php?v=';
   LIVE_SCORE_URL = 'https://score.appleexch.co/#/?params=';
   //LIVE_TV_URL_FATCH = 'https://data.fancybet.io/api/tv-nstreamapi';
-  LIVE_TV_URL_FATCH = 'https://api.fancybet.io/api/tv-nstreamapi';
+  LIVE_TV_URL_FATCH = 'https://api2.dbm9.com/api/tv-stream';
   INACTIVE_USER_TIME_THRESHOLD = 60000;
   USER_ACTIVITY_THROTTLER_TIME = 1000;
   IS_CONTINUES_CALL = false;

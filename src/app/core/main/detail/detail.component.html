@@ -35,9 +35,9 @@ warning- message-wrap -->
 
                     <div id="matchTrackerWrap" class="match-tracker-wrap">
                         <div class="widgets" *ngIf="bindSCOREURL">
-
-                            <iframe class="w-100 scoreframe" style="width: 100%;" [src]="bindSCOREURL" frameborder="0"
-                                scrolling="no" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                            <div class="scoreboard1" #iframeLoad1></div>
+                            <!--<iframe class="w-100 scoreframe" style="width: 100%;" [src]="bindSCOREURL" frameborder="0"
+                                scrolling="no" allow="autoplay; encrypted-media" allowfullscreen></iframe>-->
                         </div>
 
                     </div>
@@ -52,9 +52,14 @@ warning- message-wrap -->
                                         <a class="close"></a>
                                     </li>
                                 </ul>
-                                <iframe class="w-100 " style="width: 100%;height: 100%;" [src]="bindTVURL"
+                                <!--<iframe class="w-100 " style="width: 100%;height: 100%;" [src]="bindTVURL"
                                     frameborder="0" scrolling="no" allow="autoplay; encrypted-media"
-                                    allowfullscreen></iframe>
+                                    allowfullscreen></iframe>-->
+                                    <div class="card-body" #tvIframe>
+                                        <div class="embed-responsive embed-responsive-16by9">
+                                          Loading...
+                                        </div>
+                                      </div>
                             </div>
                         </div>
                     </div>
@@ -351,7 +356,7 @@ warning- message-wrap -->
                     </div>
                 </div>
 
-                <div *ngIf="oddsData?.match_odd && oddsData?.match_odd?.length" id="naviMarket" class="market-type ps ps--theme_default ps--active-x"
+                <div *ngIf="oddsData?.match_odd?.[1] && oddsData?.match_odd?.[1]?.length" id="naviMarket" class="market-type ps ps--theme_default ps--active-x"
                     data-ps-id="f28064f7-84de-f50e-16e9-06222e5ff77c">
                     <ul id="naviMarketList">
                         <li id="naviMarket_1_174202586" class="select" style="display: list-item;"><a>Tied Match</a>
@@ -365,7 +370,7 @@ warning- message-wrap -->
                     </div>
                 </div>
 
-                <div *ngIf="oddsData?.match_odd && oddsData?.match_odd?.length" id="marketBetsWrap" class="bets-wrap "
+                <div *ngIf="oddsData?.match_odd?.[1] && oddsData?.match_odd?.[1]?.length" id="marketBetsWrap" class="bets-wrap "
                     style="">
                     <div id="minMaxBox" class="limit_info-popup" style="display: flex;" *ngIf="showMinMaxPopup"><a
                             class="close" (click)="showMinMaxPopup = false;">Close</a>
