@@ -55,11 +55,11 @@ warning- message-wrap -->
                                 <!--<iframe class="w-100 " style="width: 100%;height: 100%;" [src]="bindTVURL"
                                     frameborder="0" scrolling="no" allow="autoplay; encrypted-media"
                                     allowfullscreen></iframe>-->
-                                    <div class="card-body" #tvIframe>
-                                        <div class="embed-responsive embed-responsive-16by9">
-                                          Loading...
-                                        </div>
-                                      </div>
+                                <div class="card-body" #tvIframe>
+                                    <div class="embed-responsive embed-responsive-16by9">
+                                        Loading...
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -78,7 +78,7 @@ warning- message-wrap -->
 
 
 
-            <div *ngIf="!isFirstLoad || showMatchOddLoader || showFancyLoader || showBookLoader || showOddEvenLoader || showFancy3Loader || showBallByBallLoader"
+            <div *ngIf="!isFirstLoad || showMatchOddLoader || showMatchTiedLoader || showFancyLoader || showBookLoader || showOddEvenLoader || showFancy3Loader || showBallByBallLoader"
                 class="loading-overlay loader" id="loading">
                 <div class="loading-wrap" style="display: flex;">
                     <img src="/assets/image/logo/Loader.gif" alt="">
@@ -356,7 +356,8 @@ warning- message-wrap -->
                     </div>
                 </div>
 
-                <div *ngIf="oddsData?.match_odd?.[1] && oddsData?.match_odd?.[1]?.length" id="naviMarket" class="market-type ps ps--theme_default ps--active-x"
+                <div *ngIf="oddsData?.match_odd?.[1]" id="naviMarket"
+                    class="market-type ps ps--theme_default ps--active-x"
                     data-ps-id="f28064f7-84de-f50e-16e9-06222e5ff77c">
                     <ul id="naviMarketList">
                         <li id="naviMarket_1_174202586" class="select" style="display: list-item;"><a>Tied Match</a>
@@ -370,8 +371,7 @@ warning- message-wrap -->
                     </div>
                 </div>
 
-                <div *ngIf="oddsData?.match_odd?.[1] && oddsData?.match_odd?.[1]?.length" id="marketBetsWrap" class="bets-wrap "
-                    style="">
+                <div *ngIf="oddsData?.match_odd?.[1]" id="marketBetsWrap" class="bets-wrap " style="">
                     <div id="minMaxBox" class="limit_info-popup" style="display: flex;" *ngIf="showMinMaxPopup"><a
                             class="close" (click)="showMinMaxPopup = false;">Close</a>
                         <dl>
@@ -419,14 +419,11 @@ warning- message-wrap -->
                                         +profitLossData?.tied_match?.[i]?.profit_loss:-profitLossData?.tied_match?.[i]?.profit_loss}}
                                     </li>
                                     <li id="to-win" *ngIf="i === 0"
-                                        [ngClass]="{'to-win': matchOddWin > 0 , 'to-lose':  matchOddWin < 0, 'to-zero': matchOddWin === 0}">
-                                        {{matchOddWin}}</li>
+                                        [ngClass]="{'to-win': matchTiedWin > 0 , 'to-lose':  matchTiedWin < 0, 'to-zero': matchTiedWin === 0}">
+                                        {{matchTiedWin}}</li>
                                     <li id="to-win" *ngIf="i === 1"
-                                        [ngClass]="{'to-win': matchOddLose > 0 , 'to-lose':  matchOddLose < 0, 'to-zero': matchOddLose === 0 }">
-                                        {{matchOddLose}}</li>
-                                    <li id="to-win" *ngIf="i === 2"
-                                        [ngClass]="{'to-win':  matchOddPL3 > 0, 'to-lose':  matchOddPL3 < 0, 'to-zero': matchOddPL3 === 0}">
-                                        {{matchOddPL3}}</li>
+                                        [ngClass]="{'to-win': matchTiedLose > 0 , 'to-lose':  matchTiedLose < 0, 'to-zero': matchTiedLose === 0 }">
+                                        {{matchTiedLose}}</li>
                                     <li id="lossWithoutBet" class="win" style="display: none;"></li>
                                     <li id="withBet" class="win" style="display: none;"></li>
                                     <li id="lossWithBet" class="win" style="display: none;"></li>
@@ -452,7 +449,7 @@ warning- message-wrap -->
                                 <p>Non Runner</p>
                             </dd>
                             <dd id="back_1 " class="backdesk"
-                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice3 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice3 >= 20 ? null :openBetPlace(matchObj, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice3, 'back')">
+                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice3 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice3 >= 20 ? null :openTiedBetPlace(matchData?.tied_match, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice3, 'back')">
                                 <a class="back-3  spark"
                                     [ngClass]="{'select': oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice3 != oddsDataOld?.match_odd?.[1]?.odds?.[i]?.backPrice3}"
                                     fullmarketodds="2.22">{{oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice3
@@ -462,7 +459,7 @@ warning- message-wrap -->
                                         oddsData?.match_odd?.[1]?.odds?.[i]?.backSize3 : '00'}}</span></a>
                             </dd>
                             <dd id="back_1 " class="backdesk"
-                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice2 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice2 >= 20 ? null :openBetPlace(matchObj, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice2, 'back')">
+                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice2 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice2 >= 20 ? null :openTiedBetPlace(matchData?.tied_match, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice2, 'back')">
                                 <a class="back-2  spark"
                                     [ngClass]="{'select': oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice2 != oddsDataOld?.match_odd?.[1]?.odds?.[i]?.backPrice2}"
                                     fullmarketodds="2.22">{{oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice2
@@ -473,7 +470,7 @@ warning- message-wrap -->
                             </dd>
 
                             <dd id="back_1 "
-                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice1 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice1 >= 20 ? null :openBetPlace(matchObj, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice1, 'back')">
+                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice1 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice1 >= 20 ? null :openTiedBetPlace(matchData?.tied_match, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice1, 'back')">
                                 <a class="back-1  spark"
                                     [ngClass]="{'select': oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice1 != oddsDataOld?.match_odd?.[1]?.odds?.[i]?.backPrice1}"
                                     fullmarketodds="2.22">{{oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice1
@@ -483,7 +480,7 @@ warning- message-wrap -->
                                         oddsData?.match_odd?.[1]?.odds?.[i]?.backSize1 : '00'}}</span></a>
                             </dd>
                             <dd id="lay_1 "
-                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice1 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice1 >= 20 ? null:openBetPlace(matchObj, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice1, 'lay')">
+                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice1 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice1 >= 20 ? null:openTiedBetPlace(matchData?.tied_match, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice1, 'lay')">
                                 <a class="lay-1  spark"
                                     [ngClass]="{'select': oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice1 != oddsDataOld?.match_odd?.[1]?.odds?.[i]?.layPrice1}"
                                     fullmarketodds="2.24">{{oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice1
@@ -494,7 +491,7 @@ warning- message-wrap -->
                                         oddsData?.match_odd?.[1]?.odds?.[i]?.laySize1:'00'}}</span></a>
                             </dd>
                             <dd id="lay_1 " class="laydesk"
-                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice2 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice2 >= 20 ? null:openBetPlace(matchObj, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice2, 'lay')">
+                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice2 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice2 >= 20 ? null:openTiedBetPlace(matchData?.tied_match, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice2, 'lay')">
                                 <a class="lay-2  spark"
                                     [ngClass]="{'select': oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice2 != oddsDataOld?.match_odd?.[1]?.odds?.[i]?.layPrice2}"
                                     fullmarketodds="2.24">{{oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice2
@@ -505,7 +502,7 @@ warning- message-wrap -->
                                         oddsData?.match_odd?.[1]?.odds?.[i]?.laySize2:'00'}}</span></a>
                             </dd>
                             <dd id="lay_1 " class="laydesk"
-                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice3 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice3 >= 20 ? null:openBetPlace(matchObj, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice3, 'lay')">
+                                (click)="+oddsData?.match_odd?.[1]?.odds?.[i]?.backPrice3 >= 20 || +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice3 >= 20 ? null:openTiedBetPlace(matchData?.tied_match, i, +oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice3, 'lay')">
                                 <a class="lay-3  spark"
                                     [ngClass]="{'select': oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice3 != oddsDataOld?.match_odd?.[1]?.odds?.[i]?.layPrice3}"
                                     fullmarketodds="2.24">{{oddsData?.match_odd?.[1]?.odds?.[i]?.layPrice3
@@ -520,7 +517,7 @@ warning- message-wrap -->
                     </ng-container>
                     <div *ngFor="let matchObj of matchData?.tied_match?.runners; let i = index">
                         <div id="betBoardTemplate" class="bet_slip-wrap lay"
-                            *ngIf="matchOddIndex === i && platformName === 'mobile'">
+                            *ngIf="matchTiedIndex === i && platformName === 'mobile'">
                             <div id="messageWrap" class="message-wrap" style="display: none;">
                                 <div class="message">
                                     <h4 id="header">The stake you have entered are below the minimum.</h4>
@@ -531,83 +528,84 @@ warning- message-wrap -->
                                 <li>
                                     <p class="dynamic-min-bet">&nbsp;</p>
                                     <div id="inputOdds" class="input-num"><a id="oddsDown" class="icon-minus"
-                                            (click)="subtractMatchOddPrice()"></a><span id="odds"
-                                            class="typed">{{matchOddPrice}}</span><a id="oddsUp" class="icon-plus"
-                                            (click)="addMatchOddPrice()"></a></div>
+                                            (click)="subtractMatchTiedPrice()"></a><span id="odds"
+                                            class="typed">{{matchTiedPrice}}</span><a id="oddsUp" class="icon-plus"
+                                            (click)="addMatchTiedPrice()"></a></div>
                                 </li>
                                 <li>
                                     <p class="dynamic-min-bet">Min Bet: 1 <strong id="dynamicMinBet"></strong></p>
                                     <div id="inputStake" type="text" value=" " class="input-num">
                                         <a id="stakeDown" class="icon-minus"
-                                            (click)="matchOddBetPrice = matchOddBetPrice ? (+matchOddBetPrice - 1) : 0;calculateCurrentProfitLoss()"></a>
-                                        <input type="text" id="stake" [(ngModel)]="matchOddBetPrice" disabled
+                                            (click)="matchTiedBetPrice = matchTiedBetPrice ? (+matchTiedBetPrice - 1) : 0;calculateMatchTiedProfitLoss()"></a>
+                                        <input type="text" id="stake" [(ngModel)]="matchTiedBetPrice" disabled
                                             class="typeing typed inputodds">
                                         <a id="stakeUp" class="icon-plus"
-                                            (click)="matchOddBetPrice = matchOddBetPrice ? ( +matchOddBetPrice + 1 ): 1;calculateCurrentProfitLoss()"></a>
+                                            (click)="matchTiedBetPrice = matchTiedBetPrice ? ( +matchTiedBetPrice + 1 ): 1;calculateMatchTiedProfitLoss()"></a>
                                     </div>
                                 </li>
                             </ul>
                             <ul id="stakePopupList" class="coin-list">
                                 <li *ngFor="let stackPrice of stackPriceArr"
-                                    (click)="matchOddBetPrice = stackPrice?.bet_option;calculateCurrentProfitLoss()"><a
+                                    (click)="matchTiedBetPrice = stackPrice?.bet_option;calculateMatchTiedProfitLoss()"><a
                                         id="selectStake_1" stake="10">
                                         {{stackPrice?.bet_option}}</a></li>
                             </ul>
                             <div id="keyboard" class="keyboard-wrap">
                                 <ul id="numPad" class="btn-tel">
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '1';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '1';calculateMatchTiedProfitLoss()">
                                         <a>1</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '2';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '2';calculateMatchTiedProfitLoss()">
                                         <a>2</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '3';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '3';calculateMatchTiedProfitLoss()">
                                         <a>3</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '4';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '4';calculateMatchTiedProfitLoss()">
                                         <a>4</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '5';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '5';calculateMatchTiedProfitLoss()">
                                         <a>5</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '6';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '6';calculateMatchTiedProfitLoss()">
                                         <a>6</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '7';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '7';calculateMatchTiedProfitLoss()">
                                         <a>7</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '8';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '8';calculateMatchTiedProfitLoss()">
                                         <a>8</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '9';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '9';calculateMatchTiedProfitLoss()">
                                         <a>9</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '0';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '0';calculateMatchTiedProfitLoss()">
                                         <a>0</a>
                                     </li>
                                     <li
-                                        (click)="matchOddBetPrice = ''+ (matchOddBetPrice || '') + '' + '00';calculateCurrentProfitLoss()">
+                                        (click)="matchTiedBetPrice = ''+ (matchTiedBetPrice || '') + '' + '00';calculateMatchTiedProfitLoss()">
                                         <a>00</a>
                                     </li>
                                     <li><a>.</a></li>
                                 </ul><a id="delete" class="btn-delete"
-                                    (click)="removeMatchOddChar();calculateCurrentProfitLoss()"></a>
+                                    (click)="removeMatchTiedChar();calculateMatchTiedProfitLoss()"></a>
                             </div>
                             <ul class="btn-list">
                                 <li><a id="cancel" class="btn"
-                                        (click)="matchOddIndex = -1; matchOddWin = null;matchOddLose = null;matchOddPL3 = null ">Cancel</a>
+                                        (click)="matchTiedIndex = -1; matchTiedWin = null;matchTiedLose = null; ">Cancel</a>
                                 </li>
-                                <li><a id="placeBet" class="btn-send" (click)="matchOddPlaceBet()">Place Bet</a></li>
+                                <li><a id="placeBet" class="btn-send"
+                                        (click)="showMatchTiedLoader ? '': matchTiedPlaceBet()">Place Bet</a></li>
                             </ul>
                             <div id="acceptAnyOddsBox" class="bet-setting" style="display: none;"><a id="acceptAnyOdds"
                                     class="bet-check">Accept Any Odds</a><span id="sportsBookMaxStake"
@@ -1566,11 +1564,11 @@ warning- message-wrap -->
                                 <!--<iframe class="w-100 " style="width: 100%;height: 100%;" [src]="bindTVURL"
                                     frameborder="0" scrolling="no" allow="autoplay; encrypted-media"
                                     allowfullscreen></iframe>-->
-                                    <div class="card-body" #tvIframe>
-                                        <!--<div class="embed-responsive embed-responsive-16by9">
+                                <div class="card-body" #tvIframe>
+                                    <!--<div class="embed-responsive embed-responsive-16by9">
                                           Loading...
                                         </div>-->
-                                      </div>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, Injector,HostListener,ViewChild,ElementRef } from '@angular/core';
+import { Component, Injector, HostListener, ViewChild, ElementRef } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { BaseComponent } from 'src/app/shared/components/common.component';
 import { APIService } from 'src/app/shared/services/api.service';
@@ -25,9 +25,12 @@ export class DetailComponent extends BaseComponent {
   matchOddWin: any;
   matchOddLose: any;
   matchOddPL3: any;
+  matchTiedWin: any;
+  matchTiedLose: any;
   bookmakerWin = 0;
   bookmakerLose = 0;
   matchOddIndex = -1;
+  matchTiedIndex = -1;
   bookIndex = -1;
   bookMarketIndex = -1;
   fancyDataIndex = -1;
@@ -35,6 +38,7 @@ export class DetailComponent extends BaseComponent {
   fancy3DataIndex = -1;
   oddEvenIndex = -1;
   matchOddPrice: any;
+  matchTiedPrice: any;
   bookmakerPrice: any;
   isMobile = false;
   fancyPrice: any;
@@ -42,6 +46,7 @@ export class DetailComponent extends BaseComponent {
   fancy3Price: any;
   oddevenPrice: any;
   matchOddBetPrice: any;
+  matchTiedBetPrice: any;
   fancyBetPrice: any;
   ballByBallBetPrice: any;
   fancy3BetPrice: any;
@@ -54,6 +59,7 @@ export class DetailComponent extends BaseComponent {
   showConfirmBookMakerBet = false;
   showConfirmFancyBet = false;
   showMatchOddLoader = false;
+  showMatchTiedLoader = false;
   showBookLoader = false;
   showFancyLoader = false;
   showFancy3Loader = false;
@@ -158,7 +164,7 @@ export class DetailComponent extends BaseComponent {
     this.eventId = this.activatedRoute.snapshot.params?.['id'];
     this.matchId = this.activatedRoute.snapshot.params?.['matchId'];
     this.sportId = this.activatedRoute.snapshot.params?.['sportId'];
-    this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lucky11exch.com/score-streaming.php?match_id='+ this.eventId);
+    this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lucky11exch.com/score-streaming.php?match_id=' + this.eventId);
     //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://sportsscore.onupdate.in/#/?params=' + this.eventId + '&param=' + this.sportId);
     //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://j9exch.club/score-streaming.php?match_id=' + this.eventId + '&sport_id=' + this.sportId);
     //this.valInit();
@@ -166,7 +172,7 @@ export class DetailComponent extends BaseComponent {
   ngOnInit() {
     //this.spinner.show();
     this.getEventDetail();
-    
+
     if (window.localStorage.getItem('eventDetailTiming')) {
       this.eventDetailTiming = window.localStorage.getItem('eventDetailTiming');
     }
@@ -181,12 +187,12 @@ export class DetailComponent extends BaseComponent {
       this.getSetting();
       this.getScoreboard();
       this.checkWidth(window.innerWidth);
-      
+
     }
     this.broadcastService.on('updateBet').subscribe(res => {
       this.getSetting();
     });
-    
+
   }
   valInit() {
     this.isFirstCheckScore = 0;
@@ -225,7 +231,7 @@ export class DetailComponent extends BaseComponent {
   }
   getClientIPV4() {
     $.get('https://api.ipify.org?format=json', (res) => {
-  //    localStorage.setItem('ip', res.ip);
+      //    localStorage.setItem('ip', res.ip);
       this.CLIENT_IPV4 = res.ip;
       //console.log('this.CLIENT_IPV4:' + JSON.stringify(this.CLIENT_IPV4));
       this.getIframe();
@@ -257,7 +263,7 @@ export class DetailComponent extends BaseComponent {
       const data = this.auth.stringDecryption(res.data);
       this.channelId = data.items.channelId || null;
       this.getClientIPV4();
-      
+
     });
   }
   getIframe() {
@@ -266,39 +272,39 @@ export class DetailComponent extends BaseComponent {
       if (this.tvIframe !== undefined && this.tvIframe !== null) {
         this.tvIframe.nativeElement.innerHTML = 'TV Connecting.. Plz wait..';
       }*/
-      //const data = {channel: this.channelNo ? this.channelNo : null, ipv4: this.CLIENT_IPV4 ? this.CLIENT_IPV4 : null}; // this.CLIENT_IPV4
-      const data = {"channel":this.channelId,"ipv4":this.CLIENT_IPV4};
-      this.service.getTvIframe(data).subscribe((res) => {
-        if (res.code === 200 && res.data) {
-          //this.bindIframe(null);
-          console.log('Inside getScoreboard of details component');
-          this.tvIframe.nativeElement.innerHTML = res.data;
-        } else {
-          this.tvIframe.nativeElement.innerHTML = 'Something wrong..';
-          //this.bindIframe(null);
-        }
-      });
-     /*else {
-      this.tvIframe.nativeElement.innerHTML = '';
-    }*/
+    //const data = {channel: this.channelNo ? this.channelNo : null, ipv4: this.CLIENT_IPV4 ? this.CLIENT_IPV4 : null}; // this.CLIENT_IPV4
+    const data = { "channel": this.channelId, "ipv4": this.CLIENT_IPV4 };
+    this.service.getTvIframe(data).subscribe((res) => {
+      if (res.code === 200 && res.data) {
+        //this.bindIframe(null);
+        console.log('Inside getScoreboard of details component');
+        this.tvIframe.nativeElement.innerHTML = res.data;
+      } else {
+        this.tvIframe.nativeElement.innerHTML = 'Something wrong..';
+        //this.bindIframe(null);
+      }
+    });
+    /*else {
+     this.tvIframe.nativeElement.innerHTML = '';
+   }*/
   }
   getScoreboard() {
-    
+
 
     this.service.getScoreboardData(this.eventId).subscribe((res) => {
       console.log('Inside getScoreboard res:' + JSON.stringify(res));
-      if ( res != null ) {
+      if (res != null) {
         //this.openIframe(res.data);
         console.log('Inside getScoreboard of details component');
         this.iframeLoad1.nativeElement.innerHTML = res;
       }
-      else if(res?.[0]?.data != null){
+      else if (res?.[0]?.data != null) {
         this.iframeLoad1.nativeElement.innerHTML = res?.[0]?.data;
       }
-      else if(res?.data != null){
+      else if (res?.data != null) {
         this.iframeLoad1.nativeElement.innerHTML = res?.data;
       }
-      else{
+      else {
 
       }
 
@@ -419,7 +425,7 @@ export class DetailComponent extends BaseComponent {
                 if (fancy2Obj && fancy2Obj.bookmakerLose) {
                   obj.bookmakerLose = fancy2Obj.bookmakerLose;
                 }
-                fancy2Obj.runners.forEach((runnerObj:any, index:number) => {
+                fancy2Obj.runners.forEach((runnerObj: any, index: number) => {
                   if (runnerObj && runnerObj.showBetPlace) {
                     obj.runners[index].showBetPlace = runnerObj.showBetPlace;
                   }
@@ -775,6 +781,32 @@ export class DetailComponent extends BaseComponent {
     this.calculateCurrentProfitLoss();
   }
 
+  openTiedBetPlace(matchObj: any, index: number, price: number, type: string) {
+    if (!window.localStorage.getItem('ROYALTOKEN_KEY')) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    this.matchTiedBetPrice = this.defaultStakePrice && this.defaultStakePrice > 0 ? this.defaultStakePrice : '';
+    this.matchTiedIndex = index;
+    this.tokenGenerate();
+    this.betData = {
+      bet_type: type,
+      event_id: matchObj.eventId,
+      eventname: this.matchData.title,
+      m_type: matchObj?.mType,
+      market_id: matchObj?.marketId,
+      market_name: "match tieds",
+      price: +price,
+      rate: price,
+      runner: matchObj.runners[index].runnerName,
+      sec_id: matchObj.runners[index].selectionId,
+      slug: matchObj.slug,
+      sport_id: matchObj.sportId
+    }
+    this.matchTiedPrice = price;
+    this.calculateMatchTiedProfitLoss();
+  }
+
   openBookMakerBetPlace(matchObj: any, index: number, price: number, type: string, bookMarketIndex: number) {
     if (!window.localStorage.getItem('ROYALTOKEN_KEY')) {
       this.router.navigate(['/login']);
@@ -924,6 +956,16 @@ export class DetailComponent extends BaseComponent {
     this.matchOddPrice = (Math.round((this.matchOddPrice) * 100) / 100).toFixed(2);
   }
 
+  subtractMatchTiedPrice() {
+    this.matchTiedPrice = (+this.matchTiedPrice - 0.01)
+    this.matchTiedPrice = (Math.round((this.matchTiedPrice) * 100) / 100).toFixed(2);
+  }
+
+  addMatchTiedPrice() {
+    this.matchTiedPrice = (+this.matchTiedPrice + 0.01)
+    this.matchTiedPrice = (Math.round((this.matchTiedPrice) * 100) / 100).toFixed(2);
+  }
+
   subtractBookMakerPrice(bookmakerData: any) {
     bookmakerData.bookmakerPrice = (+bookmakerData.bookmakerPrice - 0.01)
     bookmakerData.bookmakerPrice = (Math.round((bookmakerData.bookmakerPrice) * 100) / 100).toFixed(2);
@@ -979,6 +1021,10 @@ export class DetailComponent extends BaseComponent {
     this.matchOddBetPrice = this.matchOddBetPrice.toString().slice(0, -1);
   }
 
+  removeMatchTiedChar() {
+    this.matchTiedBetPrice = this.matchTiedBetPrice.toString().slice(0, -1);
+  }
+
   removeBookMakerChar(bookmakerData: any) {
     bookmakerData.bookmakerBetPrice = bookmakerData.bookmakerBetPrice.toString().slice(0, -1);
   }
@@ -1003,9 +1049,16 @@ export class DetailComponent extends BaseComponent {
       this.betData.price = this.matchOddPrice;
       this.betData.csrf_token = this.csrfToken;
       this.calculateProfit();
-      // let profit = (+this.matchOddBetPrice * +this.betData.price) - +this.betData.price;
-      // this.betData.profit = Math.round(profit)
-      //this.showConfirmBet = true;
+    }
+  }
+
+  matchTiedPlaceBet() {
+    if (+this.matchTiedBetPrice) {
+      this.showMatchTiedLoader = true;
+      this.betData.size = this.matchTiedBetPrice;
+      this.betData.price = this.matchTiedPrice;
+      this.betData.csrf_token = this.csrfToken;
+      this.calculateMatchTiedProfit();
     }
   }
 
@@ -1139,6 +1192,7 @@ export class DetailComponent extends BaseComponent {
   confirmBet() {
 
     // const data0 = this.auth.stringEncryption(this.betData);
+    console.log(this.betData, 'this.betData')
     let data0: any;
     this.showMatchOddLoader = true;
     console.log('Inside confirmBet this.betData:' + JSON.stringify(this.betData));
@@ -1162,6 +1216,12 @@ export class DetailComponent extends BaseComponent {
             this.matchOddLose = null;
             this.matchOddPL3 = null;
           }
+          if (this.showMatchTiedLoader) {
+            console.log('Inside showMatchOddLoader if condition:');
+            this.matchTiedIndex = -1;
+            this.matchTiedWin = null;
+            this.matchTiedLose = null;
+          }
           if (this.showConfirmBookMakerBet) {
             this.bookIndex = -1;
             this.bookmakerLose = 0;
@@ -1173,6 +1233,7 @@ export class DetailComponent extends BaseComponent {
           this.showMatchOddLoader = false;
           this.showBookLoader = false;
           this.showFancyLoader = false;
+          this.showMatchTiedLoader = false;
           // this.alert.success(response.message);
           this.alertData.message = response.message;
           this.alertData.type = 'success';
@@ -1194,6 +1255,7 @@ export class DetailComponent extends BaseComponent {
           this.showMatchOddLoader = false;
           this.showBookLoader = false;
           this.showFancyLoader = false;
+          this.showMatchTiedLoader = false
         }
       }
       if (response.status === 0) {
@@ -1203,6 +1265,7 @@ export class DetailComponent extends BaseComponent {
         this.showMatchOddLoader = false;
         this.showBookLoader = false;
         this.showFancyLoader = false;
+        this.showMatchTiedLoader = false;
         // this.alert.error(response.message);
         this.alertData.message = response.message;
         this.alertData.type = 'error';
@@ -1230,6 +1293,7 @@ export class DetailComponent extends BaseComponent {
       this.showMatchOddLoader = false;
       this.showBookLoader = false;
       this.showFancyLoader = false;
+      this.showMatchTiedLoader = false;
       // this.isBetPlace = true; // BET SUBMIT BUTTON ON
     });
   }
@@ -1557,6 +1621,16 @@ export class DetailComponent extends BaseComponent {
     this.confirmBet()
   }
 
+  calculateMatchTiedProfit() {
+    if (this.betData.bet_type === 'back') {
+      let profit = (+this.betData.price - 1) * +this.matchTiedBetPrice;
+      this.betData.profit = profit.toFixed(2);
+    } else {
+      this.betData.profit = +this.matchTiedBetPrice;
+    }
+    this.confirmBet()
+  }
+
   calculateCurrentProfitLoss() {
     if (this.betData.slug === 'football') {
       let profit = (this.betData.price - 1) * +this.matchOddBetPrice;
@@ -1693,6 +1767,50 @@ export class DetailComponent extends BaseComponent {
     }
   }
 
+  calculateMatchTiedProfitLoss() {
+    let profit = (this.betData.price - 1) * +this.matchTiedBetPrice;
+    let matchTiedWin = +(profit.toFixed(2));
+    console.log('this.betData.price:' + this.betData.price);
+    console.log('this.matchOddBetPrice:' + this.matchTiedBetPrice);
+    console.log('matchTiedWin:' + matchTiedWin);
+    let matchTiedLose = +this.matchTiedBetPrice;
+    if (+this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss && this.matchTiedIndex > 0 && this.betData.bet_type === 'back') {
+      this.matchTiedLose = matchTiedWin + +this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss;
+      this.matchTiedWin = -(this.profitLossData?.tied_match?.[this.matchTiedIndex - 1]?.profit_loss - matchTiedLose);
+    } else if (+this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss && this.matchTiedIndex === 0 && this.betData.bet_type === 'back') {
+      this.matchTiedWin = (matchTiedWin + +this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss);
+      this.matchTiedLose = -(this.profitLossData?.tied_match?.[this.matchTiedIndex + 1]?.profit_loss - matchTiedLose);
+    } else if (+this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss && this.matchTiedIndex > 0 && this.betData.bet_type !== 'back') {
+      this.matchTiedLose = +this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss - matchTiedWin;
+      this.matchTiedWin = +this.profitLossData?.tied_match?.[this.matchTiedIndex - 1]?.profit_loss + matchTiedLose;
+    } else if (+this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss && this.matchTiedIndex === 0 && this.betData.bet_type !== 'back') {
+      this.matchTiedWin = (matchTiedWin - +this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss);
+      this.matchTiedLose = (this.profitLossData?.tied_match?.[this.matchTiedIndex + 1]?.profit_loss + matchTiedLose);
+    } else {
+      if (this.betData.bet_type === 'back' && this.matchTiedIndex > 0) {
+        this.matchTiedWin = matchTiedLose;
+        this.matchTiedLose = matchTiedWin;
+      } else {
+        this.matchTiedWin = matchTiedWin;
+        this.matchTiedLose = matchTiedLose;
+      }
+    }
+    this.matchTiedWin = +this.matchTiedWin.toFixed(2);
+    this.matchTiedLose = +this.matchTiedLose.toFixed(2);
+    if (this.matchTiedIndex === 0 && this.betData.bet_type === 'back') {
+      this.matchTiedLose = -this.matchTiedLose;
+    }
+    if (this.matchTiedIndex === 0 && this.betData.bet_type !== 'back') {
+      this.matchTiedWin = -this.matchTiedWin;
+    }
+    if (this.matchTiedIndex === 1 && this.betData.bet_type === 'back') {
+      this.matchTiedWin = -this.matchTiedWin;
+    }
+    if (this.matchTiedIndex === 1 && this.betData.bet_type !== 'back' && !this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss) {
+      this.matchTiedLose = -(+matchTiedWin.toFixed(2));
+      this.matchTiedWin = (+matchTiedLose.toFixed(2));
+    }
+  }
   calculateBookCurrentProfitLoss(bookData: any) {
     let profit = (+bookData.bookBetData.price / 100) * +bookData.bookmakerBetPrice;
     let bookmakerWin = +(profit.toFixed(2));
@@ -1768,8 +1886,8 @@ export class DetailComponent extends BaseComponent {
           this.fancy2PL = plData;
         }
         this.fancyBets = response.data.betList;
-          console.log(JSON.stringify(this.fancyBets), + 'this.fancyBets');
-          console.log(JSON.stringify(this.fancy2PL), + 'this.fancy2PL')
+        console.log(JSON.stringify(this.fancyBets), + 'this.fancyBets');
+        console.log(JSON.stringify(this.fancy2PL), + 'this.fancy2PL')
 
         this.showBook = true;
       }
