@@ -11749,6 +11749,11 @@ h3 .check-list a:before {
         height: 100%;
         margin-bottom: 14vw !important;
     }
+
+    .scoreboard1 iframe {
+        width: 100%;
+        aspect-ratio: 1/0.56 !important;
+    }
 }
 
 @media screen and (min-aspect-ratio: 1.3 / 1) {
