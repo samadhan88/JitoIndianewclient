@@ -277,10 +277,12 @@ export class DetailComponent extends BaseComponent {
     this.service.getTvIframe(data).subscribe((res) => {
       if (res.code === 200 && res.data) {
         //this.bindIframe(null);
-        console.log('Inside getScoreboard of details component');
-        this.tvIframe.nativeElement.innerHTML = res.data;
+        //this.tvIframe.nativeElement.innerHTML = res.data;
+        this.tvIframe.nativeElement.innerHTML = "<iframe style='height: 100%; width: 100%;' src='https:\/\/ss247.life\/api\/61b181668b8b091d060ce92b28d844fcfb37ab76\/Nstreamapi.php?chid=310&ip=152.57.209.242' frameborder='0' allowfullscreen='true' scrolling='no' ><\/iframe>";
+        console.log('Inside getScoreboard of details component:' + this.tvIframe.nativeElement.innerHTML);
       } else {
-        this.tvIframe.nativeElement.innerHTML = 'Something wrong..';
+        this.tvIframe.nativeElement.innerHTML = "<iframe style='height: 100%; width: 100%;'  frameborder='0' allowfullscreen='true' scrolling='no' ><\/iframe>";
+        //this.tvIframe.nativeElement.innerHTML = 'Something wrong..';
         //this.bindIframe(null);
       }
     });
@@ -292,17 +294,20 @@ export class DetailComponent extends BaseComponent {
 
 
     this.service.getScoreboardData(this.eventId).subscribe((res) => {
-      console.log('Inside getScoreboard res:' + JSON.stringify(res));
+      //console.log('Inside getScoreboard res:' + JSON.stringify(res));
       if (res != null) {
         //this.openIframe(res.data);
-        console.log('Inside getScoreboard of details component');
+        //console.log('Inside getScoreboard of details component');
         this.iframeLoad1.nativeElement.innerHTML = res;
+        console.log('Inside getScoreboard of details component' + this.iframeLoad1.nativeElement.innerHTML);
       }
       else if (res?.[0]?.data != null) {
         this.iframeLoad1.nativeElement.innerHTML = res?.[0]?.data;
+        console.log('Inside getScoreboard of details component' + this.iframeLoad1.nativeElement.innerHTML);
       }
       else if (res?.data != null) {
         this.iframeLoad1.nativeElement.innerHTML = res?.data;
+        console.log('Inside getScoreboard of details component' + this.iframeLoad1.nativeElement.innerHTML);
       }
       else {
 
