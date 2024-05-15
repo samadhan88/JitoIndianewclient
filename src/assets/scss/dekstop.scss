@@ -1235,3 +1235,115 @@
 
 
 }
+
+
+
+.tennis-score-card {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, .75), rgba(30, 30, 30, .75)), url('/assets/image/img/scorecard-tennis-bg.jpg') !important;
+    background-size: cover;
+    background-position: 50% !important;
+    padding: 5px 8px 4px;
+    font-size: 18px
+}
+
+.tennis-player {
+    height: 24px
+}
+
+.player-name {
+    white-space: nowrap;
+    overflow: hidden;
+    line-height: 22px
+}
+
+.player-name,
+.set {
+    color: #fff;
+    font-size: 18px
+}
+
+.set {
+    height: 24px;
+    line-height: 24px;
+    width: 31px;
+    float: right;
+    text-align: center;
+    background-color: #1e1e1e
+}
+
+.serve {
+    margin-bottom: 5px;
+    display: inline-block;
+    border-radius: 6px;
+    width: 6px;
+    height: 6px;
+    background-color: #0c0;
+    margin-left: 8px
+}
+
+.set-count {
+    font-size: 9px;
+    color: #9d9d9d;
+    height: 24px
+}
+
+.current {
+    color: #0c0
+}
+
+.set-title {
+    font-size: 12px;
+    text-align: center;
+    color: #0c0
+}
+
+.football-score-card {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, .75), rgba(30, 30, 30, .75)), url('/assets/image/img/scorecard-football-bg.jpg') !important;
+    background-size: cover;
+    background-position: 50% !important;
+    padding: 10px 0;
+    width: 100%;
+    text-align: center
+}
+
+.football-time {
+    font-size: 15px;
+    font-weight: bolder;
+    color: #fff;
+    background: #c30a0a;
+    border-radius: 25px;
+    height: 35px;
+    width: 35px;
+    padding: 0 8px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 35px;
+    margin-bottom: 10px
+}
+
+.football-time small {
+    color: #533201 !important;
+    padding-left: 5px
+}
+
+.football-stats {
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: 18px;
+    display: block
+}
+
+.football-score {
+    color: #fff !important;
+    background: #c30a0a;
+    padding: 1px 5px;
+    border-radius: 5px
+}
+
+
+.scoreboard1 iframe {
+    width: 100%;
+    aspect-ratio: 1/0.59 !important;
+}
