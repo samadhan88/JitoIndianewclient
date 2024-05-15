@@ -123,6 +123,8 @@ export class DepositComponent {
        this.default_account_id=data1.default_account_id;
        this.mList=data1.users;
        this.bAList=data1.bank_accounts;
+       this.minAm=data1?.min_limit;
+         this.maxAm=data1?.max_limit;
         }
         else if(data1.slug == 'bank-transfer'){
           this.isActivefield=false;
@@ -142,6 +144,8 @@ export class DepositComponent {
           this.default_account_id=data1.default_account_id;
          this.mList=data1.users;
          this.bAList=data1.bank_accounts;
+         this.minAm=data1?.min_limit;
+         this.maxAm=data1?.max_limit;
 
         }
        else if(data1.slug==='upi-pay')
@@ -157,6 +161,8 @@ export class DepositComponent {
     this.isActiveImg=true;
     this.isUni_Pay=false;
     this.qrUrl='https://adminapi.panelss.com/' + data1.bank_accounts[0].image;
+    this.minAm=data1?.min_limit;
+         this.maxAm=data1?.max_limit;
         }
         else if(data1.slug==='eazy-pe')
         {
@@ -180,10 +186,12 @@ export class DepositComponent {
           this.default_account_id=data1.default_account_id;
          this.mList=data1.users;
          this.bAList=data1.bank_accounts;
+         this.minAm=data1?.min_limit;
+         this.maxAm=data1?.max_limit;
           }
     }
-    this.minAm=res?.transaction_limit?.Deposit?.Min_amount;
-    this.maxAm=res?.transaction_limit?.Deposit?.Max_amount;
+    //this.minAm=res?.transaction_limit?.Deposit?.Min_amount;
+    //this.maxAm=res?.transaction_limit?.Deposit?.Max_amount;
     this.cdref.detectChanges();
   }  
  }
@@ -277,6 +285,8 @@ toggle1(){
      this.mList=data1.users;
      this.bAList=data1.bank_accounts;
      this.qrUrl= 'https://adminapi.panelss.com/' + data1.bank_accounts[0].image;
+     this.minAm=data1?.min_limit;
+         this.maxAm=data1?.max_limit;
     // console.log('Inside getDataList of deposit component value of this.bAList is:' + JSON.stringify(this.bAList));
      //console.log('Inside getDataList of deposit component value of this.name is:' +this.name+ ' this.AccNo:' +this.AccNo+' this.IfscCode:'+ this.IfscCode + 'this.bankNam is:' + this.bankNam+' this.branchNam:'+ this.branchNam );
      //console.log('Inside getDataList of deposit component value of this.mList is:' + JSON.stringify(this.mList));

@@ -100,9 +100,10 @@ export class BasicAuthInterceptor implements HttpInterceptor {
     const isApiUrl = request.url.startsWith(request.url);
     if (isLoggedIn && isApiUrl) {
       let urlTmp = request.url;
+      //console.log('urlTmp:' + urlTmp);
       let bodyTmp = request.body;
       let hash = this.generateHash()
-      if (request.method.toLocaleUpperCase() === 'POST') {
+      if (request.method.toLocaleUpperCase() === 'POST' && urlTmp!='https://api2.dbm9.com/api/tv-stream') {
         if (bodyTmp === null) {
           bodyTmp = {tnp: this.orignalHash};
         } else {
