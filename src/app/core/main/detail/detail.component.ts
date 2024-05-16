@@ -266,10 +266,11 @@ export class DetailComponent extends BaseComponent {
   }
 
   getCurrentTime() {
-    if(!this.eventId){
+    console.log("this.eventId:" +this.eventId);
+    
       //this.eventId = this.activatedRoute.snapshot.params?.['id'];
       console.log("this.eventId:" +this.eventId);
-      console.log("this.eventId:" +this.router.url);
+      //console.log("this.eventId:" +this.router.url);
       this.service.geteventDetail(this.eventId).subscribe((res) => {
         const data = this.auth.stringDecryption(res.data);
         this.channelId = data.items.channelId || null;
@@ -277,7 +278,7 @@ export class DetailComponent extends BaseComponent {
         this.getClientIPV4();
   
       });
-    }
+  
     
   
   }
