@@ -160,7 +160,7 @@ export class DepositComponent {
     this.isActivemob=false;
     this.isActiveImg=true;
     this.isUni_Pay=false;
-    this.qrUrl='https://adminapi.panelss.com/' + data1.bank_accounts[0].image;
+    this.qrUrl='https://adminapi.panelss.com/' + data1.bank_image;
     this.minAm=data1?.min_limit;
          this.maxAm=data1?.max_limit;
         }
@@ -284,7 +284,7 @@ toggle1(){
      //this.branchNam=data1.branch_name;
      this.mList=data1.users;
      this.bAList=data1.bank_accounts;
-     this.qrUrl= 'https://adminapi.panelss.com/' + data1.bank_accounts[0].image;
+     this.qrUrl= 'https://adminapi.panelss.com/' + data1.bank_image;
      this.minAm=data1?.min_limit;
          this.maxAm=data1?.max_limit;
     // console.log('Inside getDataList of deposit component value of this.bAList is:' + JSON.stringify(this.bAList));

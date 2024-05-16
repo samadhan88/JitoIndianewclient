@@ -6,11 +6,13 @@ import { APIService } from 'src/app/shared/services/api.service';
 import { BaseComponent } from 'src/app/shared/components/common.component';
 import { BroadcastService } from '../../services/broadcast.service';
 import { EnvService } from 'src/app/shared/services/env.service';
+//import { DetailComponent } from 'src/app/core/main/detail/detail.component';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss']
+  styleUrls: ['./header.component.scss'],
+  //providers: [DetailComponent]
 })
 export class HeaderComponent extends BaseComponent implements OnInit {
   @ViewChild('stackValue', { static: false }) stackValues: ElementRef;
@@ -39,6 +41,7 @@ export class HeaderComponent extends BaseComponent implements OnInit {
     public commonService: SharedataService,
     public apiser: APIService,
     private service: AccountService,
+    //public detail: DetailComponent,
     private env: EnvService,
     private cdr: ChangeDetectorRef,
     public broadcastService: BroadcastService
@@ -68,6 +71,13 @@ export class HeaderComponent extends BaseComponent implements OnInit {
   getTokenId() {
     let ROYALTOKEN_KEY: any = localStorage.getItem('ROYALTOKEN_KEY');
     return JSON.parse(ROYALTOKEN_KEY)?.token;
+  }
+  toggleTv(){
+    this.commonService.showTv = !this.commonService.showTv;
+    if(this.commonService.showTv){
+      this.broadcastService.broadcast("showTv",true);
+    }
+    
   }
   getbetsData() {
     this.apiser.openCurrentBet({}).subscribe((res) => {

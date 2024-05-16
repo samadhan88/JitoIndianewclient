@@ -1,7 +1,7 @@
 import {Component, OnInit, PLATFORM_ID, Injector, Inject, NgZone, APP_ID, ChangeDetectorRef, HostListener} from '@angular/core';
 import {TransferState, makeStateKey, Title, Meta} from '@angular/platform-browser';
 import {isPlatformBrowser, isPlatformServer, Location} from '@angular/common';
-import {Router, ActivatedRoute, NavigationEnd} from '@angular/router';
+import {Router, ActivatedRoute,ParamMap, NavigationEnd} from '@angular/router';
 import {NgxSpinnerService} from 'ngx-spinner';
 import * as moment from 'moment';
 import swal from 'sweetalert2';

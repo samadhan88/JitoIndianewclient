@@ -8,6 +8,7 @@ import { BetplaceService } from 'src/app/shared/services/betplace.service';
 import { BroadcastService } from 'src/app/shared/services/broadcast.service';
 import { EnvService } from 'src/app/shared/services/env.service';
 import { SharedataService } from 'src/app/shared/services/sharedata.service';
+import {  ParamMap } from '@angular/router'
 
 @Component({
   selector: 'app-detail',
@@ -16,6 +17,7 @@ import { SharedataService } from 'src/app/shared/services/sharedata.service';
 })
 export class DetailComponent extends BaseComponent {
   @ViewChild('tvIframe') tvIframe: ElementRef;
+  @ViewChild('tvIframe1') tvIframe1: ElementRef;
   @ViewChild('iframeLoad1', { static: false }) iframeLoad1: ElementRef;
   showMinMaxPopup = false;
   showFancyMinMaxPopup = false;
@@ -68,7 +70,7 @@ export class DetailComponent extends BaseComponent {
   showBook = false;
   public loader: string = '';
   public primaryColor: string = '';
-  public eventId: string = '';
+  public eventId: any = '';
   public matchId: string = '';
   public sportId: string = '';
   public dateTime: any;
@@ -161,10 +163,12 @@ export class DetailComponent extends BaseComponent {
     super(inj);
     this.loader = this.env.themeDefaultSetting(this.env.CURRANT_THEME).loader;
     this.primaryColor = this.sysConfigDt.themeDefaultSetting(this.sysConfigDt.CURRANT_THEME).primaryColor;
-    this.eventId = this.activatedRoute.snapshot.params?.['id'];
-    this.matchId = this.activatedRoute.snapshot.params?.['matchId'];
-    this.sportId = this.activatedRoute.snapshot.params?.['sportId'];
-    this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lucky11exch.com/score-streaming.php?match_id=' + this.eventId);
+    this.activatedRoute.params.subscribe(param => {
+      this.eventId = param?.['id'];
+      this.matchId = param?.['matchId'];
+      this.sportId = param?.['sportId'];
+      this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lucky11exch.com/score-streaming.php?match_id=' + this.eventId);
+    })
     //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://sportsscore.onupdate.in/#/?params=' + this.eventId + '&param=' + this.sportId);
     //this.bindSCOREURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://j9exch.club/score-streaming.php?match_id=' + this.eventId + '&sport_id=' + this.sportId);
     //this.valInit();
@@ -191,6 +195,9 @@ export class DetailComponent extends BaseComponent {
     }
     this.broadcastService.on('updateBet').subscribe(res => {
       this.getSetting();
+    });
+    this.broadcastService.on('showTv').subscribe(res => {
+      this.getCurrentTime();
     });
 
   }
@@ -259,12 +266,20 @@ export class DetailComponent extends BaseComponent {
   }
 
   getCurrentTime() {
-    this.service.geteventDetail(this.eventId).subscribe((res) => {
-      const data = this.auth.stringDecryption(res.data);
-      this.channelId = data.items.channelId || null;
-      this.getClientIPV4();
-
-    });
+    if(!this.eventId){
+      //this.eventId = this.activatedRoute.snapshot.params?.['id'];
+      console.log("this.eventId:" +this.eventId);
+      console.log("this.eventId:" +this.router.url);
+      this.service.geteventDetail(this.eventId).subscribe((res) => {
+        const data = this.auth.stringDecryption(res.data);
+        this.channelId = data.items.channelId || null;
+        console.log('this.channelId:' + this.channelId);
+        this.getClientIPV4();
+  
+      });
+    }
+    
+  
   }
   getIframe() {
     //this.isActive = !this.isActive;
@@ -277,12 +292,16 @@ export class DetailComponent extends BaseComponent {
     this.service.getTvIframe(data).subscribe((res) => {
       if (res.code === 200 && res.data) {
         //this.bindIframe(null);
-        //this.tvIframe.nativeElement.innerHTML = res.data;
-        this.tvIframe.nativeElement.innerHTML = "<iframe style='height: 100%; width: 100%;' src='https:\/\/ss247.life\/api\/61b181668b8b091d060ce92b28d844fcfb37ab76\/Nstreamapi.php?chid=310&ip=152.57.209.242' frameborder='0' allowfullscreen='true' scrolling='no' ><\/iframe>";
+        this.tvIframe.nativeElement.innerHTML = res.data;
+        this.tvIframe1.nativeElement.innerHTML = res.data;
+        //this.tvIframe.nativeElement.innerHTML = "<iframe style='height: 100%; width: 100%;' src='https:\/\/ss247.life\/api\/61b181668b8b091d060ce92b28d844fcfb37ab76\/Nstreamapi.php?chid=310&ip=152.57.209.242' frameborder='0' allowfullscreen='true' scrolling='no' ><\/iframe>";
+        
         console.log('Inside getScoreboard of details component:' + this.tvIframe.nativeElement.innerHTML);
       } else {
-        this.tvIframe.nativeElement.innerHTML = "<iframe style='height: 100%; width: 100%;'  frameborder='0' allowfullscreen='true' scrolling='no' ><\/iframe>";
-        //this.tvIframe.nativeElement.innerHTML = 'Something wrong..';
+        //this.tvIframe.nativeElement.innerHTML = "<iframe style='height: 100%; width: 100%;'  frameborder='0' allowfullscreen='true' scrolling='no' ><\/iframe>";
+        //this.tvIframe1.nativeElement.innerHTML = "<iframe style='height: 100%; width: 100%;'  frameborder='0' allowfullscreen='true' scrolling='no' ><\/iframe>";
+        this.tvIframe.nativeElement.innerHTML = 'Something wrong..';
+        this.tvIframe1.nativeElement.innerHTML = 'Something wrong..';
         //this.bindIframe(null);
       }
     });
