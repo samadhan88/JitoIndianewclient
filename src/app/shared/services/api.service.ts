@@ -162,8 +162,24 @@ export class APIService {
         shareReplay()
       );
   }
-  getScoreboardData(eventId:any) {
+  /*getScoreboardData(eventId:any) {
     return this.http.get<any>('https://smapi.j9exch.club/api/get-scorecard?event_id=' + eventId) // , {headers: headers}
+      .pipe(
+        retry(4),
+        tap(res => {
+          if ([444, 403].indexOf(res.code) !== -1) {
+            // auto logout if 401 Unauthorized or 403 Forbidden response returned from api
+           // location.reload(true);
+          }
+          return res;
+        }),
+        shareReplay()
+      );
+  }*/
+
+  getScoreboardData(eventId:any) {
+    const data={"event_id":eventId}
+    return this.http.post<any>('https://smapi.j9exch.club/api/show-scorecard' , data) // , {headers: headers}
       .pipe(
         retry(4),
         tap(res => {

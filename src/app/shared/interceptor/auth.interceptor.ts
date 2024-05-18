@@ -103,7 +103,7 @@ export class BasicAuthInterceptor implements HttpInterceptor {
       //console.log('urlTmp:' + urlTmp);
       let bodyTmp = request.body;
       let hash = this.generateHash()
-      if (request.method.toLocaleUpperCase() === 'POST' && urlTmp!='https://api2.dbm9.com/api/tv-stream') {
+      if (request.method.toLocaleUpperCase() === 'POST' && urlTmp!='https://api2.dbm9.com/api/tv-stream' && !request.url.includes('show-scorecard')) {
         if (bodyTmp === null) {
           bodyTmp = {tnp: this.orignalHash};
         } else {
@@ -116,6 +116,8 @@ export class BasicAuthInterceptor implements HttpInterceptor {
         setHeaders: {
           Authorization: `Bearer ${currentUser.token}`,
           platform: 'web',
+          'Access-Control-Allow-Origin':'https://lucky11exch.com/',
+          'Access-Control-Allow-Credentials': 'true',
           hash: hash,
           apiversion: '1.0.0'
         },
