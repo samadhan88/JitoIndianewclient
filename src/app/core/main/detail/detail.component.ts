@@ -25,6 +25,7 @@ export class DetailComponent extends BaseComponent {
   alertData: any = {};
   showTv = true;
   matchOddWin: any;
+  isFavorite:any;
   matchOddLose: any;
   matchOddPL3: any;
   matchTiedWin: any;
@@ -315,18 +316,19 @@ export class DetailComponent extends BaseComponent {
 
     this.service.getScoreboardData(this.eventId).subscribe((res) => {
       //console.log('Inside getScoreboard res:' + JSON.stringify(res));
-      if (res != null) {
-        //this.openIframe(res.data);
-        //console.log('Inside getScoreboard of details component');
-        this.iframeLoad1.nativeElement.innerHTML = res;
-        console.log('Inside getScoreboard of details component' + this.iframeLoad1.nativeElement.innerHTML);
-      }
-      else if (res?.[0]?.data != null) {
+      
+       if (res?.[0]?.data != null) {
         this.iframeLoad1.nativeElement.innerHTML = res?.[0]?.data;
         console.log('Inside getScoreboard of details component' + this.iframeLoad1.nativeElement.innerHTML);
       }
       else if (res?.data != null) {
         this.iframeLoad1.nativeElement.innerHTML = res?.data;
+        console.log('Inside getScoreboard of details component' + this.iframeLoad1.nativeElement.innerHTML);
+      }
+      else if (res != null) {
+        //this.openIframe(res.data);
+        //console.log('Inside getScoreboard of details component');
+        this.iframeLoad1.nativeElement.innerHTML = res;
         console.log('Inside getScoreboard of details component' + this.iframeLoad1.nativeElement.innerHTML);
       }
       else {
@@ -343,6 +345,7 @@ export class DetailComponent extends BaseComponent {
       if (this.router.url.includes('detail')) {
         this.interval1000 = setTimeout(() => {
           this.getEventDetail();
+          this.getScoreboard();
         }, +this.eventDetailTiming || 5000);
       }
       const data = this.auth.stringDecryption(res.data);
@@ -477,6 +480,7 @@ export class DetailComponent extends BaseComponent {
           //console.log(this.matchData, 'this.matchData')
           this.eventTitle = data.items.title; // SET EVENT TITLE
           this.isTV = data.items.is_tv;
+          this.isFavorite=data.items.isFavorite;
           this.time = Number(data.items.time);
           this.channelId = data.items.channelId || null;
           //console.log('this.channelId:' + this.channelId);
@@ -533,6 +537,7 @@ export class DetailComponent extends BaseComponent {
       if (!this.interval1000) {
         this.interval1000 = setTimeout(() => {
           this.getEventDetail();
+          this.getScoreboard();
         }, +this.eventDetailTiming || 7000);
       }
     }, (error) => {
@@ -540,6 +545,7 @@ export class DetailComponent extends BaseComponent {
       if (!this.interval1000) { // API CALL TO GET ERROR OR FAIL API CALL
         this.interval1000 = setTimeout(() => {
           this.getEventDetail();
+          this.getScoreboard();
         }, +this.eventDetailTiming || 7000);
       }
       if (!this.loaderShow) {
@@ -954,6 +960,27 @@ export class DetailComponent extends BaseComponent {
       sport_id: matchObj.sportId
     }
     this.oddevenPrice = price;
+  }
+  changeMulti(){
+    console.log('this.matchData?.isFavorite:' + this.isFavorite);
+    if(this.isFavorite == 0){
+      console.log('this.matchData?.isFavorite:' + this.isFavorite);
+      this.service.addFavorite(this.eventId).subscribe((res) => {
+           if(res.status===1){
+               this.isFavorite=1;
+           }
+      });
+    }
+    else{
+      this.service.removeFavorite(this.eventId).subscribe((res) => {
+        if(res.status===1){
+          this.isFavorite=0;
+      }
+      });
+    }
+    
+    
+
   }
   tokenGenerate() {
     this.betServie.getBetToken().subscribe((response: any) => {

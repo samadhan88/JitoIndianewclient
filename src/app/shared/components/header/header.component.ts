@@ -122,6 +122,12 @@ export class HeaderComponent extends BaseComponent implements OnInit {
           }
 
         }
+        if (res?.tiedmatch?.length > 0) {
+          for (const item of res?.tiedmatch) {
+            this.liveBetList.push(item);
+          }
+
+        }
         if (res?.bookmaker?.length > 0) {
           for (const item of res?.bookmaker) {
             this.liveBetList.push(item);

@@ -45,6 +45,16 @@ export class InplayComponent extends BaseComponent implements OnInit {
         this.isNoData = 0;
       }
     }
+    if(this.isNoData ==1 ){
+      //this.inplayList = data1['today'];
+      let i=0;
+      for (const item of this.inplayListTmp['today']) {
+        if (item.list.length && i < 1) {
+          this.inplayList.push(item);
+          i++;
+        }
+      }
+    }
     this.cdRef.detectChanges();
   }
   getInplayMatches() {
@@ -57,9 +67,22 @@ export class InplayComponent extends BaseComponent implements OnInit {
       this.isNoData = 1;
       // loop for no data//
       for (const item of this.inplayListTmp[this.sportName]) {
+        console.log('Inside getInplayMatches item:' + JSON.stringify(item));
         if (item.list.length) {
+          console.log('Inside getInplayMatches item:' + JSON.stringify(item));
           this.isNoData = 0;
         }
+      }
+      if(this.isNoData ==1 ){
+        //this.inplayList = data1['today'];
+        let i=0;
+        for (const item of this.inplayListTmp['today']) {
+          if (item.list.length && i < 1) {
+            this.inplayList.push(item);
+            i++;
+          }
+        }
+        console.log('this.inplayList:' + JSON.stringify(this.inplayList));
       }
       let tmp = 0;
       data1.inplay.forEach((item:any) => {
