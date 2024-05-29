@@ -17,6 +17,7 @@ import { WithdrawComponent } from './withdraw/withdraw.component';
 import { ClipboardModule } from 'ngx-clipboard';
 import { SportdetailComponent } from './sportdetail/sportdetail.component';
 import { EditStackComponent } from './edit-stack/edit-stack.component';
+import { MultiMarketComponent } from './multi-market/multi-market.component';
 
 @NgModule({
   declarations: [
@@ -30,6 +31,7 @@ import { EditStackComponent } from './edit-stack/edit-stack.component';
     WithdrawComponent,
     SportdetailComponent,
     EditStackComponent,
+    MultiMarketComponent,
   ],
   imports: [
     CommonModule,

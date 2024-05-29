@@ -12,6 +12,7 @@ import { WithdrawComponent } from './withdraw/withdraw.component';
 import { ClipboardModule } from 'ngx-clipboard';
 import { SportdetailComponent } from './sportdetail/sportdetail.component';
 import { EditStackComponent } from './edit-stack/edit-stack.component';
+import { MultiMarketComponent } from './multi-market/multi-market.component';
 
 
 const routes: Routes = [
@@ -42,6 +43,10 @@ const routes: Routes = [
   {
     path: 'withdraw',
     component: WithdrawComponent
+  },
+  {
+    path: 'multi-market',
+    component: MultiMarketComponent
   },
   {
     path: 'sports/:slug',

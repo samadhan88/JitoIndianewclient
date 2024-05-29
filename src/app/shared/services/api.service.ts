@@ -144,6 +144,22 @@ export class APIService {
         shareReplay()
       );
   }
+  getFavoritelist() {
+    const data={};
+    //return this.http.get<any>(this.env.API_URL + 'fancy/event-inplay-today-tomorrow?platform=desktop') // , {headers: headers}
+    return this.http.post(this.env.API_URL + 'fancy/favorite-eventlist',data) // , {headers: headers}
+      .pipe(
+        retry(4),
+        tap((res: any) => {
+          if ([444, 403].indexOf(res.code) !== -1) {
+            // auto logout if 401 Unauthorized or 403 Forbidden response returned from api
+            location.reload();
+          }
+          return res;
+        }),
+        shareReplay()
+      );
+  }
   addFavorite(eid:any) {
     const data={eid};
     //return this.http.get<any>(this.env.API_URL + 'fancy/event-inplay-today-tomorrow?platform=desktop') // , {headers: headers}
