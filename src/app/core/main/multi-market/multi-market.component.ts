@@ -12,6 +12,7 @@ import { EnvService } from 'src/app/shared/services/env.service';
 export class MultiMarketComponent extends BaseComponent implements OnInit {
   public loader: string;
   showLoader = false;
+  noData = false;
   public inplayList: any[]=[];
   constructor(inj: Injector,private apiservice: APIService,private env: EnvService,private auth:AuthService,private cdRef: ChangeDetectorRef) {
     super(inj);
@@ -20,17 +21,16 @@ export class MultiMarketComponent extends BaseComponent implements OnInit {
 
   ngOnInit(): void {
     this.showLoader = true;
+    this.noData=false;
     this.getInplayMatches();
   }
 
   getInplayMatches() {
     this.apiservice.getFavoritelist().subscribe((res) => {
-      const data1= this.auth.stringDecryption(res.responseData_array);
+      if(res.status===1 && res.data!==null){
+        const data1= this.auth.stringDecryption(res.responseData_array);
       const data2= JSON.stringify(data1)
-      console.log('Inside getInplayMatches value of data1:' + data2);
-      //this.newsData=this.auth.stringDecryption(res.commentry);
-      //this.inplayList = [{"slug":"cricket","type":"UPCOMING","sportId":4,"eventId":33305849,"match_id":"1034","title":"England Women v Pakistan Women","league":"Womens One Day Internationals","time":1716984000000,"is_fancy":1,"is_bm":2,"is_tv":1,"isToday":1,"isFavorite":1,"odds":[{"backPrice1":"1.08","layPrice1":"1.09"},{"backPrice1":"12.00","layPrice1":"12.50"}],"inPlay":14,"totalCount":15}];
-      //this.inplayList = data1?.cricket;
+      //console.log('Inside getInplayMatches value of data1:' + data2);
 
       // loop for no data//
       if(data1?.cricket){
@@ -48,9 +48,16 @@ export class MultiMarketComponent extends BaseComponent implements OnInit {
           this.inplayList.push(item);
         }
       }
-      // this.spinner.hide();
       this.showLoader = false;
       this.cdRef.detectChanges();
+
+      }
+      else{
+        this.showLoader = false;
+        this.noData=true;
+      }
+      
+      
     }, (error) => {
       // this.spinner.hide();
       this.showLoader = false;

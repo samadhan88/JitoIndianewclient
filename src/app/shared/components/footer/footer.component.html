@@ -12,7 +12,10 @@
                 [routerLink]="['/']"><img class="icon-home"
                     src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
                     alt="gif">Home</a></li>
-        <li id="multiMarket"><a class="ui-link null" [routerLink]="['/multi-market']"><img class="icon-pin"
+    <li id="multiMarket" *ngIf="!getToken()" ><a class="ui-link null"><img class="icon-pin"
+                        src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
+                        alt="gif">Multi Markets</a></li>
+        <li id="multiMarket" *ngIf="getToken()"><a class="ui-link null" [routerLink]="['/multi-market']"><img class="icon-pin"
                     src="data:image/gif;base64,R0lGODdhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAICTAEAOw=="
                     alt="gif">Multi Markets</a></li>
         <li id="account" *ngIf="!getToken()" routerLinkActive="select"><a class="ui-link" [routerLink]="['/login']"><img

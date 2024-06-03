@@ -1,60 +1,64 @@
-<div *ngFor="let eitem of inplayList">
-    <li id="highlightEvent_-10020846" class="inplay1"
-        [ngClass]="{'inplay-on':eitem?.type ==='IN_PLAY',  'inplay-off': eitem?.type !=='IN_PLAY'}">
-        <a id="eventName" [routerLink]="['/detail/'+eitem?.eventId+'/'+eitem?.sportId]">
-            <dl class="event-name">
-                <dt>
-                    <span id="streamingIcon" class="game-live" *ngIf="eitem?.type ===
-                    'IN_PLAY'" style="display: flex;">game-live</span>
-                    <span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
-                        Liquidity</span>
-                    <span id="fancyBetIcon" *ngIf="eitem?.is_fancy === 1" class="game-fancy in-play"
-                        style="display: flex;">
-                        <pre>in-play</pre>Fancy
-                    </span>
-                    <span id="bookMakerIcon" *ngIf="eitem?.is_bm === 1" class="game-bookmaker in-play"
-                        style="display: flex;">
-                        <pre>in-play</pre>BookMaker
-                    </span>
-                    <!-- <span id="sportsBookIcon_2" class="game-sportsbook">Premium Cricket</span> -->
-                    <span id="dateTimeInfo" *ngIf="eitem?.type ===
-                    'IN_PLAY'" class="time">In-Play</span>
-                    <!--<span class="time" *ngIf="(eitem?.type !==
-                                'IN_PLAY') && ((eitem?.time |
-                                date: 'yyyy-MM-dd')== evTime)">
-                        Today</span>-->
-                    <!--<span class="time" *ngIf="(eitem?.type !==
-                                'IN_PLAY') && ((eitem?.time |
-                                date: 'yyyy-MM-dd')== tomConv)">
-                        Tomorrow</span>-->
-                    <!--<span class="time" *ngIf="(eitem?.type !==
-                                'IN_PLAY') && ((eitem?.time |
-                                date: 'yyyy-MM-dd')!= tomConv)
-                                && ((eitem?.time | date:
-                                'yyyy-MM-dd')!= evTime)">
-                        {{eitem?.time | date:
-                        'yyyy-MM-dd h:mm:ss'}}</span>-->
-                </dt>
-                <dd>{{eitem?.title}} </dd>
-            </dl>
-
-            <dl class="event-odds">
-
-
-                <button class="back-1 desk">{{eitem?.odds?.[0]?.backPrice1 || '-'}}</button>
-                <button class="lay-1 desk">{{eitem?.odds?.[0]?.layPrice1 || '-'}}</button>
-                <button class="back-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
-                <button class="lay-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
-                <button class="back-1 ">{{eitem?.odds?.[1]?.backPrice1 || '-'}}</button>
-                <button class="lay-1 ">{{eitem?.odds?.[1]?.layPrice1 || '-'}}</button>
-
-
-
-
-
-
-            </dl>
-        </a>
-        <!-- <a id="multiMarketPin" class="pin-off">.</a> -->
-    </li>
+<div *ngIf="showLoader" class="loading-overlay loader" id="loading">
+    <div class="loading-wrap" style="display: flex;">
+        <img src="/assets/image/logo/Loader.gif" alt="">
+    </div>
 </div>
+
+<div class="mian-wrap" style="min-height: 690px;">
+    <div class="wrap-highlight_list" id="inPlayData">
+
+        <div id="inPlayEventType_4" style="display: block;">
+            <ul class="highlight-list">
+                <li id="highlightEvent_-10020846" class="inplay1" *ngFor="let eitem of inplayList"
+                    [ngClass]="{'inplay-on':eitem?.type ==='IN_PLAY',  'inplay-off': eitem?.type !=='IN_PLAY'}">
+                    <a id="eventName" [routerLink]="['/detail/'+eitem?.eventId+'/'+eitem?.sportId]">
+                        <dl class="event-name">
+                            <dt>
+                                <span id="streamingIcon" class="game-live" *ngIf="eitem?.type ===
+                    'IN_PLAY'" style="display: flex;">game-live</span>
+                                <span id="lowLiquidityTag" class="game-low_liq" style="display: none;">Low
+                                    Liquidity</span>
+                                <span id="fancyBetIcon" *ngIf="eitem?.is_fancy === 1" class="game-fancy in-play"
+                                    style="display: flex;">
+                                    <pre>in-play</pre>Fancy
+                                </span>
+                                <span id="bookMakerIcon" *ngIf="eitem?.is_bm === 1" class="game-bookmaker in-play"
+                                    style="display: flex;">
+                                    <pre>in-play</pre>BookMaker
+                                </span>
+
+                                <span id="dateTimeInfo" *ngIf="eitem?.type ===
+                    'IN_PLAY'" class="time">In-Play</span>
+
+                            </dt>
+                            <dd>{{eitem?.title}} </dd>
+                        </dl>
+
+                        <dl class="event-odds">
+
+
+                            <button class="back-1 desk">{{eitem?.odds?.[0]?.backPrice1 || '-'}}</button>
+                            <button class="lay-1 desk">{{eitem?.odds?.[0]?.layPrice1 || '-'}}</button>
+                            <button class="back-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                            <button class="lay-2 desk">{{eitem?.odds?.[2]?.backPrice1 || '-'}}</button>
+                            <button class="back-1 ">{{eitem?.odds?.[1]?.backPrice1 || '-'}}</button>
+                            <button class="lay-1 ">{{eitem?.odds?.[1]?.layPrice1 || '-'}}</button>
+
+
+
+
+
+
+                        </dl>
+                    </a>
+
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="checkdata" *ngIf="noData"
+                    >
+                    Data not available
+                </div>
