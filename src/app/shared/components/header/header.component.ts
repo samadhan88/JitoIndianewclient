@@ -149,6 +149,11 @@ export class HeaderComponent extends BaseComponent implements OnInit {
             this.liveBetList.push(item);
           }
         }
+        if (res?.winner?.length > 0) {
+          for (const item of res?.winner) {
+            this.liveBetList.push(item);
+          }
+        }
         console.log('this.liveBetList:' + JSON.stringify(this.liveBetList));
       }
       //this.spinner.hide();

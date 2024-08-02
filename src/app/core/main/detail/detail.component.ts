@@ -34,6 +34,7 @@ export class DetailComponent extends BaseComponent {
   bookmakerLose = 0;
   matchOddIndex = -1;
   matchTiedIndex = -1;
+  matchWinnerIndex = -1;
   bookIndex = -1;
   bookMarketIndex = -1;
   fancyDataIndex = -1;
@@ -483,7 +484,7 @@ export class DetailComponent extends BaseComponent {
           this.isFavorite=data.items.isFavorite;
           this.time = Number(data.items.time);
           this.channelId = data.items.channelId || null;
-          //console.log('this.channelId:' + this.channelId);
+          console.log('this.channelId:' + this.channelId);
           // this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/tvstream.html?chanel=' + this.channelId);
           if (!this.bindTVURL) {
             // this.bindTVURL = this.sanitizer.bypassSecurityTrustResourceUrl('https://lcx247.live/tvstreamlcx.php?match_id=' + this.eventId + '&iframe=0');
@@ -838,6 +839,33 @@ export class DetailComponent extends BaseComponent {
     this.calculateMatchTiedProfitLoss();
   }
 
+  openWinnerBetPlace(matchObj: any, index: number, price: number, type: string) {
+    if (!window.localStorage.getItem('ROYALTOKEN_KEY')) {
+      this.router.navigate(['/login']);
+      return;
+    }
+    this.matchTiedBetPrice = this.defaultStakePrice && this.defaultStakePrice > 0 ? this.defaultStakePrice : '';
+    this.matchTiedIndex = index;
+    console.log('this.matchTiedIndex' + this.matchTiedIndex);
+    this.tokenGenerate();
+    this.betData = {
+      bet_type: type,
+      event_id: matchObj.eventId,
+      eventname: this.matchData.title,
+      m_type: matchObj?.mType,
+      market_id: matchObj?.marketId,
+      market_name: "Winner",
+      price: +price,
+      rate: price,
+      runner: matchObj.runners[index].runnerName,
+      sec_id: matchObj.runners[index].selectionId,
+      slug: matchObj.slug,
+      sport_id: matchObj.sportId
+    }
+    this.matchTiedPrice = price;
+    this.calculateMatchTiedProfitLoss();
+  }
+
   openBookMakerBetPlace(matchObj: any, index: number, price: number, type: string, bookMarketIndex: number) {
     if (!window.localStorage.getItem('ROYALTOKEN_KEY')) {
       this.router.navigate(['/login']);
@@ -1105,6 +1133,16 @@ export class DetailComponent extends BaseComponent {
   }
 
   matchTiedPlaceBet() {
+    if (+this.matchTiedBetPrice) {
+      this.showMatchTiedLoader = true;
+      this.betData.size = this.matchTiedBetPrice;
+      this.betData.price = this.matchTiedPrice;
+      this.betData.csrf_token = this.csrfToken;
+      this.calculateMatchTiedProfit();
+    }
+  }
+
+  matchWinnerPlaceBet() {
     if (+this.matchTiedBetPrice) {
       this.showMatchTiedLoader = true;
       this.betData.size = this.matchTiedBetPrice;
@@ -1863,6 +1901,51 @@ export class DetailComponent extends BaseComponent {
       this.matchTiedWin = (+matchTiedLose.toFixed(2));
     }
   }
+
+  calculateWinnerProfitLoss() {
+    let profit = (this.betData.price - 1) * +this.matchTiedBetPrice;
+    let matchTiedWin = +(profit.toFixed(2));
+    console.log('this.betData.price:' + this.betData.price);
+    console.log('this.matchOddBetPrice:' + this.matchTiedBetPrice);
+    console.log('matchTiedWin:' + matchTiedWin);
+    let matchTiedLose = +this.matchTiedBetPrice;
+    if (+this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss && this.matchTiedIndex > 0 && this.betData.bet_type === 'back') {
+      this.matchTiedLose = matchTiedWin + +this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss;
+      this.matchTiedWin = -(this.profitLossData?.tied_match?.[this.matchTiedIndex - 1]?.profit_loss - matchTiedLose);
+    } else if (+this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss && this.matchTiedIndex === 0 && this.betData.bet_type === 'back') {
+      this.matchTiedWin = (matchTiedWin + +this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss);
+      this.matchTiedLose = -(this.profitLossData?.tied_match?.[this.matchTiedIndex + 1]?.profit_loss - matchTiedLose);
+    } else if (+this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss && this.matchTiedIndex > 0 && this.betData.bet_type !== 'back') {
+      this.matchTiedLose = +this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss - matchTiedWin;
+      this.matchTiedWin = +this.profitLossData?.tied_match?.[this.matchTiedIndex - 1]?.profit_loss + matchTiedLose;
+    } else if (+this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss && this.matchTiedIndex === 0 && this.betData.bet_type !== 'back') {
+      this.matchTiedWin = (matchTiedWin - +this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss);
+      this.matchTiedLose = (this.profitLossData?.tied_match?.[this.matchTiedIndex + 1]?.profit_loss + matchTiedLose);
+    } else {
+      if (this.betData.bet_type === 'back' && this.matchTiedIndex > 0) {
+        this.matchTiedWin = matchTiedLose;
+        this.matchTiedLose = matchTiedWin;
+      } else {
+        this.matchTiedWin = matchTiedWin;
+        this.matchTiedLose = matchTiedLose;
+      }
+    }
+    this.matchTiedWin = +this.matchTiedWin.toFixed(2);
+    this.matchTiedLose = +this.matchTiedLose.toFixed(2);
+    if (this.matchTiedIndex === 0 && this.betData.bet_type === 'back') {
+      this.matchTiedLose = -this.matchTiedLose;
+    }
+    if (this.matchTiedIndex === 0 && this.betData.bet_type !== 'back') {
+      this.matchTiedWin = -this.matchTiedWin;
+    }
+    if (this.matchTiedIndex === 1 && this.betData.bet_type === 'back') {
+      this.matchTiedWin = -this.matchTiedWin;
+    }
+    if (this.matchTiedIndex === 1 && this.betData.bet_type !== 'back' && !this.profitLossData?.tied_match?.[this.matchTiedIndex]?.profit_loss) {
+      this.matchTiedLose = -(+matchTiedWin.toFixed(2));
+      this.matchTiedWin = (+matchTiedLose.toFixed(2));
+    }
+  }
   calculateBookCurrentProfitLoss(bookData: any) {
     let profit = (+bookData.bookBetData.price / 100) * +bookData.bookmakerBetPrice;
     let bookmakerWin = +(profit.toFixed(2));
@@ -1914,7 +1997,7 @@ export class DetailComponent extends BaseComponent {
       const data = this.auth.stringDecryption(res.data);
       if (res.status === 1 && data !== null) {
         this.profitLossData = data;
-        //console.log(data, 'profitloss')
+        console.log(data, 'profitloss')
       }
     });
   }

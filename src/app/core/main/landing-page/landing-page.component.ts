@@ -42,6 +42,7 @@ export class LandingPageComponent {
   public infoEmail: string;
   public inplayList: any;
   public inplayListTmp: any;
+  public isNoData: number = 0;
   chgtc = 'none';
   chrar = 'none';
   chkyc = 'none';
@@ -309,17 +310,30 @@ getInplayMatches() {
     console.log('Inside getInplayMatches value of data1:' + JSON.stringify(data1));
     this.inplayList = data1['inplay'];
     this.inplayListTmp = data1;
-    //this.isNoData = 1;
+    this.isNoData = 1;
     // loop for no data//
-    /*for (const item of this.inplayListTmp[this.sportName]) {
-      if (item.list.length) {
-        
+    for (const item of this.inplayListTmp['inplay']) {
+        console.log('Inside getInplayMatches item:' + JSON.stringify(item));
+        if (item.list.length) {
+          console.log('Inside getInplayMatches item:' + JSON.stringify(item));
+          this.isNoData = 0;
+        }
       }
-    }
-    let tmp = 0;
-    data1.inplay.forEach((item:any) => {
-      tmp += item.list.length;
-    });*/
+      if(this.isNoData ==1 ){
+        //this.inplayList = data1['today'];
+        let i=0;
+        for (const item of this.inplayListTmp['today']) {
+          if (item.list.length && i < 1) {
+            this.inplayList.push(item);
+            i++;
+          }
+        }
+        console.log('this.inplayList:' + JSON.stringify(this.inplayList));
+      }
+      let tmp = 0;
+      data1.inplay.forEach((item:any) => {
+        tmp += item.list.length;
+      });
     // this.spinner.hide();
     //this.showLoader = false;
     //this.cdRef.detectChanges();

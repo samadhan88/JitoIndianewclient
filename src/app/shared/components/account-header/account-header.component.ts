@@ -137,7 +137,7 @@ this.showacc= !this.showacc;
     (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "0";
   }
   onClickedOutside(e:any) {
-    //console.log('Inside onClickedOutside');
+    console.log('Inside onClickedOutside');
     if(e?.target?.id!== 'sidenav' ){
     this.toggleSidebar = false;
     (<HTMLInputElement>document.getElementById("mySidenav")).style.width = "0";
