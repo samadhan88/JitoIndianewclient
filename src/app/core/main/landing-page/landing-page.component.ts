@@ -291,6 +291,7 @@ getCasinoUrl(item:any) {
 
 getlandingEvent(){
   this.authservice.getLandingEventDetail('').subscribe((res) => {
+    if (res.status === 1 && res.data != null) {
     const data= this.authservice.stringDecryption(res.responseData_array);
     const data1=this.authservice.stringDecryption(res.data);
     console.log('data1:' + JSON.stringify(data1));
@@ -301,6 +302,10 @@ getlandingEvent(){
     
     this.cdr.detectChanges();
     this.showloader=false;
+  }
+  else{
+    this.showloader=false;
+  }
   });
   
 }
